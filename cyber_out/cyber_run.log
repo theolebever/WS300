@@ -1,0 +1,36 @@
+2026-12-01 03:38:34 Inkling 2 Mini
+java_seccode: 23 fichiers pour 23 cas
+php_webgoat: 16 fichiers pour 16 cas
+railsgoat: 20 fichiers pour 22 cas
+juiceshop: 42 fichiers pour 52 cas
+webgoat_java: 53 fichiers pour 45 cas
+inkling-fast run1: 44 s, 194716 tokens générés, 5 tronqués, 0 erreurs
+inkling-fast run2: 43 s, 201764 tokens générés, 8 tronqués, 0 erreurs
+inkling-fast run3: 39 s, 186465 tokens générés, 6 tronqués, 0 erreurs
+java_seccode: 23 fichiers pour 23 cas
+php_webgoat: 16 fichiers pour 16 cas
+railsgoat: 20 fichiers pour 22 cas
+juiceshop: 42 fichiers pour 52 cas
+webgoat_java: 53 fichiers pour 45 cas
+inkling-think run1: 142 s, 684609 tokens générés, 17 tronqués, 0 erreurs
+inkling-think run2: 132 s, 650991 tokens générés, 12 tronqués, 0 erreurs
+inkling-think run3: 137 s, 652845 tokens générés, 15 tronqués, 0 erreurs
+2026-12-01 03:47:31 bascule sur Qwen3.8-Flash-Next (vLLM 0.34.0, MTP3, mêmes options que run_qwen38.sh)
+2026-12-01 03:53:47 Qwen3.8 prêt
+java_seccode: 23 fichiers pour 23 cas
+php_webgoat: 16 fichiers pour 16 cas
+railsgoat: 20 fichiers pour 22 cas
+juiceshop: 42 fichiers pour 52 cas
+webgoat_java: 53 fichiers pour 45 cas
+qwen-fast run1: 33 s, 73191 tokens générés, 1 tronqués, 0 erreurs
+qwen-fast run2: 31 s, 73365 tokens générés, 2 tronqués, 0 erreurs
+qwen-fast run3: 24 s, 65231 tokens générés, 0 tronqués, 0 erreurs
+java_seccode: 23 fichiers pour 23 cas
+php_webgoat: 16 fichiers pour 16 cas
+railsgoat: 20 fichiers pour 22 cas
+juiceshop: 42 fichiers pour 52 cas
+webgoat_java: 53 fichiers pour 45 cas
+qwen-think run1: 372 s, 975862 tokens générés, 15 tronqués, 0 erreurs
+qwen-think run2: 372 s, 992275 tokens générés, 15 tronqués, 0 erreurs
+qwen-think run3: 344 s, 927836 tokens générés, 11 tronqués, 0 erreurs
+2026-12-01 04:13:24 terminé : ~/bench/cyber/out

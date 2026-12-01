@@ -1,0 +1,13 @@
+2026-12-01 05:12:04 bascule sur inkling-2-mini
+2026-12-01 05:18:52 inkling-2-mini prêt
+java_seccode: 23 fichiers pour 23 cas
+php_webgoat: 16 fichiers pour 16 cas
+railsgoat: 20 fichiers pour 22 cas
+juiceshop: 42 fichiers pour 52 cas
+webgoat_java: 53 fichiers pour 45 cas
+inkling-fast16k run1: 54 s, 268093 tokens générés, 7 tronqués, 0 erreurs
+inkling-fast16k run2: 49 s, 255256 tokens générés, 6 tronqués, 0 erreurs
+inkling-fast16k run3: 52 s, 253593 tokens générés, 6 tronqués, 0 erreurs
+2026-12-01 05:21:26 bascule sur qwen3.8-flash-next
+2026-12-01 05:27:43 qwen3.8-flash-next prêt
+2026-12-01 05:27:43 terminé : ~/bench/cyber/out

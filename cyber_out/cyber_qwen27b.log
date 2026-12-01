@@ -1,0 +1,72 @@
+2026-12-01 05:48:29 téléchargement de Qwen/Qwen3.8-27B-FP8 (essai 1)
+2026-12-01 06:33:30 téléchargé,   58G libres
+2026-12-01 06:33:30 bascule sur qwen3.8-27b
+2026-12-01 06:36:33 qwen3.8-27b prêt
+OK, 1079 tokens pour 1000 mots, TTFT à vide 69 ms
+
+== chat_court (200 in / 200 out)
+  c=1    err 0/40  in/out 264/200  | TTFT 45.6/46.9/47.9  TPOT 2.7/2.7/2.8  E2E 582.0/593.7/603.2 ms (P50/P90/P99)  | 343 tok/s out, 797 tot, 1.72 req/s  | SLO 100.0%  | GPU 93.4% 660W VRAM 275892.0/284208.0 MiB
+  c=2    err 0/40  in/out 264/200  | TTFT 69.7/95.4/101.6  TPOT 2.9/3.0/3.0  E2E 653.7/670.5/675.0 ms (P50/P90/P99)  | 612 tok/s out, 1421 tot, 3.06 req/s  | SLO 100.0%  | GPU 92.2% 677W VRAM 275892.0/284208.0 MiB
+  c=4    err 0/40  in/out 264/200  | TTFT 102.3/122.6/164.5  TPOT 3.2/3.3/3.5  E2E 710.7/762.5/802.0 ms (P50/P90/P99)  | 1112 tok/s out, 2582 tot, 5.56 req/s  | SLO 100.0%  | GPU 91.4% 694W VRAM 275892.0/284208.0 MiB
+  c=8    err 0/40  in/out 264/200  | TTFT 168.0/173.1/176.2  TPOT 3.4/3.7/3.9  E2E 842.8/896.4/910.2 ms (P50/P90/P99)  | 1932 tok/s out, 4485 tot, 9.66 req/s  | SLO 100.0%  | GPU 92.8% 768W VRAM 275894.0/284208.0 MiB
+  c=16   err 0/64  in/out 264/200  | TTFT 178.4/201.4/202.2  TPOT 4.6/4.9/5.1  E2E 1089.0/1128.5/1175.6 ms (P50/P90/P99)  | 2919 tok/s out, 6777 tot, 14.6 req/s  | SLO 100.0%  | GPU 100.0% 860W VRAM 275894.0/284208.0 MiB
+  c=32   err 0/128  in/out 264/200  | TTFT 319.8/355.7/367.3  TPOT 4.4/4.8/5.2  E2E 1181.2/1208.1/1241.3 ms (P50/P90/P99)  | 5386 tok/s out, 12503 tot, 26.93 req/s  | SLO 100.0%  | GPU 100.0% 1064W VRAM 275898.0/284208.0 MiB
+  c=64   err 0/256  in/out 264/200  | TTFT 350.2/660.0/662.9  TPOT 6.6/7.6/8.1  E2E 1705.2/1826.2/1943.4 ms (P50/P90/P99)  | 7429 tok/s out, 17246 tot, 37.15 req/s  | SLO 80.1%  | GPU 98.3% 1210W VRAM 275982.0/284208.0 MiB
+  c=128  err 0/512  in/out 264/200  | TTFT 760.1/1261.1/1266.0  TPOT 11.5/13.8/14.8  E2E 3093.7/3302.4/3573.7 ms (P50/P90/P99)  | 8260 tok/s out, 19173 tot, 41.3 req/s  | SLO 18.2%  | GPU 99.2% 1252W VRAM 279000.0/284208.0 MiB
+
+== chat_long (2000 in / 500 out)
+  c=1    err 0/40  in/out 1932/500  | TTFT 83.6/83.8/84.3  TPOT 2.7/2.8/2.8  E2E 1435.4/1466.2/1483.3 ms (P50/P90/P99)  | 347 tok/s out, 1686 tot, 0.69 req/s  | SLO 100.0%  | GPU 99.4% 726W VRAM 279000.0/284208.0 MiB
+  c=2    err 0/40  in/out 1932/500  | TTFT 96.4/102.8/158.1  TPOT 2.9/3.0/4.3  E2E 1552.8/1574.5/2218.7 ms (P50/P90/P99)  | 630 tok/s out, 3064 tot, 1.26 req/s  | SLO 100.0%  | GPU 100.0% 755W VRAM 279000.0/284208.0 MiB
+  c=4    err 0/40  in/out 1932/500  | TTFT 130.5/281.9/290.0  TPOT 3.2/3.4/4.2  E2E 1723.4/1848.2/2192.1 ms (P50/P90/P99)  | 1136 tok/s out, 5524 tot, 2.27 req/s  | SLO 100.0%  | GPU 97.7% 813W VRAM 279000.0/284208.0 MiB
+  c=8    err 0/40  in/out 1932/500  | TTFT 280.8/542.0/542.8  TPOT 3.6/4.0/4.2  E2E 2095.9/2235.3/2412.9 ms (P50/P90/P99)  | 1882 tok/s out, 9154 tot, 3.76 req/s  | SLO 82.5%  | GPU 100.0% 941W VRAM 279000.0/284208.0 MiB
+  c=16   err 0/64  in/out 1932/500  | TTFT 364.2/1038.8/1100.3  TPOT 5.8/6.5/8.2  E2E 3312.3/3803.4/4719.6 ms (P50/P90/P99)  | 2280 tok/s out, 11092 tot, 4.56 req/s  | SLO 67.2%  | GPU 100.0% 973W VRAM 280088.0/284208.0 MiB
+  c=32   err 0/128  in/out 1932/500  | TTFT 852.1/2039.2/2199.7  TPOT 6.9/8.2/11.5  E2E 4329.6/5214.8/6544.9 ms (P50/P90/P99)  | 3516 tok/s out, 17106 tot, 7.03 req/s  | SLO 24.2%  | GPU 100.0% 1156W VRAM 280088.0/284208.0 MiB
+  c=64   err 0/256  in/out 1932/500  | TTFT 1416.1/3276.5/4442.2  TPOT 11.3/13.9/20.5  E2E 7228.9/8782.8/12358.1 ms (P50/P90/P99)  | 4307 tok/s out, 20950 tot, 8.61 req/s  | SLO 10.2%  | GPU 100.0% 1245W VRAM 280088.0/284208.0 MiB
+  c=128  err 0/512  in/out 1932/500  | TTFT 1483.5/6180.9/8844.8  TPOT 23.6/26.4/37.3  E2E 13506.4/18136.7/22122.9 ms (P50/P90/P99)  | 4575 tok/s out, 22257 tot, 9.15 req/s  | SLO 5.9%  | GPU 100.0% 1271W VRAM 280088.0/284208.0 MiB
+
+== rag (8000 in / 800 out)
+  c=1    err 0/40  in/out 7493/800  | TTFT 273.4/274.5/275.7  TPOT 3.1/4.4/4.5  E2E 2769.1/3759.3/3867.4 ms (P50/P90/P99)  | 267 tok/s out, 2767 tot, 0.33 req/s  | SLO 100.0%  | GPU 99.5% 749W VRAM 280088.0/284208.0 MiB
+  c=2    err 0/40  in/out 7493/800  | TTFT 296.8/297.8/463.8  TPOT 3.3/4.8/5.4  E2E 2962.8/4163.2/4606.9 ms (P50/P90/P99)  | 487 tok/s out, 5047 tot, 0.61 req/s  | SLO 97.5%  | GPU 100.0% 812W VRAM 280088.0/284208.0 MiB
+  c=4    err 0/40  in/out 7493/800  | TTFT 299.6/559.0/1033.5  TPOT 4.0/5.9/6.1  E2E 3550.4/5052.6/5363.5 ms (P50/P90/P99)  | 796 tok/s out, 8247 tot, 0.99 req/s  | SLO 82.5%  | GPU 100.0% 889W VRAM 280088.0/284208.0 MiB
+  c=8    err 0/40  in/out 7493/800  | TTFT 304.6/1799.4/2147.1  TPOT 5.4/8.0/8.7  E2E 4781.8/7112.7/8020.3 ms (P50/P90/P99)  | 1174 tok/s out, 12169 tot, 1.47 req/s  | SLO 75.0%  | GPU 100.0% 1020W VRAM 280088.0/284208.0 MiB
+  c=16   err 0/64  in/out 7493/800  | TTFT 540.7/3373.4/4344.4  TPOT 9.2/12.8/15.0  E2E 8120.8/12571.2/14376.0 ms (P50/P90/P99)  | 1378 tok/s out, 14286 tot, 1.72 req/s  | SLO 46.9%  | GPU 100.0% 1063W VRAM 280088.0/284208.0 MiB
+  c=32   err 0/128  in/out 7493/800  | TTFT 579.3/5913.6/8572.0  TPOT 14.1/20.3/24.0  E2E 12757.3/18567.6/22786.5 ms (P50/P90/P99)  | 1840 tok/s out, 19079 tot, 2.3 req/s  | SLO 35.9%  | GPU 100.0% 1214W VRAM 280088.0/284208.0 MiB
+  c=64   err 0/256  in/out 7493/800  | TTFT 888.7/11194.7/17554.5  TPOT 25.4/38.8/45.5  E2E 22428.1/34802.5/42709.3 ms (P50/P90/P99)  | 2096 tok/s out, 21729 tot, 2.62 req/s  | SLO 27.3%  | GPU 100.0% 1264W VRAM 280088.0/284208.0 MiB
+  c=128  err 0/512  in/out 7493/800  | TTFT 1039.0/21925.5/35229.3  TPOT 49.1/74.6/86.8  E2E 42773.1/66775.0/83403.3 ms (P50/P90/P99)  | 2187 tok/s out, 22676 tot, 2.73 req/s  | SLO 8.6%  | GPU 99.7% 1278W VRAM 280090.0/284208.0 MiB
+
+== generation_longue (500 in / 2000 out)
+  c=1    err 0/40  in/out 542/2000  | TTFT 50.3/52.4/53.5  TPOT 3.9/4.0/4.0  E2E 7772.9/8052.1/8103.4 ms (P50/P90/P99)  | 262 tok/s out, 333 tot, 0.13 req/s  | SLO 100.0%  | GPU 99.8% 686W VRAM 280090.0/284208.0 MiB
+  c=2    err 0/40  in/out 542/2000  | TTFT 76.9/81.5/110.6  TPOT 4.0/4.1/4.2  E2E 8086.6/8283.5/8497.2 ms (P50/P90/P99)  | 501 tok/s out, 637 tot, 0.25 req/s  | SLO 100.0%  | GPU 99.5% 694W VRAM 280090.0/284208.0 MiB
+  c=4    err 0/40  in/out 542/2000  | TTFT 77.4/127.2/162.7  TPOT 4.2/4.3/4.4  E2E 8459.3/8701.9/8951.0 ms (P50/P90/P99)  | 943 tok/s out, 1198 tot, 0.47 req/s  | SLO 100.0%  | GPU 99.4% 711W VRAM 280090.0/284208.0 MiB
+  c=8    err 0/40  in/out 542/2000  | TTFT 78.6/187.1/187.6  TPOT 4.6/4.7/4.8  E2E 9284.8/9537.3/9740.6 ms (P50/P90/P99)  | 1711 tok/s out, 2175 tot, 0.86 req/s  | SLO 100.0%  | GPU 98.4% 812W VRAM 280090.0/284208.0 MiB
+  c=16   err 0/64  in/out 542/2000  | TTFT 84.9/343.3/344.0  TPOT 6.6/6.9/7.0  E2E 13439.4/13944.5/14146.9 ms (P50/P90/P99)  | 2370 tok/s out, 3012 tot, 1.18 req/s  | SLO 100.0%  | GPU 99.3% 834W VRAM 280090.0/284208.0 MiB
+  c=32   err 0/128  in/out 542/2000  | TTFT 131.9/648.5/650.6  TPOT 6.5/6.9/7.1  E2E 13108.1/13946.4/14368.7 ms (P50/P90/P99)  | 4779 tok/s out, 6074 tot, 2.39 req/s  | SLO 75.8%  | GPU 97.6% 1048W VRAM 280090.0/284208.0 MiB
+  c=64   err 0/256  in/out 542/2000  | TTFT 155.4/1082.7/1264.7  TPOT 8.7/9.2/9.6  E2E 17607.0/18793.0/19488.3 ms (P50/P90/P99)  | 7140 tok/s out, 9075 tot, 3.57 req/s  | SLO 75.4%  | GPU 99.8% 1195W VRAM 280090.0/284208.0 MiB
+  c=128  err 0/512  in/out 542/2000  | TTFT 212.9/2312.7/2539.8  TPOT 15.1/16.1/16.6  E2E 30870.0/32861.2/34425.5 ms (P50/P90/P99)  | 8294 tok/s out, 10542 tot, 4.15 req/s  | SLO 75.2%  | GPU 100.0% 1266W VRAM 280090.0/284208.0 MiB
+
+== Capacité : concurrence max avec >= 95% des requêtes sous TTFT 500 ms et TPOT 50 ms
+  chat_court         32 utilisateurs, 5386 tok/s, 26.93 req/s
+  chat_long          4 utilisateurs, 1136 tok/s, 2.27 req/s
+  rag                2 utilisateurs, 487 tok/s, 0.61 req/s
+  generation_longue  16 utilisateurs, 2370 tok/s, 1.18 req/s
+
+Excel : ws300.xlsx
+java_seccode: 23 fichiers pour 23 cas
+php_webgoat: 16 fichiers pour 16 cas
+railsgoat: 20 fichiers pour 22 cas
+juiceshop: 42 fichiers pour 52 cas
+webgoat_java: 53 fichiers pour 45 cas
+qwen27b-fast run1: 36 s, 60341 tokens générés, 1 tronqués, 0 erreurs
+qwen27b-fast run2: 31 s, 61971 tokens générés, 1 tronqués, 0 erreurs
+qwen27b-fast run3: 31 s, 62560 tokens générés, 1 tronqués, 0 erreurs
+java_seccode: 23 fichiers pour 23 cas
+php_webgoat: 16 fichiers pour 16 cas
+railsgoat: 20 fichiers pour 22 cas
+juiceshop: 42 fichiers pour 52 cas
+webgoat_java: 53 fichiers pour 45 cas
+qwen27b-think run1: 548 s, 1115229 tokens générés, 19 tronqués, 0 erreurs
+qwen27b-think run2: 530 s, 1074158 tokens générés, 21 tronqués, 0 erreurs
+qwen27b-think run3: 543 s, 1108109 tokens générés, 16 tronqués, 0 erreurs
+2026-12-01 07:35:55 terminé : ~/bench/cyber/out
+2026-12-01 07:35:55 bascule sur qwen3.8-flash-next
+2026-12-01 07:41:57 qwen3.8-flash-next prêt

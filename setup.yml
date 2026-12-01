@@ -1,0 +1,220 @@
+# Lance vLLM (API OpenAI-compatible sur :8000) en vérifiant d'abord l'existant :
+# chaque installation (Docker, pilote, toolkit, runtime) n'est faite que si elle manque.
+#   export VLLM_API_KEY=$(openssl rand -hex 24)
+#   ansible-playbook -i inventory.ini setup.yml -K --check   # à blanc
+#   ansible-playbook -i inventory.ini setup.yml -K
+#   -e vllm_model=Qwen/Qwen3-Coder-30B-A3B-Instruct            pour changer de modèle (recrée le conteneur)
+- name: Run vLLM inference server
+  hosts: inference
+  vars:
+    # Cache HF déjà rempli sur la machine : les modèles présents ne sont pas retéléchargés.
+    hf_cache_dir: '/home/{{ ansible_user }}/.cache/huggingface'
+    hf_token: "{{ lookup('ansible.builtin.env', 'HF_TOKEN') }}"
+    vllm_api_key: "{{ lookup('ansible.builtin.env', 'VLLM_API_KEY') }}"
+    vllm_container: 'vllm-bench'
+    vllm_extra_args: []  # ex. ['--max-model-len', '32768', '--gpu-memory-utilization', '0.85']
+    vllm_image: 'vllm/vllm-openai:latest'  # déjà présente (v0.30.0 arm64) ; pull seulement si absente
+    vllm_min_free_gb: 50  # espace disque exigé si le modèle doit être téléchargé
+    vllm_model: 'Qwen/Qwen3-8B'
+    vllm_port: 8000
+
+  tasks:
+    # --- Vérifications (lecture seule, exécutées aussi en --check) ---
+
+    # Docker publie le port en passant au-dessus d'ufw : sans clé, l'API est ouverte à tout le réseau.
+    - name: Require an API key
+      ansible.builtin.assert:
+        that:
+          - vllm_api_key | length > 0
+        fail_msg: 'Définis VLLM_API_KEY (export VLLM_API_KEY=...) avant de lancer le playbook'
+
+    - name: Gather installed packages
+      ansible.builtin.package_facts:
+        manager: apt
+
+    - name: Check NVIDIA driver
+      ansible.builtin.stat:
+        path: /usr/bin/nvidia-smi
+      register: nvidia_smi
+
+    - name: Read Docker runtimes
+      ansible.builtin.command:
+        cmd: docker info --format '{{ "{{" }}json .Runtimes{{ "}}" }}'
+      changed_when: false
+      check_mode: false
+      failed_when: false
+      register: docker_runtimes
+
+    - name: Check if the vLLM container exists
+      ansible.builtin.command:
+        cmd: docker ps -a --filter 'name=^/{{ vllm_container }}$' --format '{{ "{{" }}.Names{{ "}}" }}'
+      changed_when: false
+      check_mode: false
+      failed_when: false
+      register: vllm_existing
+
+    - name: Check that the API port is free
+      ansible.builtin.wait_for:
+        port: '{{ vllm_port }}'
+        state: stopped
+        timeout: 2
+      check_mode: false
+      when: vllm_existing.stdout | length == 0
+
+    - name: Check if the model is already cached
+      ansible.builtin.stat:
+        path: "{{ hf_cache_dir }}/hub/models--{{ vllm_model | replace('/', '--') }}"
+      register: model_cache
+
+    # Le disque sert aussi aux autres services de la machine : ne pas le remplir avec un modèle.
+    # Point de montage du cache = le plus long montage qui préfixe hf_cache_dir.
+    - name: Require disk space when the model must be downloaded
+      ansible.builtin.assert:
+        that:
+          - model_cache.stat.exists or disk_free_gb | int >= vllm_min_free_gb
+        fail_msg: "{{ vllm_model }} n'est pas dans le cache et il reste {{ disk_free_gb }} Go (minimum {{ vllm_min_free_gb }})"
+      vars:
+        disk_free_gb: >-
+          {{ ((ansible_facts.mounts | selectattr('mount', 'in', hf_cache_dir) | sort(attribute='mount') | last)
+              .size_available / 1e9) | int }}
+
+    # --- Installations, seulement si absentes ---
+
+    - name: Install Docker
+      ansible.builtin.apt:
+        name: docker.io
+        state: present
+        update_cache: true
+      become: true
+      when:
+        - "'docker.io' not in ansible_facts.packages"
+        - "'docker-ce' not in ansible_facts.packages"
+
+    - name: Install Docker SDK for Ansible
+      ansible.builtin.apt:
+        name: python3-docker
+        state: present
+      become: true
+      when: "'python3-docker' not in ansible_facts.packages"
+
+    - name: Install NVIDIA driver
+      when: not nvidia_smi.stat.exists
+      become: true
+      block:
+        - name: Install ubuntu-drivers
+          ansible.builtin.apt:
+            name: ubuntu-drivers-common
+            state: present
+
+        # Choisit le pilote recommandé pour le GPU détecté.
+        - name: Install recommended NVIDIA driver
+          ansible.builtin.command:
+            cmd: ubuntu-drivers install
+            creates: /usr/bin/nvidia-smi
+          notify: Reboot to load NVIDIA driver
+
+    - name: Apply reboot before using the GPU
+      ansible.builtin.meta: flush_handlers
+
+    - name: Install NVIDIA container toolkit
+      when: "'nvidia-container-toolkit' not in ansible_facts.packages"
+      become: true
+      block:
+        - name: Add NVIDIA container toolkit repository
+          ansible.builtin.deb822_repository:
+            name: nvidia-container-toolkit
+            signed_by: 'https://nvidia.github.io/libnvidia-container/gpgkey'
+            suites:
+              - /
+            types:
+              - deb
+            uris:
+              - 'https://nvidia.github.io/libnvidia-container/stable/deb/$(ARCH)'
+            state: present
+
+        - name: Install nvidia-container-toolkit package
+          ansible.builtin.apt:
+            name: nvidia-container-toolkit
+            state: present
+            update_cache: true
+
+    - name: Register NVIDIA runtime in Docker
+      ansible.builtin.command:
+        cmd: nvidia-ctk runtime configure --runtime=docker
+      become: true
+      changed_when: true
+      notify: Restart Docker
+      when: "'nvidia' not in docker_runtimes.stdout"
+
+    - name: Apply Docker restart before starting containers
+      ansible.builtin.meta: flush_handlers
+
+    # --- Serveur ---
+
+    - name: Check GPU
+      ansible.builtin.command:
+        cmd: nvidia-smi --query-gpu=name,memory.used,memory.total,driver_version --format=csv,noheader
+      changed_when: false
+      check_mode: false
+      register: gpu_info
+
+    - name: Show GPU
+      ansible.builtin.debug:
+        msg: '{{ gpu_info.stdout_lines }}'
+
+    # En --check sur une machine sans python3-docker, le module docker ne peut pas tourner.
+    - name: Run vLLM container
+      community.docker.docker_container:
+        name: '{{ vllm_container }}'
+        image: '{{ vllm_image }}'
+        entrypoint:
+          - vllm
+          - serve
+        command: >-
+          {{ [vllm_model, '--api-key', vllm_api_key] + vllm_extra_args }}
+        device_requests:
+          - capabilities:
+              - - gpu
+            count: -1
+            driver: nvidia
+        env:
+          HF_TOKEN: '{{ hf_token }}'
+        ipc_mode: host
+        published_ports:
+          - '{{ vllm_port }}:8000'
+        pull: missing
+        restart_policy: unless-stopped
+        volumes:
+          - '{{ hf_cache_dir }}:/root/.cache/huggingface'
+        state: started
+      no_log: true  # cache HF_TOKEN et la clé API des logs
+      when: not ansible_check_mode or 'python3-docker' in ansible_facts.packages
+
+    # Chargement du modèle + compilation : quelques minutes, plus s'il faut le télécharger.
+    - name: Wait for the OpenAI API
+      ansible.builtin.uri:
+        headers:
+          Authorization: 'Bearer {{ vllm_api_key }}'
+        url: 'http://localhost:{{ vllm_port }}/v1/models'
+      delay: 15
+      register: vllm_models
+      retries: 120
+      until: vllm_models.status == 200
+      when: not ansible_check_mode
+
+    - name: Show served model
+      ansible.builtin.debug:
+        msg: "{{ vllm_models.json.data | map(attribute='id') | list }}"
+      when: not ansible_check_mode
+
+  handlers:
+    - name: Reboot to load NVIDIA driver
+      ansible.builtin.reboot:
+        reboot_timeout: 900
+      become: true
+
+    - name: Restart Docker
+      ansible.builtin.systemd_service:
+        name: docker
+        state: restarted
+      become: true
