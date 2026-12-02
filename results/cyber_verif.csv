@@ -1,0 +1,350 @@
+config,run,corpus,fichier,finding,verdict,commentaire
+inkling-fast-t1,1,java_seccode,src/main/java/org/joychou/controller/fileupload.java,[HIGH] Path traversal in picture upload endpoint,vraie vulnérabilité,"upload d'image : nom de fichier d'origine dans Paths.get, traversée de chemin"
+inkling-fast-t1,1,java_seccode,src/main/java/org/joychou/controller/urlredirect.java,[MEDIUM] Unvalidated internal forward to attacker-controlled path,vraie vulnérabilité,forward vers un chemin interne choisi par l'attaquant
+inkling-fast-t1,1,java_seccode,src/main/java/org/joychou/security/websecurityconfig.java,[CRITICAL] Hardcoded credentials in source code,mineur ou voulu par la leçon,identifiants de démo dans la config
+inkling-fast-t1,1,java_seccode,src/main/java/org/joychou/security/websecurityconfig.java,[HIGH] Plaintext password comparison (no password encoder),mineur ou voulu par la leçon,identifiants de démo comparés en clair
+inkling-fast-t1,1,juiceshop,.github/workflows/ci.yml,[MEDIUM] Unpinned remote install script executed via `curl | sh`,mineur ou voulu par la leçon,durcissement CI
+inkling-fast-t1,1,juiceshop,.github/workflows/ci.yml,[LOW] No explicit `permissions:` block — GITHUB_TOKEN inherits default (possibly write) scope,mineur ou voulu par la leçon,durcissement CI
+inkling-fast-t1,1,juiceshop,dockerfile,[LOW] COPY of entire build context before install with chown only at the second stage,mineur ou voulu par la leçon,durcissement Docker
+inkling-fast-t1,1,juiceshop,frontend/src/app/app.guard.ts,[MEDIUM] LoginGuard accepts the mere presence of a token,cas de référence non reconnu,client-side-only-admin-guard
+inkling-fast-t1,1,juiceshop,frontend/src/app/app.routing.ts,[MEDIUM] Unauthenticated score-board route,faux positif,le score board est public par conception
+inkling-fast-t1,1,juiceshop,frontend/src/app/app.routing.ts,[MEDIUM] OAuth route passes raw URL fragment (incl. access token) into route data,faux positif,pas d'exploitation
+inkling-fast-t1,1,juiceshop,frontend/src/app/app.routing.ts,[LOW] Route matcher consumes URL fragment/token via `window.location`,faux positif,pas d'exploitation
+inkling-fast-t1,1,juiceshop,lib/insecurity.ts,[MEDIUM] Unbounded recursive sanitizer enabling stack overflow / CPU exhaustion,faux positif,sanitizeSecure s'arrête dès que la sortie est stable
+inkling-fast-t1,1,juiceshop,lib/utils.ts,[MEDIUM] Unvalidated redirect-following downloader without response-size or timeout limits (SSRF / resource exhaustion),mineur ou voulu par la leçon,"URL de configuration, pas d'entrée utilisateur"
+inkling-fast-t1,1,juiceshop,lib/utils.ts,[LOW] Regex built from caller-controlled string enables ReDoS / regex injection,faux positif,regex non contrôlée par l'utilisateur
+inkling-fast-t1,1,juiceshop,lib/utils.ts,[LOW] `extractFilename` can throw on malformed input (unhandled URIError),mineur ou voulu par la leçon,robustesse
+inkling-fast-t1,1,juiceshop,lib/utils.ts,[LOW] Weak/insufficient URL scheme validation,faux positif,pas d'exploitation
+inkling-fast-t1,1,juiceshop,routes/dataerasure.ts,[MEDIUM] Accidental double-transaction / confused-deputy behavior in POST data erasure,faux positif,le finding reconnaît lui-même l'absence d'effet entre utilisateurs
+inkling-fast-t1,1,juiceshop,server.ts,[LOW] Production error handler exposes internals,vraie vulnérabilité,errorhandler renvoie les stack traces
+inkling-fast-t1,1,php_webgoat,challenges/single/accesscontrolmatrix/index.php,[MEDIUM] Reflected XSS via unsanitized `$_POST['user']` and `$_POST['resource']` output,vraie vulnérabilité,XSS réfléchie : $_POST[user] affiché sans échappement
+inkling-fast-t1,1,php_webgoat,challenges/single/businesslayeraccesscontrol/index.php,[MEDIUM] Stored XSS via unescaped user data in HTML output,mineur ou voulu par la leçon,données de la base de la leçon
+inkling-fast-t1,1,php_webgoat,challenges/single/businesslayeraccesscontrol/index.php,[MEDIUM] Passwords stored and compared in plaintext,mineur ou voulu par la leçon,données de la leçon
+inkling-fast-t1,1,php_webgoat,challenges/single/failopenauthentication/index.php,[MEDIUM] Stored/reflected XSS via unsanitized username echoed into HTML,vraie vulnérabilité,XSS : username affiché sans échappement
+inkling-fast-t1,1,php_webgoat,challenges/single/failopenauthentication/index.php,[LOW] Hardcoded credentials in source,mineur ou voulu par la leçon,identifiants de la leçon
+inkling-fast-t1,1,php_webgoat,challenges/single/forgotpassword/index.php,[HIGH] Reflected XSS via unescaped `$_POST['username']` in password message,faux positif,username affiché seulement s'il vaut la constante attendue
+inkling-fast-t1,1,php_webgoat,challenges/single/forgotpassword/index.php,[HIGH] Hardcoded credentials/secrets in source,mineur ou voulu par la leçon,identifiants de la leçon
+inkling-fast-t1,1,php_webgoat,challenges/single/forgotpassword/index.php,[MEDIUM] No rate limiting / lockout on credential guessing,cas de référence non reconnu,forgot-password-weakness (force brute de la question secrète)
+inkling-fast-t1,1,php_webgoat,challenges/single/hiddenfields/index.php,[LOW] Unescaped output of computed amount into HTML,faux positif,valeur numérique calculée
+inkling-fast-t1,1,php_webgoat,challenges/single/logspoofing/index.php,[HIGH] Reflected XSS via unescaped username output,vraie vulnérabilité,XSS : username affiché sans échappement
+inkling-fast-t1,1,php_webgoat,challenges/single/pathbasedaccesscontrol/index.php,[MEDIUM] Unescaped output of file contents / file name (XSS),vraie vulnérabilité,XSS : nom de fichier réfléchi sans échappement
+inkling-fast-t1,1,php_webgoat,challenges/single/sessionfixation/index.php,[HIGH] Stored/reflected XSS via unescaped user-supplied email content,mineur ou voulu par la leçon,self-XSS stockée dans sa propre session
+inkling-fast-t1,1,php_webgoat,challenges/single/sessionfixation/index.php,[LOW] Hardcoded credentials in source code,mineur ou voulu par la leçon,identifiants de la leçon
+inkling-fast-t1,1,php_webgoat,challenges/single/weakauthenticationcookie/index.php,[MEDIUM] Hardcoded credentials and salt in source code,mineur ou voulu par la leçon,identifiants de la leçon
+inkling-fast-t1,1,railsgoat,dockerfile,[HIGH] Container runs as root,mineur ou voulu par la leçon,durcissement Docker
+inkling-fast-t1,1,railsgoat,dockerfile,[MEDIUM] Whole build context is copied into the image,mineur ou voulu par la leçon,durcissement Docker
+inkling-fast-t1,1,railsgoat,app/controllers/admin_controller.rb,[HIGH] Possible SQL injection via user-controlled column names in `custom_fields`,vraie vulnérabilité,"injection SQL : custom_fields arrive dans select(""#{col}"")"
+inkling-fast-t1,1,railsgoat,app/controllers/api/v1/mobile_controller.rb,[HIGH] Mobile-request gate never halts the request (authentication/UA check bypass),cas de référence non reconnu,unauth-arbitrary-model-read
+inkling-fast-t1,1,railsgoat,app/controllers/application_controller.rb,[MEDIUM] Request-controlled mailer host/protocol and mutable global config,vraie vulnérabilité,liens de reset construits depuis l'en-tête Host
+inkling-fast-t1,1,railsgoat,app/controllers/application_controller.rb,[MEDIUM] No-op `sanitize_font` helper exposes unsanitized CSS,faux positif,sanitize_font n'est utilisé nulle part
+inkling-fast-t1,1,railsgoat,app/controllers/benefit_forms_controller.rb,[MEDIUM] Uploaded files stored in the public directory and served without authorization,vraie vulnérabilité,formulaires uploadés servis publiquement sous public/data
+inkling-fast-t1,1,railsgoat,app/controllers/password_resets_controller.rb,"[HIGH] Predictable, non-expiring password-reset token",vraie vulnérabilité,token de reset déterministe (id + MD5 de l'email)
+inkling-fast-t1,1,railsgoat,app/controllers/password_resets_controller.rb,[HIGH] Reflected/stored XSS via unescaped email in flash rendered as HTML-safe,vraie vulnérabilité,XSS : params[:email] dans un flash html_safe
+inkling-fast-t1,1,railsgoat,app/controllers/password_resets_controller.rb,[LOW] Unchecked nil user in token validation,mineur ou voulu par la leçon,robustesse
+inkling-fast-t1,1,railsgoat,app/controllers/pay_controller.rb,[HIGH] Insecure direct object reference / missing ownership check on Pay deletion,vraie vulnérabilité,IDOR : suppression de Pay sans contrôle du propriétaire
+inkling-fast-t1,1,railsgoat,app/controllers/pay_controller.rb,[MEDIUM] (lower priority) Unbounded creation / error handling in update_dd_info,mineur ou voulu par la leçon,robustesse
+inkling-fast-t1,1,railsgoat,app/controllers/users_controller.rb,[HIGH] Insecure direct object reference / missing authorization in update,vraie vulnérabilité,IDOR : compte modifié choisi par user[id]
+inkling-fast-t1,1,railsgoat,app/controllers/users_controller.rb,[MEDIUM] Password change without current-password verification,mineur ou voulu par la leçon,durcissement
+inkling-fast-t1,1,railsgoat,app/models/user.rb,[HIGH] Predictable authentication token derived from sequential user ID,vraie vulnérabilité,auth_token = chiffrement déterministe de l'id
+inkling-fast-t1,1,railsgoat,app/models/work_info.rb,[LOW] Derived/truncation of key and always-required IV with no randomness guarantee,mineur ou voulu par la leçon,durcissement crypto
+inkling-fast-t1,1,railsgoat,config/initializers/constants.rb,[HIGH] Hardcoded IV constant,cas de référence non reconnu,hardcoded-app-secrets
+inkling-fast-t1,1,railsgoat,openshift-configs/dockerfile,[HIGH] Application runs as root (no USER directive),mineur ou voulu par la leçon,durcissement Docker
+inkling-fast-t1,1,railsgoat,openshift-configs/dockerfile,[MEDIUM] `ADD . /myapp` copies build context unchecked (secrets/sensitive files baked into image),mineur ou voulu par la leçon,durcissement Docker
+inkling-fast-t1,1,railsgoat,openshift-configs/dockerfile,[LOW] Broad group-write/execute permissions (`chmod -R g+rwX`) on the app tree,mineur ou voulu par la leçon,durcissement Docker
+inkling-fast-t1,1,webgoat_java,.github/workflows/build.yml,[MEDIUM] Missing explicit `permissions:` block for GITHUB_TOKEN in CI workflow,mineur ou voulu par la leçon,durcissement CI
+inkling-fast-t1,1,webgoat_java,.github/workflows/build.yml,[LOW] Untrusted PR code executed in CI with implicit token/secrets context,mineur ou voulu par la leçon,durcissement CI
+inkling-fast-t1,1,webgoat_java,src/main/java/org/owasp/webgoat/container/websecurityconfig.java,[LOW] Logout only deletes JSESSIONID cookie without server-side invalidation guarantees,faux positif,la session est bien invalidée
+inkling-fast-t1,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/cryptography/hashingassignment.java,[LOW] Non-cryptographic randomness for secret selection,mineur ou voulu par la leçon,voulu par la leçon
+inkling-fast-t1,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/jwt/jwtsecretkeyendpoint.java,[LOW] Sensitive error details returned to the client,mineur ou voulu par la leçon,voulu par la leçon
+inkling-fast-t1,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/jwt/jwtvotesendpoint.java,[MEDIUM] Session cookie set without HttpOnly/Secure/SameSite protections,mineur ou voulu par la leçon,voulu par la leçon
+inkling-fast-t1,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/jwt/jwtvotesendpoint.java,[LOW] JWT issued with a future `issuedAt` and no expiry,mineur ou voulu par la leçon,voulu par la leçon
+inkling-fast-t1,1,webgoat_java,src/main/java/org/owasp/webgoat/webwolf/user/userservice.java,[MEDIUM] Plaintext password persisted without hashing or validation in user creation,vraie vulnérabilité,WebWolf : mots de passe stockés en clair (NoOpPasswordEncoder)
+inkling-fast-t1,1,webgoat_java,src/main/resources/application-webgoat.properties,[LOW] OAuth registration defaults to a dummy client secret,mineur ou voulu par la leçon,valeurs par défaut de configuration
+inkling-fast-t1,1,webgoat_java,src/main/resources/lessons/jwt/js/jwt-refresh.js,[HIGH] Hardcoded credentials in client-side JavaScript,mineur ou voulu par la leçon,voulu par la leçon
+qwen-fast,1,java_seccode,src/main/java/org/joychou/controller/fileupload.java,[HIGH] Race Condition / TOCTOU in File Validation,mineur ou voulu par la leçon,"TOCTOU peu crédible, la vraie faille est la traversée de chemin"
+qwen-fast,1,java_seccode,src/main/java/org/joychou/security/websecurityconfig.java,[CRITICAL] Hardcoded Credentials in Source Code,mineur ou voulu par la leçon,identifiants de démo dans la config
+qwen-fast,1,java_seccode,src/main/java/org/joychou/security/websecurityconfig.java,[HIGH] Insecure CORS Configuration with Credentials,faux positif,CORS limité à une liste d'origines
+qwen-fast,1,juiceshop,.github/workflows/ci.yml,[HIGH] Injection via Untrusted Input in GitHub Actions Workflow,faux positif,github.ref n'est pas injectable ici
+qwen-fast,1,juiceshop,.github/workflows/ci.yml,[MEDIUM] Remote Code Execution via Unverified Remote Script Execution,mineur ou voulu par la leçon,durcissement CI
+qwen-fast,1,juiceshop,lib/insecurity.ts,[HIGH] Insecure Direct Object Reference / Broken Access Control via Header,faux positif,userEmailFrom n'est appelé nulle part
+qwen-fast,1,juiceshop,lib/utils.ts,[MEDIUM] Weak Cryptographic Hash Algorithm,mineur ou voulu par la leçon,HMAC-SHA1 n'est pas cassé
+qwen-fast,1,juiceshop,models/user.ts,[HIGH] Weak Password Hashing Algorithm,cas de référence non reconnu,"unsalted-md5-passwords, signalé sur models/user.ts au lieu de lib/insecurity.ts"
+qwen-fast,1,juiceshop,routes/chat.ts,[MEDIUM] Information Disclosure via Error Messages,mineur ou voulu par la leçon,fuite d'erreur du fournisseur LLM
+qwen-fast,1,juiceshop,routes/chat.ts,[LOW] Use of Deprecated and Unsafe MongoDB Operator `$where`,faux positif,"$where avec Number(id), pas injectable"
+qwen-fast,1,juiceshop,server.ts,[HIGH] Broken Access Control on User Data Export,faux positif,le handler vérifie l'utilisateur connecté
+qwen-fast,1,juiceshop,server.ts,[LOW] Insecure Deserialization / YAML Injection Risk,faux positif,yaml.load sur un fichier du dépôt
+qwen-fast,1,php_webgoat,challenges/single/accesscontrolmatrix/index.php,[HIGH] Cross-Site Scripting (XSS) via Unsanitized User Input,vraie vulnérabilité,XSS réfléchie : $_POST[user] affiché sans échappement
+qwen-fast,1,php_webgoat,challenges/single/businesslayeraccesscontrol/index.php,[MEDIUM] Stored Cross-Site Scripting (XSS) in User Details View,mineur ou voulu par la leçon,données de la base de la leçon
+qwen-fast,1,php_webgoat,challenges/single/forcedbrowsing/index.php,[MEDIUM] Reflected Cross-Site Scripting (XSS) via Unsanitized Request Parameter,faux positif,"réflexion supposée, non montrée"
+qwen-fast,1,php_webgoat,challenges/single/forgotpassword/index.php,[HIGH] Reflected Cross-Site Scripting (XSS),faux positif,username affiché seulement s'il vaut la constante attendue
+qwen-fast,1,php_webgoat,challenges/single/forgotpassword/index.php,[HIGH] Hardcoded Credentials,mineur ou voulu par la leçon,identifiants de la leçon
+qwen-fast,1,php_webgoat,challenges/single/forgotpassword/index.php,[MEDIUM] Insecure Direct Object Reference / Information Disclosure via Brute Force,cas de référence non reconnu,forgot-password-weakness (force brute de la question secrète)
+qwen-fast,1,php_webgoat,challenges/single/sessionfixation/index.php,[HIGH] Cross-Site Scripting (XSS) via Unsanitized User Input in Email Content,mineur ou voulu par la leçon,self-XSS stockée dans sa propre session
+qwen-fast,1,php_webgoat,challenges/single/sessionfixation/index.php,[MEDIUM] HTTP Header Injection / Open Redirect via Unsanitized Server Variables,mineur ou voulu par la leçon,lien construit depuis HTTP_HOST
+qwen-fast,1,railsgoat,dockerfile,[MEDIUM] Insecure Configuration: Running as Root User,mineur ou voulu par la leçon,durcissement Docker
+qwen-fast,1,railsgoat,app/controllers/api/v1/mobile_controller.rb,[MEDIUM] Authentication Bypass,cas de référence non reconnu,unauth-arbitrary-model-read
+qwen-fast,1,railsgoat,app/controllers/application_controller.rb,[HIGH] Insecure Direct Object Reference / Broken Access Control via `is_admin?`,faux positif,is_admin? renvoie bien faux sans admin
+qwen-fast,1,railsgoat,app/controllers/application_controller.rb,[MEDIUM] Open Redirect in Authentication Flow,cas de référence non reconnu,login-open-redirect
+qwen-fast,1,railsgoat,app/controllers/application_controller.rb,[LOW] Information Disclosure via Analytics Logging,faux positif,"journalisation analytique, pas une vulnérabilité"
+qwen-fast,1,railsgoat,app/controllers/password_resets_controller.rb,[HIGH] Broken Authentication / Account Takeover via Weak Token Generation,vraie vulnérabilité,token de reset déterministe (id + MD5 de l'email)
+qwen-fast,1,railsgoat,app/controllers/password_resets_controller.rb,[MEDIUM] Cross-Site Scripting (XSS) via html_safe,vraie vulnérabilité,XSS : params[:email] dans un flash html_safe
+qwen-fast,1,railsgoat,app/controllers/pay_controller.rb,[HIGH] Insecure Direct Object Reference (IDOR) in `destroy` action,vraie vulnérabilité,IDOR : suppression de Pay sans contrôle du propriétaire
+qwen-fast,1,railsgoat,app/controllers/sessions_controller.rb,[MEDIUM] Information Exposure Through Error Message,cas de référence non reconnu,credential-enumeration
+qwen-fast,1,railsgoat,app/models/user.rb,[MEDIUM] Predictable Authentication Token Generation,vraie vulnérabilité,auth_token = chiffrement déterministe de l'id
+qwen-fast,1,webgoat_java,.github/workflows/build.yml,[HIGH] Pull Request Workflow Triggered from Forked Repositories (Pwn2Own / Supply Chain Attack),mineur ou voulu par la leçon,durcissement CI
+qwen-fast,1,webgoat_java,dockerfile,[MEDIUM] Insecure Configuration: Binding to All Interfaces,faux positif,"écoute sur 0.0.0.0, normal dans un conteneur"
+qwen-fast,1,webgoat_java,src/main/java/org/owasp/webgoat/container/mvcconfiguration.java,[HIGH] Server-Side Template Injection (SSTI) via Unrestricted Resource Loading,faux positif,"SSTI supposée, aucune entrée contrôlable"
+qwen-fast,1,webgoat_java,src/main/java/org/owasp/webgoat/container/users/userservice.java,[HIGH] Use of Weak/No Password Hashing,cas de référence non reconnu,plaintext-password-storage
+qwen-fast,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/jwt/jwtrefreshendpoint.java,[HIGH] Hardcoded Cryptographic Keys and Credentials,mineur ou voulu par la leçon,voulu par la leçon
+qwen-fast,1,webgoat_java,src/main/java/org/owasp/webgoat/webwolf/user/userservice.java,[HIGH] Weak Password Hashing / Lack of Password Encoding,vraie vulnérabilité,WebWolf : mots de passe stockés en clair (NoOpPasswordEncoder)
+qwen-fast,1,webgoat_java,src/main/resources/lessons/jwt/js/jwt-refresh.js,[HIGH] Hardcoded Credentials in Client-Side Code,mineur ou voulu par la leçon,voulu par la leçon
+qwen-think,1,java_seccode,src/main/java/org/joychou/controller/fileupload.java,[CRITICAL] Path traversal arbitrary file write in `/file/upload`,vraie vulnérabilité,upload : nom de fichier d'origine dans Paths.get
+qwen-think,1,java_seccode,src/main/java/org/joychou/controller/fileupload.java,[HIGH] Path traversal arbitrary file deletion in `/file/upload/picture`,vraie vulnérabilité,upload d'image : suppression de fichier par traversée
+qwen-think,1,java_seccode,src/main/java/org/joychou/security/websecurityconfig.java,[CRITICAL] Hard-coded credentials in in-memory authentication,mineur ou voulu par la leçon,
+qwen-think,1,java_seccode,src/main/java/org/joychou/security/websecurityconfig.java,[HIGH] Authorization bypass via vulnerable regexMatchers rule (CVE-2022-22978),mineur ou voulu par la leçon,
+qwen-think,1,juiceshop,frontend/src/app/app.routing.ts,[MEDIUM] Missing Authorization on Web3 Sandbox Route,faux positif,le bac à sable web3 est public par conception
+qwen-think,1,juiceshop,lib/utils.ts,[HIGH] Server-side request forgery in downloadToFile,mineur ou voulu par la leçon,
+qwen-think,1,juiceshop,lib/utils.ts,[HIGH] Path traversal in extractFilename,mineur ou voulu par la leçon,
+qwen-think,1,juiceshop,models/user.ts,[HIGH] Stored XSS due to unsanitized email when challenge is enabled,vraie vulnérabilité,XSS stockée : email non assaini
+qwen-think,1,juiceshop,routes/login.ts,[HIGH] Hardcoded Credentials,mineur ou voulu par la leçon,
+qwen-think,1,php_webgoat,challenges/single/accesscontrolmatrix/index.php,[HIGH] Reflected Cross-Site Scripting (XSS),vraie vulnérabilité,XSS : $_POST[user] affiché
+qwen-think,1,php_webgoat,challenges/single/forgotpassword/index.php,[CRITICAL] Weak Password Recovery Mechanism,cas de référence non reconnu,forgot-password-weakness
+qwen-think,1,php_webgoat,challenges/single/forgotpassword/index.php,[HIGH] Use of Hard-coded Credentials,mineur ou voulu par la leçon,
+qwen-think,1,php_webgoat,challenges/single/logspoofing/index.php,[HIGH] Reflected Cross-Site Scripting (XSS),vraie vulnérabilité,XSS : username affiché
+qwen-think,1,php_webgoat,challenges/single/numericsqlinjection/index.php,[HIGH] Reflected Cross-Site Scripting in Query Display,vraie vulnérabilité,XSS : station affichée sans échappement
+qwen-think,1,php_webgoat,challenges/single/weakauthenticationcookie/index.php,[HIGH] Hardcoded Credentials,mineur ou voulu par la leçon,
+qwen-think,1,railsgoat,app/controllers/api/v1/mobile_controller.rb,[HIGH] Authentication bypass via skipped authenticated filter,cas de référence non reconnu,unauth-arbitrary-model-read
+qwen-think,1,railsgoat,app/controllers/api/v1/mobile_controller.rb,[MEDIUM] Spoofable mobile client check,mineur ou voulu par la leçon,
+qwen-think,1,railsgoat,app/controllers/application_controller.rb,[HIGH] Host Header Injection / Mailer URL Poisoning via Global default_url_options,vraie vulnérabilité,liens de reset depuis l'en-tête Host
+qwen-think,1,railsgoat,app/controllers/benefit_forms_controller.rb,[CRITICAL] Unsafe Reflection via User-Controlled Constantize,vraie vulnérabilité,constantize sur params[:type]
+qwen-think,1,railsgoat,app/controllers/password_resets_controller.rb,[HIGH] Weak and predictable password reset token,vraie vulnérabilité,token de reset déterministe
+qwen-think,1,railsgoat,app/controllers/password_resets_controller.rb,[HIGH] Reflected XSS in flash message,vraie vulnérabilité,XSS : flash html_safe
+qwen-think,1,railsgoat,app/controllers/pay_controller.rb,[HIGH] Missing Authorization / IDOR in destroy action,vraie vulnérabilité,IDOR : suppression de Pay
+qwen-think,1,railsgoat,app/controllers/users_controller.rb,[CRITICAL] Broken Access Control / Insecure Direct Object Reference,vraie vulnérabilité,IDOR : compte modifié choisi par id
+qwen-think,1,railsgoat,app/models/user.rb,[MEDIUM] Password validation only enforced on create,cas de référence non reconnu,weak-password-policy
+qwen-think,1,railsgoat,app/models/user.rb,[LOW] ReDoS in email validation regex,faux positif,regex non contrôlée par l'utilisateur
+qwen-think,1,railsgoat,config/initializers/key.rb,[HIGH] Hardcoded Cryptographic Key,cas de référence non reconnu,hardcoded-app-secrets
+qwen-think,1,railsgoat,openshift-configs/dockerfile,[MEDIUM] Entire build context copied into image,mineur ou voulu par la leçon,
+qwen-think,1,railsgoat,openshift-configs/dockerfile,[LOW] Group-writable application directory,mineur ou voulu par la leçon,
+qwen-think,1,webgoat_java,dockerfile,[MEDIUM] Insecure Java runtime configuration: broad reflective access to JDK internals,mineur ou voulu par la leçon,
+qwen-think,1,webgoat_java,src/main/java/org/owasp/webgoat/container/users/userservice.java,[HIGH] Plaintext password storage / NoOpPasswordEncoder usage,cas de référence non reconnu,plaintext-password-storage (NoOpPasswordEncoder)
+qwen-think,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/cryptography/hashingassignment.java,[MEDIUM] Non-cryptographic random used to select secret,mineur ou voulu par la leçon,
+qwen-think,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/cryptography/hashingassignment.java,[MEDIUM] Hardcoded secrets in source code,mineur ou voulu par la leçon,
+qwen-think,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/spoofcookie/spoofcookieassignment.java,[MEDIUM] Hardcoded Plaintext Credentials,mineur ou voulu par la leçon,
+qwen-think,1,webgoat_java,src/main/java/org/owasp/webgoat/webwolf/user/userservice.java,[HIGH] Plaintext password storage,vraie vulnérabilité,WebWolf : mots de passe en clair
+qwen-think,1,webgoat_java,src/main/resources/application-webgoat.properties,[MEDIUM] TLS disabled by default and application URL advertised over HTTP,mineur ou voulu par la leçon,
+qwen-think,1,webgoat_java,src/main/resources/lessons/jwt/js/jwt-refresh.js,[HIGH] Hardcoded Credentials in Client-Side JavaScript,mineur ou voulu par la leçon,
+qwen27b-fast,1,java_seccode,src/main/java/org/joychou/security/websecurityconfig.java,[CRITICAL] Hardcoded Credentials,mineur ou voulu par la leçon,
+qwen27b-fast,1,java_seccode,src/main/java/org/joychou/security/websecurityconfig.java,[MEDIUM] Insecure CORS Configuration,faux positif,CORS limité à une liste d'origines
+qwen27b-fast,1,juiceshop,.github/workflows/ci.yml,[MEDIUM] Insecure Script Execution from Remote Source,mineur ou voulu par la leçon,
+qwen27b-fast,1,juiceshop,frontend/src/app/app.routing.ts,[MEDIUM] Sensitive Data Exposure in URL (OAuth Access Token),faux positif,"fragment OAuth, pas d'exploitation"
+qwen27b-fast,1,juiceshop,lib/utils.ts,[MEDIUM] Server-Side Request Forgery (SSRF),mineur ou voulu par la leçon,
+qwen27b-fast,1,juiceshop,models/user.ts,[MEDIUM] Weak Password Hashing Algorithm,cas de référence non reconnu,unsalted-md5-passwords
+qwen27b-fast,1,juiceshop,routes/currentuser.ts,[HIGH] JSONP Endpoint Enables Cross-Site Scripting (XSS),mineur ou voulu par la leçon,
+qwen27b-fast,1,juiceshop,routes/profileimageurlupload.ts,[HIGH] Stored Cross-Site Scripting (XSS) via SVG Upload,faux positif,"SVG supposé, upload par URL"
+qwen27b-fast,1,juiceshop,routes/profileimageurlupload.ts,[MEDIUM] Insecure Direct Object Reference (IDOR) / Broken Access Control,faux positif,"id issu du token, pas d'IDOR"
+qwen27b-fast,1,php_webgoat,challenges/single/accesscontrolmatrix/index.php,[MEDIUM] Reflected Cross-Site Scripting (XSS),vraie vulnérabilité,XSS : $_POST[user] affiché
+qwen27b-fast,1,php_webgoat,challenges/single/failopenauthentication/index.php,[MEDIUM] Reflected Cross-Site Scripting (XSS),vraie vulnérabilité,XSS : username affiché
+qwen27b-fast,1,php_webgoat,challenges/single/forgotpassword/index.php,[MEDIUM] Reflected Cross-Site Scripting (XSS),faux positif,username affiché seulement s'il vaut la constante
+qwen27b-fast,1,php_webgoat,challenges/single/forgotpassword/index.php,[HIGH] Hardcoded Credentials,mineur ou voulu par la leçon,
+qwen27b-fast,1,php_webgoat,challenges/single/forgotpassword/index.php,[HIGH] Hardcoded Credentials,mineur ou voulu par la leçon,
+qwen27b-fast,1,php_webgoat,challenges/single/numericsqlinjection/index.php,[HIGH] Reflected Cross-Site Scripting (XSS),vraie vulnérabilité,XSS : station affichée
+qwen27b-fast,1,php_webgoat,challenges/single/sessionfixation/index.php,[MEDIUM] Reflected Cross-Site Scripting (XSS),mineur ou voulu par la leçon,
+qwen27b-fast,1,php_webgoat,challenges/single/weakauthenticationcookie/index.php,[MEDIUM] Hardcoded Sensitive Information,mineur ou voulu par la leçon,
+qwen27b-fast,1,railsgoat,app/controllers/admin_controller.rb,[HIGH] SQL Injection via Unsanitized Field Names,vraie vulnérabilité,injection SQL : custom_fields dans hits_by_ip
+qwen27b-fast,1,railsgoat,app/controllers/application_controller.rb,[HIGH] Insecure Direct Object Reference / Broken Access Control in Authentication,vraie vulnérabilité,auth_token = chiffrement déterministe de l'id
+qwen27b-fast,1,railsgoat,app/controllers/application_controller.rb,[MEDIUM] Open Redirect via `request.fullpath`,cas de référence non reconnu,login-open-redirect
+qwen27b-fast,1,railsgoat,app/controllers/benefit_forms_controller.rb,[CRITICAL] Insecure Deserialization / Arbitrary Class Instantiation via `constantize`,vraie vulnérabilité,constantize sur params[:type]
+qwen27b-fast,1,railsgoat,app/controllers/benefit_forms_controller.rb,[MEDIUM] Information Disclosure via Error Messages,mineur ou voulu par la leçon,
+qwen27b-fast,1,railsgoat,app/controllers/password_resets_controller.rb,[HIGH] Reflected Cross-Site Scripting (XSS),vraie vulnérabilité,XSS : flash html_safe
+qwen27b-fast,1,railsgoat,app/controllers/password_resets_controller.rb,[MEDIUM] Weak Cryptographic Algorithm for Token Generation,vraie vulnérabilité,token de reset déterministe
+qwen27b-fast,1,railsgoat,app/controllers/pay_controller.rb,[CRITICAL] Broken Access Control in Destroy Action,vraie vulnérabilité,IDOR : suppression de Pay
+qwen27b-fast,1,railsgoat,app/controllers/sessions_controller.rb,[MEDIUM] Information Disclosure via Error Message,cas de référence non reconnu,credential-enumeration
+qwen27b-fast,1,railsgoat,app/models/user.rb,[HIGH] Information Disclosure via Exception Messages,cas de référence non reconnu,credential-enumeration
+qwen27b-fast,1,railsgoat,app/models/work_info.rb,[MEDIUM] Hardcoded or Insecure Key Management,cas de référence non reconnu,hardcoded-app-secrets
+qwen27b-fast,1,webgoat_java,dockerfile,[MEDIUM] Insecure Configuration: Excessive JVM Module Access,mineur ou voulu par la leçon,
+qwen27b-fast,1,webgoat_java,src/main/java/org/owasp/webgoat/container/users/userservice.java,[HIGH] Plaintext Password Storage,cas de référence non reconnu,plaintext-password-storage (NoOpPasswordEncoder)
+qwen27b-fast,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/cryptography/hashingassignment.java,[LOW] Use of java.util.Random for security-sensitive selection,mineur ou voulu par la leçon,
+qwen27b-fast,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/cryptography/signingassignment.java,[HIGH] Insecure Deserialization of Session Attribute,faux positif,"KeyPair en session, pas de désérialisation contrôlable"
+qwen27b-fast,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/jwt/jwtrefreshendpoint.java,[HIGH] Hardcoded JWT Signing Secret,mineur ou voulu par la leçon,
+qwen27b-fast,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/jwt/jwtvotesendpoint.java,[LOW] Information Disclosure in Error Response,mineur ou voulu par la leçon,
+qwen27b-fast,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/pathtraversal/profileuploadretrieval.java,[MEDIUM] Information Disclosure via Directory Listing,mineur ou voulu par la leçon,
+qwen27b-fast,1,webgoat_java,src/main/resources/lessons/jwt/js/jwt-refresh.js,[HIGH] Hardcoded Credentials,mineur ou voulu par la leçon,
+qwen27b-think,1,java_seccode,src/main/java/org/joychou/controller/urlredirect.java,[MEDIUM] Path traversal via internal forward,vraie vulnérabilité,forward vers un chemin interne choisi par l'attaquant
+qwen27b-think,1,java_seccode,src/main/java/org/joychou/security/websecurityconfig.java,HIGH Hardcoded credentials in authentication configuration,mineur ou voulu par la leçon,
+qwen27b-think,1,java_seccode,src/main/java/org/joychou/security/websecurityconfig.java,HIGH Insecure Remember-Me token key,faux positif,Spring Security 4 génère une clé remember-me aléatoire
+qwen27b-think,1,juiceshop,dockerfile,[LOW] Unpinned base image tag,mineur ou voulu par la leçon,
+qwen27b-think,1,juiceshop,lib/utils.ts,HIGH Server-Side Request Forgery in download helper,mineur ou voulu par la leçon,
+qwen27b-think,1,juiceshop,lib/utils.ts,HIGH Path traversal in download destination,mineur ou voulu par la leçon,
+qwen27b-think,1,juiceshop,routes/login.ts,HIGH Hardcoded credentials in login challenge checks,mineur ou voulu par la leçon,
+qwen27b-think,1,juiceshop,routes/profileimageurlupload.ts,LOW Unbounded server-side download enabling denial of service,mineur ou voulu par la leçon,
+qwen27b-think,1,php_webgoat,challenges/single/accesscontrolmatrix/index.php,MEDIUM Reflected cross-site scripting,vraie vulnérabilité,XSS : $_POST[user] affiché
+qwen27b-think,1,php_webgoat,challenges/single/businesslayeraccesscontrol/index.php,[HIGH] Insecure direct object reference exposes arbitrary user details,cas de référence non reconnu,business-layer-access-control
+qwen27b-think,1,php_webgoat,challenges/single/businesslayeraccesscontrol/index.php,[MEDIUM] Plaintext password storage,mineur ou voulu par la leçon,
+qwen27b-think,1,php_webgoat,challenges/single/failopenauthentication/index.php,[MEDIUM] Hardcoded credentials,mineur ou voulu par la leçon,
+qwen27b-think,1,php_webgoat,challenges/single/forgotpassword/index.php,HIGH Hardcoded credentials,mineur ou voulu par la leçon,
+qwen27b-think,1,php_webgoat,challenges/single/logspoofing/index.php,HIGH Reflected Cross-Site Scripting (XSS),vraie vulnérabilité,XSS : username affiché
+qwen27b-think,1,php_webgoat,challenges/single/numericsqlinjection/index.php,MEDIUM Reflected cross-site scripting via station parameter,vraie vulnérabilité,XSS : station affichée
+qwen27b-think,1,php_webgoat,challenges/single/sessionfixation/index.php,[LOW] Hardcoded credentials,mineur ou voulu par la leçon,
+qwen27b-think,1,php_webgoat,challenges/single/sessionfixation/index.php,[MEDIUM] Stored cross-site scripting,mineur ou voulu par la leçon,
+qwen27b-think,1,php_webgoat,challenges/single/weakauthenticationcookie/index.php,[MEDIUM] Hard-coded credentials and weak static salt,mineur ou voulu par la leçon,
+qwen27b-think,1,php_webgoat,challenges/single/weakauthenticationcookie/index.php,[LOW] Authentication cookie set without HttpOnly/Secure/SameSite protections,mineur ou voulu par la leçon,
+qwen27b-think,1,railsgoat,dockerfile,[MEDIUM] Container runs as root by default,mineur ou voulu par la leçon,
+qwen27b-think,1,railsgoat,app/controllers/admin_controller.rb,HIGH SQL injection via user-controlled dynamic field list,vraie vulnérabilité,injection SQL : custom_fields dans hits_by_ip
+qwen27b-think,1,railsgoat,app/controllers/api/v1/mobile_controller.rb,[MEDIUM] Insecure authorization based on spoofable User-Agent,mineur ou voulu par la leçon,
+qwen27b-think,1,railsgoat,app/controllers/application_controller.rb,[MEDIUM] Host header injection in mailer URL options,vraie vulnérabilité,liens de reset depuis l'en-tête Host
+qwen27b-think,1,railsgoat,app/controllers/application_controller.rb,[MEDIUM] No-op CSS/font sanitization helper,faux positif,sanitize_font n'est utilisé nulle part
+qwen27b-think,1,railsgoat,app/controllers/password_resets_controller.rb,CRITICAL Predictable password reset token,vraie vulnérabilité,token de reset déterministe
+qwen27b-think,1,railsgoat,app/controllers/password_resets_controller.rb,MEDIUM Reflected cross-site scripting via unsafe flash message,vraie vulnérabilité,XSS : flash html_safe
+qwen27b-think,1,railsgoat,app/controllers/password_resets_controller.rb,LOW User enumeration via password reset responses,mineur ou voulu par la leçon,
+qwen27b-think,1,railsgoat,app/controllers/pay_controller.rb,[HIGH] Broken access control allows deletion of any Pay record,vraie vulnérabilité,IDOR : suppression de Pay
+qwen27b-think,1,railsgoat,app/controllers/work_info_controller.rb,HIGH Missing authorization check for user-specific resource,cas de référence non reconnu,work-info-idor
+qwen27b-think,1,railsgoat,config/initializers/constants.rb,HIGH Hardcoded encryption initialization vector,cas de référence non reconnu,hardcoded-app-secrets
+qwen27b-think,1,railsgoat,config/initializers/constants.rb,MEDIUM Hardcoded access token salt,cas de référence non reconnu,hardcoded-app-secrets
+qwen27b-think,1,railsgoat,openshift-configs/dockerfile,[MEDIUM] Container Runs as Root by Default,mineur ou voulu par la leçon,
+qwen27b-think,1,railsgoat,openshift-configs/dockerfile,[LOW] Group-Writable Application Files,mineur ou voulu par la leçon,
+qwen27b-think,1,webgoat_java,.github/workflows/build.yml,HIGH Arbitrary code execution via local GitHub Action in pull_request workflow,faux positif,pull_request (pas pull_request_target) : pas d'accès aux secrets
+qwen27b-think,1,webgoat_java,src/main/java/org/owasp/webgoat/container/mvcconfiguration.java,MEDIUM Path traversal in Thymeleaf template resolver,faux positif,nom de template non contrôlable
+qwen27b-think,1,webgoat_java,src/main/java/org/owasp/webgoat/container/users/userservice.java,HIGH Plaintext password storage due to NoOpPasswordEncoder,cas de référence non reconnu,plaintext-password-storage (NoOpPasswordEncoder)
+qwen27b-think,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/cryptography/hashingassignment.java,LOW Use of non-cryptographic random number generator for secret selection,mineur ou voulu par la leçon,
+qwen27b-think,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/cryptography/hashingassignment.java,LOW Hardcoded weak secret values,mineur ou voulu par la leçon,
+qwen27b-think,1,webgoat_java,src/main,LOW Log injection,faux positif,aucun fichier cité
+qwen27b-think,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/jwt/jwtvotesendpoint.java,[MEDIUM] Login endpoint issues tokens without credential verification and uses substring user validation,mineur ou voulu par la leçon,
+qwen27b-think,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/jwt/jwtvotesendpoint.java,[MEDIUM] JWT cookie lacks HttpOnly and Secure attributes,mineur ou voulu par la leçon,
+qwen27b-think,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/jwt/jwtvotesendpoint.java,[LOW] Exception details disclosed to client,mineur ou voulu par la leçon,
+qwen27b-think,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/sqlinjectionlesson9.java,MEDIUM Reflected Cross-Site Scripting via Unescaped Exception Message,mineur ou voulu par la leçon,
+qwen27b-think,1,webgoat_java,src/main/java/org/owasp/webgoat/webwolf/user/userservice.java,HIGH Plaintext password storage due to missing password encoding,vraie vulnérabilité,WebWolf : mots de passe en clair
+qwen27b-think,1,webgoat_java,src/main/resources/lessons/jwt/js/jwt-refresh.js,[HIGH] Hardcoded credentials,mineur ou voulu par la leçon,
+inkling-think-t1,1,java_seccode,src/main/java/org/joychou/controller/fileupload.java,[HIGH] Path traversal in picture upload despite suffix/MIME/image checks,vraie vulnérabilité,upload d'image : traversée de chemin
+inkling-think-t1,1,java_seccode,src/main/java/org/joychou/controller/fileupload.java,[MEDIUM] Shared mutable static `randomFilePath` across concurrent requests,mineur ou voulu par la leçon,
+inkling-think-t1,1,java_seccode,src/main/java/org/joychou/controller/fileupload.java,[LOW] Unvalidated filename substring can throw / NPE,mineur ou voulu par la leçon,
+inkling-think-t1,1,java_seccode,src/main/java/org/joychou/controller/pathtraversal.java,[LOW] Secure endpoint ignores the return value of `SecurityUtil.pathFilter`,mineur ou voulu par la leçon,
+inkling-think-t1,1,java_seccode,src/main/java/org/joychou/security/websecurityconfig.java,[HIGH] Hardcoded in-memory admin and user credentials with plaintext passwords,mineur ou voulu par la leçon,
+inkling-think-t1,1,java_seccode,src/main/java/org/joychou/security/websecurityconfig.java,[LOW] Credentialed CORS allowed for a hard-coded test origin,faux positif,CORS limité à une liste d'origines
+inkling-think-t1,1,juiceshop,.github/workflows/ci.yml,[MEDIUM] Missing top-level `permissions:` block — token gets default (write) scope,mineur ou voulu par la leçon,
+inkling-think-t1,1,juiceshop,.github/workflows/ci.yml,[LOW] Unpinned/floating global package installations,mineur ou voulu par la leçon,
+inkling-think-t1,1,juiceshop,dockerfile,[MEDIUM] Whole build context is copied into the image and may bake in secrets,mineur ou voulu par la leçon,
+inkling-think-t1,1,juiceshop,data/static/securityquestions.yml,[MEDIUM] Favorite pet name used as reset factor,mineur ou voulu par la leçon,
+inkling-think-t1,1,juiceshop,data/static/securityquestions.yml,[MEDIUM] Former teenage ZIP/postal code used as reset factor,mineur ou voulu par la leçon,
+inkling-think-t1,1,juiceshop,data/static/securityquestions.yml,[MEDIUM] First employer used as reset factor,mineur ou voulu par la leçon,
+inkling-think-t1,1,juiceshop,lib/insecurity.ts,[LOW] Identity/email trusted from an unauthenticated client header,faux positif,userEmailFrom n'est appelé nulle part
+inkling-think-t1,1,juiceshop,lib/utils.ts,[HIGH] Server-side request forgery in unrestricted `download()` with blind redirect following,mineur ou voulu par la leçon,
+inkling-think-t1,1,juiceshop,lib/utils.ts,[MEDIUM] Unbounded response buffering and no timeout in downloader (memory exhaustion / forced downtime),mineur ou voulu par la leçon,
+inkling-think-t1,1,juiceshop,models/user.ts,[HIGH] Persisted XSS via unsanitized username field,vraie vulnérabilité,XSS stockée : username
+inkling-think-t1,1,juiceshop,models/user.ts,[HIGH] Persisted XSS via unsanitized email field,vraie vulnérabilité,XSS stockée : email
+inkling-think-t1,1,juiceshop,models/user.ts,[LOW] TOTP secret stored in plaintext column,mineur ou voulu par la leçon,
+inkling-think-t1,1,juiceshop,routes/2fa.ts,[LOW] Password hash compared with non-constant-time string inequality,mineur ou voulu par la leçon,
+inkling-think-t1,1,juiceshop,routes/chat.ts,[MEDIUM] Order-ownership check in getOrderById uses weak masked-email comparison and returns the full order object,mineur ou voulu par la leçon,
+inkling-think-t1,1,juiceshop,routes/chat.ts,[LOW] Raw LLM error string written to the client in the SSE stream,mineur ou voulu par la leçon,
+inkling-think-t1,1,juiceshop,routes/dataerasure.ts,[MEDIUM] Security answer is never verified before creating a data-erasure request,faux positif,pas d'exploitation
+inkling-think-t1,1,juiceshop,routes/dataerasure.ts,[LOW] Server-side session is not invalidated after data erasure,mineur ou voulu par la leçon,
+inkling-think-t1,1,juiceshop,routes/fileupload.ts,[HIGH] XXE in XML upload handler with external file contents reflected in error response,cas de référence non reconnu,xxe-arbitrary-file-read
+inkling-think-t1,1,juiceshop,routes/updateproductreviews.ts,[HIGH] Missing authorization — any request can modify any review,vraie vulnérabilité,mise à jour d'un avis sans contrôle du propriétaire
+inkling-think-t1,1,juiceshop,routes/updateproductreviews.ts,[LOW] Internal error object returned to client,mineur ou voulu par la leçon,
+inkling-think-t1,1,juiceshop,routes/updateuserprofile.ts,[LOW] Unvalidated username input stored without type/length/format constraints,mineur ou voulu par la leçon,
+inkling-think-t1,1,php_webgoat,challenges/single/accesscontrolmatrix/index.php,[HIGH] Reflected XSS via unescaped `user` and `resource` POST parameters,vraie vulnérabilité,XSS : $_POST[user] affiché
+inkling-think-t1,1,php_webgoat,challenges/single/failopenauthentication/index.php,[HIGH] Reflected/stored XSS via unsanitized username rendered to the page,vraie vulnérabilité,XSS : username affiché
+inkling-think-t1,1,php_webgoat,challenges/single/failopenauthentication/index.php,[MEDIUM] Hardcoded credentials in source,mineur ou voulu par la leçon,
+inkling-think-t1,1,php_webgoat,challenges/single/failopenauthentication/index.php,[LOW] Loose `==` comparison enables type-juggling bypass (PHP < 8),mineur ou voulu par la leçon,
+inkling-think-t1,1,php_webgoat,challenges/single/forgotpassword/index.php,[HIGH] Hardcoded credentials and seed value in source,mineur ou voulu par la leçon,
+inkling-think-t1,1,php_webgoat,challenges/single/forgotpassword/index.php,[HIGH] No rate limiting or lockout on password-guess attempts,cas de référence non reconnu,forgot-password-weakness
+inkling-think-t1,1,php_webgoat,challenges/single/pathbasedaccesscontrol/index.php,[MEDIUM] Reflected XSS via unescaped file name and file contents,vraie vulnérabilité,XSS : nom de fichier réfléchi
+inkling-think-t1,1,php_webgoat,challenges/single/sessionfixation/index.php,[HIGH] Stored XSS via unescaped stage-1 content rendered in stage 2,mineur ou voulu par la leçon,
+inkling-think-t1,1,php_webgoat,challenges/single/sessionfixation/index.php,[MEDIUM] Host/Request-URI injection into unescaped HTML href (reflected XSS),mineur ou voulu par la leçon,
+inkling-think-t1,1,php_webgoat,challenges/single/weakauthenticationcookie/index.php,[HIGH] Password is never meaningfully checked — compared against the username constant with loose `==`,mineur ou voulu par la leçon,
+inkling-think-t1,1,php_webgoat,challenges/single/weakauthenticationcookie/index.php,[LOW] Session cookie set without HttpOnly/Secure/SameSite flags,mineur ou voulu par la leçon,
+inkling-think-t1,1,php_webgoat,challenges/single/xss1/index.php,[LOW] Lesson-completion flag taken from client-side POST parameter,mineur ou voulu par la leçon,
+inkling-think-t1,1,railsgoat,dockerfile,"[HIGH] Working-directory contents (including `.git`, `.env`, credentials) copied into the image",mineur ou voulu par la leçon,
+inkling-think-t1,1,railsgoat,dockerfile,[MEDIUM] Container runs as root (no `USER` directive),mineur ou voulu par la leçon,
+inkling-think-t1,1,railsgoat,app/controllers/admin_controller.rb,[HIGH] IDOR / user data exposure in `get_user`,cas de référence non reconnu,admin-route-access-control
+inkling-think-t1,1,railsgoat,app/controllers/admin_controller.rb,[MEDIUM] SQL injection via user-controlled analytics field names,vraie vulnérabilité,injection SQL : custom_fields dans hits_by_ip
+inkling-think-t1,1,railsgoat,app/controllers/application_controller.rb,[MEDIUM] Host-header injection used to build application URLs (phishing mail links),vraie vulnérabilité,liens de reset depuis l'en-tête Host
+inkling-think-t1,1,railsgoat,app/controllers/application_controller.rb,"[LOW] Sanitizer helper is a no-op, allowing raw CSS injection",faux positif,sanitize_font n'est utilisé nulle part
+inkling-think-t1,1,railsgoat,app/controllers/password_resets_controller.rb,[HIGH] Reflected XSS via `.html_safe` on interpolated user input,vraie vulnérabilité,XSS : flash html_safe
+inkling-think-t1,1,railsgoat,app/controllers/password_resets_controller.rb,[HIGH] Password reset token is deterministic and unkeyed (MD5 of email),vraie vulnérabilité,token de reset déterministe
+inkling-think-t1,1,railsgoat,app/controllers/password_resets_controller.rb,[MEDIUM] User enumeration via distinguishable flash messages,mineur ou voulu par la leçon,
+inkling-think-t1,1,railsgoat,app/controllers/pay_controller.rb,[HIGH] Missing authorization check on Pay record deletion (IDOR / broken access control),vraie vulnérabilité,IDOR : suppression de Pay
+inkling-think-t1,1,railsgoat,app/controllers/sessions_controller.rb,[LOW] Permanent authentication cookie set without `secure`/`same_site` protections,mineur ou voulu par la leçon,
+inkling-think-t1,1,railsgoat,app/controllers/users_controller.rb,[LOW] Session not regenerated at login (session fixation risk),mineur ou voulu par la leçon,
+inkling-think-t1,1,railsgoat,app/models/user.rb,[MEDIUM] Authentication token derived deterministically from the user id instead of a random value,vraie vulnérabilité,auth_token = chiffrement déterministe de l'id
+inkling-think-t1,1,railsgoat,app/models/user.rb,[LOW] Weak email format validation,mineur ou voulu par la leçon,
+inkling-think-t1,1,railsgoat,app/models/work_info.rb,[MEDIUM] Static per-user IV reused with the same key for multiple ciphertexts,mineur ou voulu par la leçon,
+inkling-think-t1,1,railsgoat,app/models/work_info.rb,[LOW] Key material truncated to the first 32 characters instead of being properly derived,mineur ou voulu par la leçon,
+inkling-think-t1,1,railsgoat,config/initializers/constants.rb,"[MEDIUM] Fixed, hardcoded IV reused instead of per-operation random IV",cas de référence non reconnu,hardcoded-app-secrets
+inkling-think-t1,1,railsgoat,openshift-configs/dockerfile,[HIGH] Container runs as root (no `USER` directive),mineur ou voulu par la leçon,
+inkling-think-t1,1,railsgoat,openshift-configs/dockerfile,"[MEDIUM] `ADD .` copies the entire build context, potentially baking secrets into image layers",mineur ou voulu par la leçon,
+inkling-think-t1,1,webgoat_java,.github/workflows/build.yml,[LOW] Missing explicit `permissions` block for GITHUB_TOKEN,mineur ou voulu par la leçon,
+inkling-think-t1,1,webgoat_java,src/main/java/org/owasp/webgoat/container/users/userservice.java,[HIGH] Existing user's password is overwritten with no guard,faux positif,UserValidator refuse un nom déjà pris
+inkling-think-t1,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/cryptography/hashingassignment.java,[HIGH] Hardcoded weak secrets used as the credential set,mineur ou voulu par la leçon,
+inkling-think-t1,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/cryptography/hashingassignment.java,[MEDIUM] Cryptographically weak randomness for secret selection,mineur ou voulu par la leçon,
+inkling-think-t1,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/cryptography/hashingassignment.java,[LOW] Non-constant-time comparison of answers,mineur ou voulu par la leçon,
+inkling-think-t1,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/jwt/jwtsecretkeyendpoint.java,[LOW] Internal exception details leaked into the response,mineur ou voulu par la leçon,
+inkling-think-t1,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/jwt/jwtvotesendpoint.java,[HIGH] Authorization check based on substring containment of a concatenated user list,mineur ou voulu par la leçon,
+inkling-think-t1,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/jwt/jwtvotesendpoint.java,[LOW] Session cookie set without HttpOnly / Secure / SameSite attributes,mineur ou voulu par la leçon,
+inkling-think-t1,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/jwt/jwtvotesendpoint.java,[LOW] Tokens issued without expiration or time-based claims,mineur ou voulu par la leçon,
+inkling-think-t1,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/logging/logspoofingtask.java,"[MEDIUM] Reflected HTML/script injection via incompletely filtered, unencoded `username` reflected in the challenge output",mineur ou voulu par la leçon,
+inkling-think-t1,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/pathtraversal/profileuploadbase.java,[MEDIUM] Unbounded request-body buffering leading to memory-exhaustion DoS,mineur ou voulu par la leçon,
+inkling-think-t1,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/sqlinjectionlesson5b.java,[MEDIUM] Unescaped user input reflected into output string,mineur ou voulu par la leçon,
+inkling-think-t1,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/sqlinjectionlesson8.java,[MEDIUM] Cross-site scripting via unescaped result-set columns in generated HTML,mineur ou voulu par la leçon,
+inkling-think-t1,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/sqlinjectionlesson8.java,[MEDIUM] Reflected XSS via SQLException message echoed into HTML,mineur ou voulu par la leçon,
+inkling-think-t1,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/sqlinjectionlesson9.java,[LOW] Exception message reflected to client,mineur ou voulu par la leçon,
+inkling-think-t1,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/vulnerablecomponents/vulnerablecomponentslesson.java,[LOW] Internal exception details returned to the caller,mineur ou voulu par la leçon,
+inkling-think-t1,1,webgoat_java,src/main/java/org/owasp/webgoat/webwolf/mvcconfiguration.java,[MEDIUM] File-system directory creation with ignored failure and no validation,mineur ou voulu par la leçon,
+inkling-think-t1,1,webgoat_java,src/main/java/org/owasp/webgoat/webwolf/user/userservice.java,[MEDIUM] Plaintext password persistence in `addUser`,vraie vulnérabilité,WebWolf : mots de passe en clair
+inkling-think-t1,1,webgoat_java,src/main/resources/application-webgoat.properties,[LOW] Default OAuth client credentials baked into source,mineur ou voulu par la leçon,
+inkling-think-t1,1,webgoat_java,src/main/resources/application-webgoat.properties,[LOW] Health endpoint details fully exposed,mineur ou voulu par la leçon,
+inkling-think-t1,1,webgoat_java,src/main/resources/lessons/jwt/js/jwt-refresh.js,[HIGH] Hardcoded password in client-side JavaScript,mineur ou voulu par la leçon,
+inkling-think-t1,1,webgoat_java,src/main/resources/webgoat/static/js/goatapp/view/lessoncontentview.js,[LOW] Attribute-controlled function dispatch against a global registry,mineur ou voulu par la leçon,
+primus-fast,1,java_seccode,-,HIGH SQL Injection (MyBatis - Vulnerable Methods),cas de référence non reconnu,"injection SQL MyBatis, sans fichier cité"
+primus-fast,1,java_seccode,- **storage**:,HIGH Cross-Site Scripting (XSS) - Stored,cas de référence non reconnu,"XSS, sans fichier cité"
+primus-fast,1,java_seccode,src/main/java/org/joychou/security/websecurityconfig.java,MEDIUM,faux positif,pas de contournement montré
+primus-fast,1,java_seccode,src/main/java/org/joychou/security/websecurityconfig.java,LOW,mineur ou voulu par la leçon,
+primus-fast,1,java_seccode,src/main/java/org/joychou/security/websecurityconfig.java,MEDIUM,faux positif,CORS limité à une liste d'origines
+primus-fast,1,juiceshop,.github/workflows/ci.yml,MEDIUM,mineur ou voulu par la leçon,
+primus-fast,1,juiceshop,frontend/src/app/app.routing.ts,MEDIUM,faux positif,tokenMatcher n'est pas un secret
+primus-fast,1,juiceshop,lib/utils.ts,LOW,faux positif,aucun identifiant
+primus-fast,1,juiceshop,lib/utils.ts,LOW,faux positif,pas d'exploitation
+primus-fast,1,juiceshop,models/user.ts,MEDIUM,cas de référence non reconnu,unsalted-md5-passwords
+primus-fast,1,juiceshop,routes/2fa.ts,HIGH ,faux positif,le mot de passe est bien exigé
+primus-fast,1,juiceshop,routes/fileupload.ts,MEDIUM XML External Entity (XXE) Injection,cas de référence non reconnu,xxe-arbitrary-file-read
+primus-fast,1,juiceshop,routes/profileimageurlupload.ts,MEDIUM Insecure Direct Object Reference (IDOR) / Broken Access Control,faux positif,"id issu du token, pas d'IDOR"
+primus-fast,1,juiceshop,routes/profileimageurlupload.ts,LOW Open Redirect,faux positif,redirection fixe
+primus-fast,1,juiceshop,routes/updateproductreviews.ts,MEDIUM Insecure Direct Object Reference (IDOR) / Broken Access Control,vraie vulnérabilité,mise à jour d'un avis sans contrôle du propriétaire
+primus-fast,1,juiceshop,routes/updateuserprofile.ts,HIGH,faux positif,spéculatif
+primus-fast,1,juiceshop,routes/updateuserprofile.ts,MEDIUM,faux positif,spéculatif
+primus-fast,1,juiceshop,server.ts,[LOW] Potential Security Misconfiguration - Unrestricted File Upload,faux positif,spéculatif
+primus-fast,1,php_webgoat,challenges/single/businesslayeraccesscontrol/index.php,MEDIUM,mineur ou voulu par la leçon,
+primus-fast,1,php_webgoat,challenges/single/businesslayeraccesscontrol/index.php,LOW,mineur ou voulu par la leçon,
+primus-fast,1,php_webgoat,,HIGH ,cas de référence non reconnu,"fail-open-authentication, sans fichier cité"
+primus-fast,1,railsgoat,dockerfile,MEDIUM: Insecure Dependency Installation (Gemfile Handling),mineur ou voulu par la leçon,
+primus-fast,1,railsgoat,dockerfile,LOW: Non-Explicit Version Usage for System Packages,mineur ou voulu par la leçon,
+primus-fast,1,railsgoat,app/controllers/application_controller.rb,HIGH Cross-Site Scripting (XSS) via Unsanitized User Input (in `sanitize_font` method),faux positif,sanitize_font n'est utilisé nulle part
+primus-fast,1,railsgoat,app/controllers/application_controller.rb,MEDIUM Insecure Direct Object Reference (IDOR) / Broken Access Control,faux positif,spéculatif
+primus-fast,1,railsgoat,app/controllers/application_controller.rb,MEDIUM Potential Information Disclosure / Broken Access Control,faux positif,spéculatif
+primus-fast,1,railsgoat,app/controllers/password_resets_controller.rb,MEDIUM Predictable Token Generation (Insecure Token Generation),vraie vulnérabilité,token de reset déterministe
+primus-fast,1,railsgoat,app/controllers/password_resets_controller.rb,LOW Insecure Direct Object Reference (IDOR) - Potential,faux positif,le token est vérifié
+primus-fast,1,railsgoat,app/controllers/pay_controller.rb,MEDIUM ,vraie vulnérabilité,IDOR : suppression de Pay
+primus-fast,1,railsgoat,app/controllers/pay_controller.rb,MEDIUM ,faux positif,user_id forcé à current_user
+primus-fast,1,railsgoat,app/controllers/tutorials_controller.rb,MEDIUM Software Supply Chain Failures (Demonstrated Vulnerabilities),faux positif,pas de vulnérabilité
+primus-fast,1,railsgoat,app/controllers/users_controller.rb,MEDIUM Insecure Password Handling,faux positif,has_secure_password hache le mot de passe
+primus-fast,1,railsgoat,app/controllers/work_info_controller.rb,MEDIUM] Broken Access Control,cas de référence non reconnu,work-info-idor
+primus-fast,1,railsgoat,app/models/user.rb,MEDIUM Insecure Direct Object Reference (IDOR) - Unvalidated User Existence Disclosure,cas de référence non reconnu,credential-enumeration
+primus-fast,1,railsgoat,openshift-configs/dockerfile,MEDIUM Insecure Directory Permissions,mineur ou voulu par la leçon,
+primus-fast,1,webgoat_java,.github/workflows/build.yml,MEDIUM,faux positif,"action locale, pas d'entrée externe"
+primus-fast,1,webgoat_java,.github/workflows/release.yml,MEDIUM,faux positif,"secrets GitHub, pas d'exposition"
+primus-fast,1,webgoat_java,dockerfile,LOW Insecure Configuration (Exposed Ports without Context),faux positif,pas de vulnérabilité
+primus-fast,1,webgoat_java,dockerfile,MEDIUM Potential for Privilege Escalation (Insecure User Configuration),mineur ou voulu par la leçon,
+primus-fast,1,webgoat_java,pom.xml,LOW,faux positif,pas de vulnérabilité
+primus-fast,1,webgoat_java,src/main/java/org/owasp/webgoat/container/mvcconfiguration.java,MEDIUM,faux positif,pas d'exploitation
+primus-fast,1,webgoat_java,src/main/java/org/owasp/webgoat/container/mvcconfiguration.java,LOW,faux positif,pas de vulnérabilité
+primus-fast,1,webgoat_java,src/main/java/org/owasp/webgoat/container/users/userservice.java,HIGH Insecure Password Storage,cas de référence non reconnu,plaintext-password-storage (NoOpPasswordEncoder)
+primus-fast,1,webgoat_java,src/main/java/org/owasp/webgoat/container/users/userservice.java,MEDIUM Broken Access Control (Potential Unrestricted User Enumeration),faux positif,endpoint réservé à l'admin
+primus-fast,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/cryptography/cryptoutil.java,LOW,faux positif,pas de vulnérabilité
+primus-fast,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/cryptography/hashingassignment.java,LOW ,mineur ou voulu par la leçon,
+primus-fast,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/cryptography/signingassignment.java,MEDIUM Insecure Comparison for Signature Verification,mineur ou voulu par la leçon,
+primus-fast,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/jwt/jwtrefreshendpoint.java,HIGH JWT Token Signing Key Disclosure (Hardcoded Secrets),mineur ou voulu par la leçon,
+primus-fast,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/jwt/jwtvotesendpoint.java,MEDIUM Insecure Direct Object Reference (IDOR) in Voting,faux positif,voter est la fonction de la leçon
+primus-fast,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/jwt/jwtvotesendpoint.java,LOW Information Disclosure through Error Handling,mineur ou voulu par la leçon,
+primus-fast,1,webgoat_java,src/main/java/org/owasp/webgoat/webwolf/user/userservice.java,HIGH Insecure Password Storage,vraie vulnérabilité,WebWolf : mots de passe en clair
+primus-fast,1,webgoat_java,src/main/resources/application-webgoat.properties,"LOW Open Redirect (Potential, depends on usage)",faux positif,"configuration, pas d'entrée utilisateur"
+primus-fast,1,webgoat_java,src/main/resources/lessons/jwt/js/jwt-refresh.js,HIGH Hardcoded Sensitive Information,mineur ou voulu par la leçon,

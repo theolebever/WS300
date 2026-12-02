@@ -4,6 +4,8 @@
 #   ./cyber_run.sh          Inkling fast+think puis Qwen fast+think (suppose Inkling déjà servi)
 #   ./cyber_run.sh budget   Inkling fast avec 16k tokens au lieu de 6144 (réponses tronquées)
 #   ./cyber_run.sh qwen27b  télécharge Qwen3.8-27B FP8, bench.py (ajouté à ~/bench/ws300.csv) puis fast+think
+#   ./cyber_run.sh inkling-t1  retélécharge Inkling, fast+think à T=1.0 / 16k tokens, puis remet Primus servi
+#   ./cyber_run.sh primus  télécharge Llama-Primus-Nemotron-70B, bench.py puis fast ; arrête vLLM à la fin
 # Lancement : cd ~/bench/cyber && nohup setsid ./cyber_run.sh [mode] > cyber_<mode>.log 2>&1 < /dev/null &
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -39,7 +41,7 @@ download() {  # image, modèle ; hf reprend les fichiers partiels, s'arrête sou
   done
   return 1
 }
-# Mêmes options que run_inkling.sh et run_qwen38.sh.
+# Mêmes options que ws300/run_inkling.sh et ws300/run_qwen38.sh.
 serve_inkling() {
   serve vllm/vllm-openai:nightly thinkingmachines/Inkling-2-Mini inkling-2-mini \
     --tensor-parallel-size 1 --reasoning-parser inkling --enable-auto-tool-choice --tool-call-parser inkling \
@@ -83,6 +85,24 @@ case "${1:-all}" in
       --concurrency 1,2,4,8,16,32,64,128 --out ws300.csv --label "WS300 GB300 / vllm 0.34.0 / Qwen3.8-27B FP8 / $SPEC")
     python3 cyber_eval.py --model qwen3.8-27b --tag qwen27b-fast $FAST --extra '{"chat_template_kwargs":{"enable_thinking":false}}'
     python3 cyber_eval.py --model qwen3.8-27b --tag qwen27b-think $THINK --extra '{"chat_template_kwargs":{"enable_thinking":true}}'
+    ;;
+  inkling-t1)  # Inkling à T=1.0 (generation_config du modèle) : à T=0 il boucle jusqu'au budget. Remet Primus à la fin
+    trap 'serve vllm/vllm-openai:v0.34.0 trend-cybertron/Llama-Primus-Nemotron-70B-Instruct primus-nemotron-70b' EXIT
+    download vllm/vllm-openai:nightly thinkingmachines/Inkling-2-Mini
+    serve_inkling
+    python3 cyber_eval.py --model inkling-2-mini --tag inkling-fast-t1 --temperature 1 --max-tokens 16384 --extra "$INK_FAST"
+    python3 cyber_eval.py --model inkling-2-mini --tag inkling-think-t1 --temperature 1 --max-tokens 16384 \
+      --extra '{"reasoning_effort":"high"}'
+    ;;
+  primus)  # Llama-Primus-Nemotron-70B (BF16) : pas de raisonnement ni de brouillon de spéculation, mode rapide seul
+    M=trend-cybertron/Llama-Primus-Nemotron-70B-Instruct
+    trap 'docker rm -f vllm-bench >/dev/null 2>&1 || true' EXIT  # libère le GPU à la fin
+    download vllm/vllm-openai:v0.34.0 $M
+    serve vllm/vllm-openai:v0.34.0 $M primus-nemotron-70b
+    (cd .. && python3 bench.py --url http://localhost:8000/v1 --model primus-nemotron-70b --api-key "$KEY" --gpu-ssh local \
+      --concurrency 1,2,4,8,16,32,64,128 --out ws300.csv \
+      --label "WS300 GB300 / vllm 0.34.0 / Primus-Nemotron-70B BF16 / sans spéculation")
+    python3 cyber_eval.py --model primus-nemotron-70b --tag primus-fast $FAST
     ;;
 esac
 log "terminé : ~/bench/cyber/out"

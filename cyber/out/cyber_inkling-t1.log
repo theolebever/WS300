@@ -1,0 +1,24 @@
+2026-12-02 10:53:33 téléchargement de thinkingmachines/Inkling-2-Mini (essai 1)
+Unable to find image 'vllm/vllm-openai:nightly' locally
+2026-12-02 11:42:31 téléchargé,   82G libres
+2026-12-02 11:42:31 bascule sur inkling-2-mini
+2026-12-02 11:49:17 inkling-2-mini prêt
+java_seccode: 23 fichiers pour 23 cas
+php_webgoat: 16 fichiers pour 16 cas
+railsgoat: 20 fichiers pour 22 cas
+juiceshop: 42 fichiers pour 52 cas
+webgoat_java: 53 fichiers pour 45 cas
+inkling-fast-t1 run1: 47 s, 171180 tokens générés, 0 tronqués, 0 erreurs
+inkling-fast-t1 run2: 44 s, 176978 tokens générés, 0 tronqués, 0 erreurs
+inkling-fast-t1 run3: 41 s, 171900 tokens générés, 0 tronqués, 0 erreurs
+java_seccode: 23 fichiers pour 23 cas
+php_webgoat: 16 fichiers pour 16 cas
+railsgoat: 20 fichiers pour 22 cas
+juiceshop: 42 fichiers pour 52 cas
+webgoat_java: 53 fichiers pour 45 cas
+inkling-think-t1 run1: 128 s, 517051 tokens générés, 0 tronqués, 0 erreurs
+inkling-think-t1 run2: 123 s, 533126 tokens générés, 2 tronqués, 0 erreurs
+inkling-think-t1 run3: 138 s, 585221 tokens générés, 1 tronqués, 0 erreurs
+2026-12-02 11:57:59 terminé : ~/bench/cyber/out
+2026-12-02 11:57:59 bascule sur primus-nemotron-70b
+2026-12-02 12:00:16 primus-nemotron-70b prêt

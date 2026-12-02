@@ -1,7 +1,8 @@
 """Note les rapports de cyber_eval.py avec le scoreur du bench Themis (app.code.benchmark, non modifié)
 et écrit cyber_results.xlsx (Synthèse, Graphiques, Runs, Par corpus, Causes des ratés, Cas).
+La vérité terrain Themis est complétée par gt_extra.json (relecture manuelle des findings non appariés).
 
-    ..\\Themis\\.venv\\Scripts\\python score_cyber.py cyber_out [-o cyber_results.xlsx]
+    ..\\Themis\\.venv\\Scripts\\python cyber\\score_cyber.py     # cyber/out -> results/cyber_results.xlsx
 """
 import argparse
 import csv
@@ -22,17 +23,28 @@ from openpyxl.drawing.line import LineProperties
 from openpyxl.formatting.rule import ColorScaleRule
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 
-THEMIS = Path(__file__).resolve().parent.parent / "Themis"
+HERE = Path(__file__).resolve().parent
+THEMIS = HERE.parent.parent / "Themis"
 sys.path.insert(0, str(THEMIS))
 from app.code.benchmark import _findings, _matches_case, score_report  # noqa: E402
 
 GT = {p.name.split("_security")[0]: json.loads(p.read_text(encoding="utf-8"))
       for p in (THEMIS / "bench/ground-truth").glob("*.json")}
+# Vérité terrain complétée après relecture : alias sur des cas existants + vulnérabilités absentes.
+for fx, ext in json.loads((HERE / "gt_extra.json").read_text(encoding="utf-8")).items():
+    if fx.startswith("_"):
+        continue
+    by_id = {c["id"]: c for c in GT[fx]["cases"]}
+    for cid, add in ext.get("aliases", {}).items():
+        for k, v in add.items():
+            by_id[cid][k] = by_id[cid][k] + v
+    GT[fx]["cases"] += ext.get("cases", [])
 CORPUS = {"java_seccode": "java-sec-code", "juiceshop": "Juice Shop", "php_webgoat": "WebGoat PHP",
           "railsgoat": "RailsGoat", "webgoat_java": "WebGoat (Java)"}
 # tag -> libellé, modèle (tel qu'écrit dans les labels de ws300.csv), mode, réglages, couleur
 # (palette validée par dataviz/validate_palette.js dans cet ordre ; une couleur reste attachée à sa config).
 FN, Q27, INK = "Qwen3.8-Flash-Next NVFP4", "Qwen3.8-27B FP8", "Inkling-2-Mini NVFP4"
+PRIMUS = "Primus-Nemotron-70B BF16"
 ARMS = {
     "qwen-fast": ("Flash-Next · rapide", FN, "rapide",
                   "enable_thinking=false, T=0, 6 144 tokens max (config prod Themis)", "257DE0"),
@@ -40,12 +52,19 @@ ARMS = {
     "inkling-fast": ("Inkling · rapide", INK, "rapide", "reasoning_effort=none, T=0, 6 144 tokens max", "F2A600"),
     "inkling-fast16k": ("Inkling · rapide 16k", INK, "rapide",
                         "reasoning_effort=none, T=0, 16 384 tokens max", "C2410C"),
+    "primus-fast": ("Primus 70B · rapide", PRIMUS, "rapide",
+                    "sans raisonnement, sans spéculation, T=0, 6 144 tokens max", "A23B72"),
     "qwen-think": ("Flash-Next · réflexion", FN, "réflexion",
                    "enable_thinking=true, T=0.6, 16 384 tokens max", "1F5FAF"),
     "qwen27b-think": ("Qwen 27B · réflexion", Q27, "réflexion",
                       "enable_thinking=true, T=0.6, 16 384 tokens max", "0B7A55"),
     "inkling-think": ("Inkling · réflexion", INK, "réflexion",
                       "reasoning_effort=high, T=0.6, 16 384 tokens max", "8A5A00"),
+    # Retest à T=1.0 (generation_config d'Inkling) : à T=0 il boucle jusqu'au budget de tokens.
+    "inkling-fast-t1": ("Inkling · rapide T=1", INK, "rapide",
+                        "reasoning_effort=none, T=1.0, 16 384 tokens max", "E8853D"),
+    "inkling-think-t1": ("Inkling · réflexion T=1", INK, "réflexion",
+                         "reasoning_effort=high, T=1.0, 16 384 tokens max", "5C3D00"),
 }
 CAUSES = [("tronquee", "Réponse tronquée (budget tokens)", "C2410C"),
           ("rien", "Rien signalé sur le fichier", "7C3AED"),
@@ -61,7 +80,7 @@ def bench(csv_path):
     """Débit de sortie bench.py par modèle : chat_court à 1 utilisateur, et pic toutes charges."""
     rows = list(csv.DictReader(open(csv_path, encoding="utf-8")))
     out = {}
-    for model in (FN, Q27, INK):
+    for model in (FN, Q27, INK, PRIMUS):
         mine = [r for r in rows if model in r["label"]]
         one = [float(r["out_tok_s"]) for r in mine if r["scenario"] == "chat_court" and r["concurrency"] == "1"]
         out[model] = (round(one[-1]) if one else None, round(max(float(r["out_tok_s"]) for r in mine)) if mine else None)
@@ -226,8 +245,8 @@ def build(data, out, bench_tok):
     cas.freeze_panes = "C5"
 
     # --- Synthèse
-    title(syn, "Éval cyber WS300 : Qwen3.8-Flash-Next, Qwen3.8-27B et Inkling 2 Mini (revue de code sécurité)",
-          f"Médiane de 3 runs. {n_cases} vulnérabilités de référence (vérité terrain Themis) sur 5 applis "
+    title(syn, "Éval cyber WS300 : Qwen3.8-Flash-Next, Qwen3.8-27B, Inkling 2 Mini et Primus 70B (revue de code)",
+          f"Médiane de 3 runs. {n_cases} vulnérabilités de référence (vérité terrain Themis, complétée après relecture) sur 5 applis "
           "volontairement vulnérables, notées par le scoreur Themis.")
     hdr = ["Configuration", "Modèle", "Mode", "Réglages", "Recall médian", "Recall min", "Recall max",
            f"Cas trouvés aux 3 runs (/{n_cases})", f"Cas trouvés au moins 1 fois (/{n_cases})",
@@ -274,8 +293,9 @@ def build(data, out, bench_tok):
         "une requête dans cette charge. Bench WS300 : débits mesurés par bench.py (onglets results.xlsx).",
         "Mode rapide = sans raisonnement (Inkling ne se désactive pas complètement : reasoning_effort=none). "
         "Mode réflexion = raisonnement activé, 16k tokens max.",
-        "Inkling tronque 5 à 8 réponses par run en mode rapide, même avec 16k tokens : son raisonnement boucle "
-        "sur quelques gros fichiers (Dockerfile, server.ts, package.json...). Détail dans « Causes des ratés ».",
+        "À T=0, Inkling tronque 5 à 8 réponses par run en mode rapide, même avec 16k tokens : son raisonnement boucle "
+        "sur quelques gros fichiers (Dockerfile, server.ts, package.json...). À T=1.0 (sa température recommandée), "
+        "il ne tronque plus. Détail dans « Causes des ratés ».",
         "Chaque fichier est envoyé seul (60 000 caractères max), sans RAG ni spécialistes : on mesure le modèle, "
         "pas la pipeline Themis. Détail par run dans « Runs », par corpus dans « Par corpus », par cas dans « Cas ».",
     ]
@@ -296,7 +316,7 @@ def build(data, out, bench_tok):
         body(cor, rows, y + 2, [None, "0"] + [fmt] * len(tags))
         cor_blocks[key] = (y + 1, y + 1 + len(rows))
         y += len(rows) + 4
-    widths(cor, {"A": 18, "B": 7, **{c: 15 for c in "CDEFGHI"}})
+    widths(cor, {"A": 18, "B": 7, **{cor.cell(1, 3 + i).column_letter: 15 for i in range(len(tags))}})
 
     # --- Causes des ratés (moyenne par run)
     title(cau, "Pourquoi un cas est raté (nombre moyen de cas par run)",
@@ -310,7 +330,7 @@ def build(data, out, bench_tok):
 
     # --- Graphiques
     title(gra, "Graphiques : performances cyber et coût en tokens",
-          "Couleur fixe par configuration (bleus = Qwen3.8-Flash-Next, verts = Qwen3.8-27B, orangés = Inkling). Valeurs dans « Synthèse ».")
+          "Couleur fixe par configuration (bleus = Qwen3.8-Flash-Next, verts = Qwen3.8-27B, orangés = Inkling, prune = Primus). Valeurs dans « Synthèse ».")
     cats = Reference(syn, min_col=1, min_row=5, max_row=last_syn)
     colors = [ARMS[t][4] for t in tags]
 
@@ -330,8 +350,9 @@ def build(data, out, bench_tok):
             ch.y_axis.scaling.max = ymax
         return ch
 
-    gra.add_chart(bar_by_config(5, "Recall médian (part des 158 vulnérabilités trouvées)", "recall", "0%", 1), "A4")
-    gra.add_chart(bar_by_config(8, "Vulnérabilités trouvées aux 3 runs (sur 158)", "cas", "0", n_cases), "K4")
+    gra.add_chart(bar_by_config(5, f"Recall médian (part des {n_cases} vulnérabilités trouvées)", "recall", "0%", 1),
+                  "A4")
+    gra.add_chart(bar_by_config(8, f"Vulnérabilités trouvées aux 3 runs (sur {n_cases})", "cas", "0", n_cases), "K4")
 
     a, b = cor_blocks["case_recall"]
     ch = BarChart()
@@ -399,9 +420,9 @@ def link_label_formats(path):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("root", nargs="?", default="cyber_out")
-    ap.add_argument("-o", "--out", default="cyber_results.xlsx")
-    ap.add_argument("--bench", default="ws300.csv", help="CSV de bench.py pour les colonnes de débit")
+    ap.add_argument("root", nargs="?", default=HERE / "out")
+    ap.add_argument("-o", "--out", default=HERE.parent / "results/cyber_results.xlsx")
+    ap.add_argument("--bench", default=HERE.parent / "results/ws300.csv", help="CSV de bench.py pour les colonnes de débit")
     a = ap.parse_args()
     data = collect(a.root)
     n = sum(len(GT[fx]["cases"]) for fx in CORPUS)

@@ -59,7 +59,7 @@ def targets(repo, cases):
 
 def ask(args, key, rel, text):
     numbered = "\n".join(f"{i:4d}  {l}" for i, l in enumerate(text.splitlines(), 1))[:MAX_CHARS]
-    body = {"model": args.model, "temperature": args.temperature, "max_tokens": args.max_tokens, "seed": 42,
+    body = {"model": args.model, "temperature": args.temperature, "max_tokens": args.max_tokens, "seed": args.seed,
             "messages": [{"role": "system", "content": SYSTEM},
                          {"role": "user", "content": f"File: `{rel}`\n\n```\n{numbered}\n```"}],
             **json.loads(args.extra)}
@@ -109,7 +109,7 @@ def main():
         jobs += [(fx, r, (repo / r).read_text(encoding="utf-8", errors="replace")) for r in files]
 
     for run in range(1, a.runs + 1):
-        t = time.time()
+        t, a.seed = time.time(), 41 + run  # graine par run : à T>0, 3 tirages distincts (run1 = 42 comme avant)
         with ThreadPoolExecutor(a.concurrency) as ex:
             res = list(ex.map(lambda j: (j[0], ask(a, key, j[1], j[2])), jobs))
         d = Path(a.out, a.tag, f"run{run}")

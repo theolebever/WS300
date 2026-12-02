@@ -1,0 +1,114 @@
+nightly: Pulling from vllm/vllm-openai
+5d32d0e0c1d4: Pulling fs layer
+3421b205615d: Pulling fs layer
+4c822f8f869b: Pulling fs layer
+66387ba60325: Pulling fs layer
+63bdd21d2fba: Pulling fs layer
+85af52926284: Pulling fs layer
+82ca1b46d9eb: Pulling fs layer
+fdba0ba3c382: Pulling fs layer
+87ac7b18fbba: Pulling fs layer
+db3534428568: Pulling fs layer
+e4720051c915: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+52a3782a2183: Pulling fs layer
+8ccbc944eb57: Pulling fs layer
+59f8e8ecbb37: Pulling fs layer
+f03be9d35fb9: Pulling fs layer
+1f70668ec851: Pulling fs layer
+aa69f5e17501: Pulling fs layer
+c5c68cad5ecf: Pulling fs layer
+4c822f8f869b: Pulling fs layer
+2f9fe82368dc: Pulling fs layer
+20fe47d719a5: Pulling fs layer
+f732e161e3ed: Pulling fs layer
+b44fbafb787c: Pulling fs layer
+f9e49d852d75: Pulling fs layer
+d06191be7be9: Pulling fs layer
+59e452d3af44: Pulling fs layer
+f75b1b85048e: Pulling fs layer
+b0e0060222a6: Pulling fs layer
+55d5e3b28bad: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+47de2c76e846: Pulling fs layer
+48d50ae71223: Pulling fs layer
+831edfe47fe8: Pulling fs layer
+326edc86b15e: Pulling fs layer
+89ff9859e9df: Pulling fs layer
+2086515b4b3b: Pulling fs layer
+4a61f5d7f271: Pulling fs layer
+4f4fb700ef54: Already exists
+85af52926284: Download complete
+fdba0ba3c382: Download complete
+4c822f8f869b: Download complete
+59f8e8ecbb37: Download complete
+87ac7b18fbba: Download complete
+c5c68cad5ecf: Download complete
+82ca1b46d9eb: Download complete
+66387ba60325: Download complete
+2f9fe82368dc: Download complete
+f75b1b85048e: Download complete
+59e452d3af44: Download complete
+8ccbc944eb57: Download complete
+55d5e3b28bad: Download complete
+326edc86b15e: Download complete
+d06191be7be9: Download complete
+831edfe47fe8: Download complete
+3421b205615d: Download complete
+b0e0060222a6: Download complete
+20fe47d719a5: Download complete
+4a61f5d7f271: Download complete
+e4720051c915: Download complete
+52a3782a2183: Download complete
+f732e161e3ed: Download complete
+1f70668ec851: Download complete
+20fe47d719a5: Pull complete
+1f70668ec851: Pull complete
+2086515b4b3b: Download complete
+5d32d0e0c1d4: Download complete
+89ff9859e9df: Download complete
+89ff9859e9df: Pull complete
+f9e49d852d75: Download complete
+2f9fe82368dc: Pull complete
+b0e0060222a6: Pull complete
+52a3782a2183: Pull complete
+f9e49d852d75: Pull complete
+59f8e8ecbb37: Pull complete
+db3534428568: Download complete
+db3534428568: Pull complete
+48d50ae71223: Download complete
+f03be9d35fb9: Download complete
+b44fbafb787c: Download complete
+47de2c76e846: Download complete
+47de2c76e846: Pull complete
+8ccbc944eb57: Pull complete
+d06191be7be9: Pull complete
+831edfe47fe8: Pull complete
+3421b205615d: Pull complete
+5d32d0e0c1d4: Pull complete
+fdba0ba3c382: Pull complete
+4c822f8f869b: Pull complete
+82ca1b46d9eb: Pull complete
+63bdd21d2fba: Download complete
+aa69f5e17501: Download complete
+aa69f5e17501: Pull complete
+63bdd21d2fba: Pull complete
+66387ba60325: Pull complete
+e4720051c915: Pull complete
+48d50ae71223: Pull complete
+85af52926284: Pull complete
+c5c68cad5ecf: Pull complete
+55d5e3b28bad: Pull complete
+b44fbafb787c: Pull complete
+4f4fb700ef54: Pull complete
+87ac7b18fbba: Pull complete
+2086515b4b3b: Pull complete
+f75b1b85048e: Pull complete
+59e452d3af44: Pull complete
+4a61f5d7f271: Pull complete
+f03be9d35fb9: Pull complete
+326edc86b15e: Pull complete
+f732e161e3ed: Pull complete
+Digest: sha256:3f80650e404965216b36042caca709598d4163342366d86c4247a06541eca81d
+Status: Downloaded newer image for vllm/vllm-openai:nightly
+docker.io/vllm/vllm-openai:nightly

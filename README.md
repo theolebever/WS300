@@ -1,16 +1,19 @@
 # Bench serveur d'inférence LLM
 
-Lancer vLLM sur une machine GPU, mesurer ses performances sous charge et sortir un Excel comparable
-d'un serveur à l'autre.
+Ce dépôt lance vLLM sur une machine GPU, mesure ses performances sous charge et produit un Excel qui compare
+plusieurs serveurs. Il évalue aussi la qualité d'analyse de code sécurité d'un modèle (section 4).
 
 | Fichier | Rôle | Dépendances |
 |---|---|---|
-| `setup.yml` + `inventory.ini` | Vérifie la machine, installe seulement ce qui manque, lance vLLM sur `:8000` | Ansible + `community.docker` (WSL) |
-| `bench.py` | Montée en charge sur une API OpenAI-compatible, écrit `results.csv` + `results.xlsx` | Python 3.9+, rien d'autre |
-| `to_excel.py` | Fusionne un ou plusieurs CSV en un Excel de comparaison (appelé automatiquement par `bench.py`) | Python, rien d'autre |
-| `report.py` | Même Excel, mis en forme, avec un onglet `Graphiques` (poste local) | `openpyxl` (`.venv`) |
-| `test_bench.py` | Vérifie le bench et l'export contre un faux serveur | Python |
-| `cyber_*.sh`, `cyber_eval.py`, `score_cyber.py` | Qualité d'analyse de code sécu d'un modèle, notée sur les vérités terrain de Themis | Python ; `../Themis/.venv` pour la note |
+| `setup.yml`, `inventory.ini` | Prépare la machine et lance vLLM sur le port 8000 | Ansible + `community.docker` (WSL) |
+| `bench.py` | Montée en charge sur une API compatible OpenAI, écrit un CSV et un Excel | Python 3.9+ seul |
+| `to_excel.py` | Fusionne un ou plusieurs CSV en un Excel (appelé par `bench.py`) | Python seul |
+| `report.py` | Même Excel, mis en forme, avec un onglet `Graphiques` | `openpyxl` (`.venv`) |
+| `test_bench.py` | Teste le bench et l'export contre un faux serveur | Python |
+| `cyber/` | Éval cyber ; rapports bruts et logs dans `cyber/out/` | Python ; `../Themis/.venv` pour la note |
+| `ws300/` | Scripts de bench autonomes utilisés sur la WS300 le 30/11 | bash, Docker |
+| `results/` | Mesures (`ws300.csv`, `dgx.csv`, `results.csv`) et Excel (`results.xlsx`, `cyber_results.xlsx`) | |
+| `docs/img/` | Graphiques de l'éval cyber | |
 
 ## 1. Lancer le serveur
 
@@ -22,76 +25,54 @@ ansible-playbook -i inventory.ini setup.yml -K --check   # à blanc : rien n'est
 ansible-playbook -i inventory.ini setup.yml -K
 ```
 
-Le playbook vérifie d'abord, en lecture seule (aussi en `--check`) :
+Avant toute modification, le playbook vérifie qu'une clé API est fournie (Docker publie le port sans passer par
+`ufw`), que le port 8000 est libre, et que le modèle est déjà en cache ou qu'il reste au moins 50 Go libres
+(`-e vllm_min_free_gb=...`). Il n'installe ensuite que ce qui manque parmi Docker, le pilote NVIDIA et le NVIDIA
+Container Toolkit. Un pilote déjà présent n'est jamais touché, et la machine ne redémarre que si le pilote vient
+d'être installé. Il lance enfin le conteneur `vllm-bench` et attend que `/v1/models` réponde.
 
-- qu'une clé API est fournie (Docker publie le port en passant au-dessus de `ufw`) ;
-- que le port 8000 est libre ;
-- que le modèle est déjà dans le cache Hugging Face, sinon qu'il reste au moins 50 Go sur le disque
-  (`-e vllm_min_free_gb=...`) ;
-- ce qui est déjà installé : Docker, pilote NVIDIA, NVIDIA Container Toolkit, runtime `nvidia` dans Docker.
+Le conteneur monte `~/.cache/huggingface` de l'utilisateur SSH : un modèle déjà présent n'est pas retéléchargé.
+L'image par défaut est `vllm/vllm-openai:latest`. `HF_TOKEN` n'est utile que pour un modèle à accès restreint.
 
-Il n'installe ensuite **que ce qui manque**. Un pilote déjà présent n'est jamais touché, et le redémarrage
-n'a lieu que si le pilote vient d'être installé. Il lance enfin le conteneur `vllm-bench` et attend que
-`/v1/models` réponde.
-
-- Cache des modèles : `~/.cache/huggingface` de l'utilisateur SSH, monté dans le conteneur. Un modèle déjà
-  présent n'est pas retéléchargé.
-- Image : `vllm/vllm-openai:latest`, téléchargée seulement si elle est absente de la machine.
-- `HF_TOKEN` : seulement pour télécharger un modèle à accès restreint (Llama, Gemma...).
-
-Changer de modèle, d'image ou d'options (relancer le playbook recrée le conteneur) :
+Pour changer de modèle, d'image ou d'options, relancer le playbook, qui recrée le conteneur :
 
 ```bash
 ansible-playbook -i inventory.ini setup.yml -K   -e vllm_model=Qwen/Qwen3-Coder-30B-A3B-Instruct   -e vllm_image=nvcr.io/nvidia/vllm:26.05.post1-py3   -e '{"vllm_extra_args": ["--max-model-len", "32768", "--gpu-memory-utilization", "0.85"]}'
 ```
 
-Arrêter et supprimer le serveur de test : `docker rm -f vllm-bench` sur la machine.
+Pour arrêter le serveur : `docker rm -f vllm-bench` sur la machine.
 
-### WS300 (59.120.21.64), état relevé le 30/11/2026
+### WS300 (59.120.21.64)
 
-- NVIDIA GB300 (aarch64), 284 Go, pilote 595.84 ; Docker 29.1.3 avec le runtime `nvidia` par défaut ;
-  nvidia-container-toolkit 1.19.0 : rien à installer côté système à part `python3-docker`.
-- Images déjà présentes : `vllm/vllm-openai:latest` (= v0.30.0, arm64) et `nvcr.io/nvidia/vllm:26.05.post1-py3`
-  (vLLM 0.21), plus `vllm/vllm-openai:v0.34.0`, la même version que sur les DGX Spark.
-- Modèles en cache : Qwen3-8B, Qwen3-235B-A22B, Qwen3-Coder-30B-A3B-Instruct, nvidia/Qwen3.6-35B-A3B-NVFP4,
-  nvidia/Qwen3.8-Flash-Next-NVFP4, thinkingmachines/Inkling-2-Mini, Qwen/Qwen3.8-27B-FP8. Flash-Next est le checkpoint des DGX ; il remplace RadixArk/…-NVFP4, prévu
-  pour SGLang.
-- Le cache HF a aussi un dossier `hub/blobs/xx/` hors des dossiers de modèles, d'où pointent certains liens.
-  Pour supprimer un modèle, il faut aussi supprimer ses fichiers dans ce dossier : supprimer seulement
-  `models--…` ne libère pas la place.
-- `run_qwen38.sh` (copié dans `~/bench/` sur la machine) fait tout sur place, sans dépendre de la connexion SSH :
-  téléchargement de Qwen3.8-Flash-Next (arrêté si le disque passe sous 20 Go libres), conteneur `vllm-bench`
-  en vLLM 0.34.0 avec MTP 3 tokens, puis bench en localhost dans `~/bench/ws300.csv`.
-  Lancement : `cd ~/bench && nohup setsid ./run_qwen38.sh > run.log 2>&1 &`. Suivi : `tail -f ~/bench/run.log`.
-- `run_inkling.sh` fait de même pour `thinkingmachines/Inkling-2-Mini` (20 Go, NVFP4/MXFP8) avec la recette vLLM GB300 :
-  image `vllm/vllm-openai:nightly` (vLLM ≥ 0.35 requis), TP1, DSpark 7 tokens. Il attend la fin de `run_qwen38.sh`
-  et des téléchargements, puis ajoute ses résultats à `ws300.csv`. Suivi : `~/bench/run_inkling.log`.
-- La machine fait tourner d'autres services (aistack, Harbor, Kubernetes, Ollama sur 127.0.0.1:11434) et le disque
-  est plein à 92 % : ne pas télécharger de gros modèles sans vérifier la place. Une requête envoyée à Ollama pendant
-  le bench chargera un modèle sur le même GPU et faussera les mesures.
+- NVIDIA GB300 (aarch64, 284 Go), pilote 595.84, Docker avec le runtime `nvidia` par défaut. Côté système, il
+  n'a fallu installer que `python3-docker`.
+- Images vLLM : `v0.34.0` (même version que les DGX Spark), `latest` (= 0.30.0) et `nightly`, nécessaire pour
+  Inkling (vLLM ≥ 0.35).
+- Pour supprimer un modèle du cache HF, il faut aussi supprimer ses fichiers dans `hub/blobs/`. Effacer seulement
+  le dossier `models--…` ne libère pas de place.
+- La machine fait tourner d'autres services (aistack, Harbor, Kubernetes, Ollama sur 127.0.0.1:11434). Une
+  requête à Ollama pendant un bench charge un modèle sur le même GPU et fausse les mesures. Vérifier la place
+  disque avant de télécharger un gros modèle.
+- Pour un bench long, lancer le script sur la machine et pas via SSH, avec `nohup setsid` (exemples dans
+  `ws300/` et `cyber/cyber_run.sh`).
 
 ## 2. Lancer le bench
 
-Depuis ton PC (Windows ou Linux), ou depuis le serveur lui-même avec `--url http://localhost:8000/v1` :
+Depuis le PC, ou depuis le serveur avec `--url http://localhost:8000/v1` :
 
 ```bash
 python bench.py --url http://IP:8000/v1 --model Qwen/Qwen3-8B --api-key unecle \
   --gpu-ssh user@IP --label "WS300 / vllm 0.x / Qwen3-8B bf16"
 ```
 
-Test rapide (2-3 min) : `--scenarios chat_court --concurrency 1,8,32`.
+Pour un test rapide (2-3 min) : `--scenarios chat_court --concurrency 1,8,32`. Le bench marche contre tout
+serveur compatible OpenAI (vLLM, SGLang, llama.cpp, Ollama, litellm), avec une URL qui finit par `/v1`.
 
-Le bench marche contre n'importe quel serveur OpenAI-compatible (vLLM, SGLang, llama.cpp, Ollama, litellm).
-L'URL doit finir par `/v1`.
-
-### Ce qu'il fait
-
-1. Une requête d'échauffement qui mesure combien de tokens fait le texte pour le tokenizer du modèle,
-   pour que les tailles de prompt des scénarios soient de vrais tokens.
-2. Pour chaque scénario, monte la concurrence (1, 2, 4… 64 utilisateurs simultanés). Chaque palier envoie
-   au moins 40 requêtes (et au moins 4 par utilisateur). Il s'arrête au-delà de 10 % d'erreurs.
-3. Pendant chaque palier, relève le GPU par `nvidia-smi` en SSH (si `--gpu-ssh`).
-4. Ajoute une ligne par palier à `results.csv`, puis régénère `results.xlsx` avec tout le CSV.
+Une requête d'échauffement mesure la longueur du texte pour le tokenizer du modèle, pour que les tailles de
+prompt soient de vrais tokens. Pour chaque scénario, le bench monte ensuite la concurrence palier par palier.
+Chaque palier envoie au moins 40 requêtes (et 4 par utilisateur) et relève le GPU par `nvidia-smi` si
+`--gpu-ssh` est donné. Le bench s'arrête au-delà de 10 % d'erreurs. Chaque palier ajoute une ligne au CSV, et
+l'Excel est régénéré à partir du CSV entier.
 
 | Scénario | Tokens entrée / sortie | Ce que ça teste |
 |---|---|---|
@@ -100,56 +81,40 @@ L'URL doit finir par `/v1`.
 | `rag` | 8000 / 800 | Prompt long : prefill, TTFT |
 | `generation_longue` | 500 / 2000 | Vitesse de génération soutenue |
 
-Chaque prompt est unique (préfixe aléatoire), donc le cache de préfixe du serveur ne fausse pas le TTFT.
-La longueur de sortie est forcée par `ignore_eos`. Si le serveur refuse ce paramètre (litellm, OpenAI),
-ajoute `--no-ignore-eos` : les réponses peuvent alors être plus courtes que prévu, regarde `out_tok_mean`.
-
-### Options utiles
+Chaque prompt commence par un préfixe aléatoire, donc le cache de préfixe ne fausse pas le TTFT. La longueur de
+sortie est forcée par `ignore_eos`. Si le serveur refuse ce paramètre (litellm, OpenAI), ajouter
+`--no-ignore-eos` et regarder `out_tok_mean` : les réponses peuvent être plus courtes que prévu.
 
 | Option | Défaut | |
 |---|---|---|
 | `--scenarios` | les 4 | liste séparée par des virgules |
 | `--concurrency` | `1,2,4,8,16,32,64` | paliers de charge |
-| `--requests` | 40 | requêtes min par palier ; monter pour un test de stabilité long |
-| `--slo-ttft` / `--slo-tpot` | 500 / 50 ms | seuils d'une requête "dans le SLO" |
-| `--slo-target` | 95 % | part de requêtes dans le SLO pour dire qu'un palier tient |
-| `--label` | vide | **à remplir** : c'est ce qui distingue les configs dans l'Excel |
+| `--requests` | 40 | requêtes min par palier ; à monter pour un test de stabilité |
+| `--slo-ttft` / `--slo-tpot` | 500 / 50 ms | seuils d'une requête dans le SLO |
+| `--slo-target` | 95 % | part de requêtes dans le SLO pour qu'un palier tienne |
+| `--label` | vide | à remplir : c'est ce qui distingue les configurations dans l'Excel |
 | `--gpu-ssh` | aucun | `user@hote` (clé SSH sans mot de passe) ou `local` |
-| `--out` | `results.csv` | le CSV est cumulatif : les runs s'ajoutent |
+| `--out` | `results.csv` | cumulatif : les runs s'ajoutent |
 
 ## 3. Lire et comparer les résultats
 
-`results.xlsx` contient deux onglets, avec filtres et en-têtes figés.
-
-**`Capacite`** : le tableau de comparaison, une ligne par (label, GPU, serveur, modèle, scénario).
+L'onglet `Capacite` a une ligne par label et par scénario.
 
 | Colonne | Sens |
 |---|---|
-| `concurrency_max_slo` | Plus grand nombre d'utilisateurs simultanés où ≥ 95 % des requêtes tiennent le SLO. **Le chiffre principal.** 0 = jamais tenu |
-| `out_tok_s`, `total_tok_s`, `req_s` | Débit à ce palier-là |
+| `concurrency_max_slo` | Le chiffre principal : nombre max d'utilisateurs simultanés avec ≥ 95 % des requêtes dans le SLO (0 = jamais tenu) |
+| `out_tok_s`, `total_tok_s`, `req_s` | Débit à ce palier |
 | `ttft_p90_ms`, `tpot_p90_ms`, `e2e_p90_ms` | Latences P90 à ce palier |
-| `out_tok_per_w` | Tokens générés par seconde et par watt (si `--gpu-ssh`) |
-| `peak_out_tok_s`, `peak_concurrency` | Débit max atteint, même hors SLO, et à quel palier |
-| `max_concurrency_tested` | Si égal à `concurrency_max_slo`, le serveur n'a pas saturé : ajouter des paliers plus hauts |
+| `out_tok_per_w` | Tokens générés par seconde et par watt (avec `--gpu-ssh`) |
+| `peak_out_tok_s`, `peak_concurrency` | Débit max, même hors SLO, et palier correspondant |
+| `max_concurrency_tested` | S'il vaut `concurrency_max_slo`, le serveur n'a pas saturé : ajouter des paliers |
 
-**`Mesures`** : toutes les lignes brutes, une par palier, pour tracer des courbes
-(concurrence en X, `ttft_p90_ms` ou `out_tok_s` en Y, une série par `label`).
+L'onglet `Mesures` garde toutes les lignes brutes : TTFT (délai avant le premier token), TPOT (temps par token
+ensuite), ITL (écart entre deux morceaux en streaming) et durée totale, en percentiles p50 à p99 ; part de
+requêtes dans le SLO, erreurs avec le premier message, et relevés GPU.
 
-| Colonnes | Sens |
-|---|---|
-| `ttft_*` | Time To First Token : délai avant le premier token |
-| `tpot_*` | Time Per Output Token : temps moyen par token après le premier |
-| `itl_*` | Inter-Token Latency : écart entre deux morceaux reçus en streaming |
-| `e2e_*` | Durée totale de la requête |
-| `*_p50/p90/p95/p99_ms` | Percentiles, en millisecondes |
-| `slo_pct`, `goodput_req_s` | % de requêtes dans le SLO, et req/s qui le tiennent |
-| `errors`, `first_error` | Requêtes ratées (HTTP, timeout, coupure) et le premier message |
-| `gpu_*`, `vram_*`, `power_w_total`, `temp_max_c` | Moyennes / max GPU pendant le palier |
-
-### Comparer plusieurs serveurs
-
-Lancer le bench sur chaque serveur avec un `--label` différent, soit dans le même `results.csv`
-(l'Excel est régénéré à chaque fois), soit dans des CSV séparés à fusionner :
+Pour comparer des serveurs, lancer le bench sur chacun avec un `--label` différent, puis fusionner les CSV. La
+comparaison n'a de sens qu'avec le même modèle, la même quantization, les mêmes scénarios et les mêmes SLO.
 
 ```bash
 python bench.py ... --label "WS300 / vllm"   --out ws300.csv
@@ -157,57 +122,90 @@ python bench.py ... --label "DGX Spark / vllm" --out dgx.csv
 python to_excel.py ws300.csv dgx.csv -o comparatif.xlsx
 ```
 
-Pour que la comparaison ait un sens : même modèle et même quantization, mêmes scénarios, mêmes SLO.
-
-### Version mise en forme avec graphiques
-
-Sur le PC, `report.py` lance `to_excel.py`, puis met en forme le classeur (Arial, formats de nombres, barres sur
-`concurrency_max_slo`, couleurs sur `slo_pct`). Il ajoute un onglet `Graphiques` : capacité dans le SLO et débit
-max par scénario, puis, pour chaque scénario, débit, TTFT p90, TPOT p90 et % SLO selon la concurrence, avec une
-couleur fixe par configuration. Les données des courbes sont dans l'onglet masqué `Donnees_graph`.
+Sur le PC, `report.py` produit le même classeur mis en forme, avec un onglet `Graphiques` : capacité dans le SLO
+et débit max par scénario, puis débit, TTFT, TPOT et % SLO selon la concurrence.
 
 ```powershell
 python -m venv .venv; .venv\Scripts\python -m pip install openpyxl   # une fois
-.venv\Scripts\python report.py                # ws300.csv dgx.csv results.csv -> results.xlsx
+.venv\Scripts\python report.py                # results/{ws300,dgx,results}.csv -> results/results.xlsx
 ```
 
 ## 4. Éval cyber : qualité d'analyse de code
 
-Mesure ce que le modèle trouve, pas sa vitesse. Chaque fichier cité par une vérité terrain de Themis
-(`../Themis/bench/ground-truth` : java-sec-code, WebGoat PHP, RailsGoat, Juice Shop, WebGoat, 158 cas, 154
-fichiers) est envoyé seul au modèle avec une consigne d'audit. Les findings sortent au format Themis et sont notés
-par `app.code.benchmark.score_report` de Themis, sans modification : recall par cas, `precision_proxy` (part des
-findings qui tombent sur un cas connu ; la vérité terrain n'est pas exhaustive, donc ce n'est pas un taux de faux
-positifs) et `quality_score`. Pas de RAG ni de spécialistes : c'est le modèle seul, sur le bon fichier.
+Cette éval mesure ce que le modèle trouve. Chaque fichier cité par les vérités terrain de Themis
+(`../Themis/bench/ground-truth` : java-sec-code, WebGoat PHP, RailsGoat, Juice Shop et WebGoat, soit 158 cas
+dans 154 fichiers) est envoyé seul au modèle avec une consigne d'audit, sans RAG ni spécialistes. Les findings,
+au format Themis, sont notés par `app.code.benchmark.score_report` de Themis, sans modification. La note donne le
+recall par cas, la `precision_proxy` et le `quality_score`. La précision proxy est la part des findings qui
+tombent sur un cas connu. Comme la vérité terrain n'est pas exhaustive, ce n'est pas un taux de faux positifs.
+
+`cyber/gt_extra.json` complète cette vérité terrain après relecture manuelle des findings non appariés
+(`results/cyber_verif.csv`) : 20 vraies vulnérabilités absentes de Themis, ce qui fait 178 cas, et des
+emplacements ou mots-clés ajoutés à 13 cas que le scoreur ne reconnaissait pas. Tous les runs sont notés avec.
 
 ```powershell
-wsl --cd . bash cyber_setup.sh       # copie script + vérités terrain sur la WS300, clone les 5 corpus
-# sur la WS300 : cd ~/bench/cyber && nohup setsid ./cyber_run.sh > cyber_run.log 2>&1 < /dev/null &
-wsl --cd . bash cyber_wait.sh        # attend la fin, rapatrie résultats et logs dans cyber_out/
-..\Themis\.venv\Scripts\python score_cyber.py cyber_out   # -> cyber_results.xlsx
+wsl --cd . bash cyber/cyber_setup.sh   # copie bench.py + scripts + vérités terrain sur la WS300, clone les 5 corpus
+# sur la WS300 : cd ~/bench/cyber && nohup setsid ./cyber_run.sh [mode] > cyber_run.log 2>&1 < /dev/null &
+wsl --cd . bash cyber/cyber_wait.sh    # attend la fin, rapatrie résultats et logs dans cyber/out/
+..\Themis\.venv\Scripts\python cyber\score_cyber.py   # cyber/out -> results/cyber_results.xlsx
+pwsh cyber\export_graphs.ps1           # graphiques du classeur -> docs/img/*.png
 ```
 
-`cyber_run.sh` passe chaque modèle dans deux modes, 3 runs chacun : `fast` (Qwen sans thinking comme Themis en
-prod, Inkling en `reasoning_effort=none`, qui raisonne quand même un peu ; T=0, 6144 tokens) et `think`
-(raisonnement complet, T=0.6, 16384 tokens). `cyber_run.sh budget` relance Inkling `fast` avec 16384 tokens
-(tag `inkling-fast16k`). `cyber_run.sh qwen27b` télécharge `Qwen/Qwen3.8-27B-FP8` (31 Go, dense), le sert en
-vLLM 0.34.0 (MTP 3 tokens, sinon sans spéculation), lance bench.py (ajouté à `ws300.csv`) puis `fast` et `think`
-(tags `qwen27b-*`). Il laisse Qwen3.8-Flash-Next servi à la fin, même en cas d'échec.
+Chaque configuration est lancée 3 fois. En mode rapide, le raisonnement est coupé (`enable_thinking=false` pour
+Qwen, comme Themis en prod ; `reasoning_effort=none` pour Inkling, qui raisonne quand même un peu), avec T=0 et
+6144 tokens. En mode réflexion, le raisonnement est complet, avec T=0.6 et 16384 tokens.
 
-`cyber_results.xlsx` : **Synthèse** (recall, précision, tokens, débits en tok/s pendant l'éval et rappel des débits
-de bench.py), **Graphiques**, puis le détail : **Runs** (formules de la synthèse), **Par corpus**, **Causes des
-ratés** (réponse tronquée, rien signalé, finding sans les mots attendus, finding déjà pris par un autre cas) et
-**Cas** (chaque vulnérabilité trouvée x/3 par configuration). Les débits bench.py sont lus dans `ws300.csv` (`--bench`), que `cyber_wait.sh` rapatrie.
+| Mode de `cyber_run.sh` | Ce qu'il fait |
+|---|---|
+| `all` (défaut) | Inkling puis Qwen3.8-Flash-Next, rapide et réflexion |
+| `budget` | Inkling rapide avec 16384 tokens (`inkling-fast16k`) |
+| `qwen27b` | Télécharge `Qwen/Qwen3.8-27B-FP8`, bench.py puis rapide et réflexion ; remet Flash-Next servi |
+| `primus` | Télécharge `trend-cybertron/Llama-Primus-Nemotron-70B-Instruct` (BF16), bench.py puis rapide seul (le modèle ne raisonne pas) ; arrête vLLM |
+| `inkling-t1` | Inkling rapide et réflexion à T=1.0, sa température recommandée, avec 16384 tokens ; remet Primus servi |
+
+Chaque run a sa propre graine (41 + numéro du run), pour que les 3 tirages à T>0 diffèrent. Flash-Next a été
+supprimé de la WS300 le 01/12/2026 : il faut le retélécharger avant les modes `all` et `budget`.
+
+`results/cyber_results.xlsx` contient une synthèse (recall, précision, tokens, débits pendant l'éval et débits de
+bench.py lus dans `results/ws300.csv`), les graphiques, puis le détail par run, par corpus, par cause de raté et
+par cas.
+
+### Résultats sur la WS300
+
+![Recall médian](docs/img/recall.png)
+
+Inkling à T=1.0, sa température recommandée, fait le meilleur score : 89 % en réflexion et 88 % en mode rapide,
+devant Flash-Next rapide (86 %). Les autres modes rapides sont entre 78 et 84 %, et la réflexion à T=0.6 fait
+moins bien (76-81 %).
+
+![Cas ratés par run, selon la cause](docs/img/causes-rates.png)
+
+En réflexion à T=0.6, la plupart des ratés (24 à 28 par run) viennent de réponses tronquées : le raisonnement
+épuise les 16384 tokens avant que le modèle écrive ses findings. À T=0, Inkling tronque aussi en mode rapide, même
+avec 16k tokens, parce que son raisonnement résiduel boucle sur quelques gros fichiers. À T=1.0, il ne tronque plus
+en mode rapide et presque plus en réflexion (5,7 par run). Chez Qwen 27B et Primus, les ratés sont surtout des
+findings sur le bon fichier sans les mots attendus.
+
+![Recall vs tokens générés par run](docs/img/recall-vs-tokens.png)
+
+Les modes rapides de Qwen et Primus génèrent 58 000 à 73 000 tokens par run. Inkling rapide à T=1.0 en génère
+2,3 fois plus que Flash-Next (169 000) pour 2 points de recall en plus. En réflexion à T=1.0, il en génère
+525 000 pour 1 point de plus : le mode rapide reste le meilleur compromis.
+
+![Recall par corpus](docs/img/recall-par-corpus.png)
+
+Juice Shop (TypeScript, gros fichiers) est le corpus le plus dur : 56 à 78 % pour tous les modèles, sauf Inkling
+à T=1.0 (80-87 %). Primus perd surtout sur RailsGoat (65 %).
 
 ## Limites
 
-- Les GPU à mémoire unifiée (DGX Spark / GB10) n'exposent pas la VRAM dans `nvidia-smi` : colonnes vides.
-- Pas de scénario de pic soudain ni de tool calling / agentique. Sur vLLM,
-  `vllm bench serve --request-rate ...` et le jeu BFCL couvrent ça.
-- Stabilité sur la durée : un seul palier avec beaucoup de requêtes,
-  par ex. `--scenarios chat_long --concurrency 16 --requests 5000`.
-- `setup.yml` a été validé à blanc (`--check`) sur la WS300 ; le chemin « installation du pilote / du toolkit »
-  n'a jamais tourné, la machine les ayant déjà.
+- Les GPU à mémoire unifiée (DGX Spark, GB10) n'exposent pas la VRAM dans `nvidia-smi` : colonnes vides.
+- Le bench ne couvre ni les pics soudains ni le tool calling. Sur vLLM, `vllm bench serve --request-rate ...` et
+  le jeu BFCL s'en chargent.
+- Pour la stabilité dans la durée, lancer un seul palier avec beaucoup de requêtes, par exemple
+  `--scenarios chat_long --concurrency 16 --requests 5000`.
+- `setup.yml` n'a été validé qu'à blanc (`--check`) sur la WS300. L'installation du pilote et du toolkit n'a
+  jamais tourné, la machine les ayant déjà.
 
 ## Vérifier les scripts
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Excel de to_excel.py mis en forme + onglet "Graphiques". Poste local uniquement (demande openpyxl).
 
-    .venv\\Scripts\\python report.py                                 -> ws300.csv dgx.csv results.csv -> results.xlsx
+    .venv\\Scripts\\python report.py                                 -> results/{ws300,dgx,results}.csv -> results/results.xlsx
     .venv\\Scripts\\python report.py a.csv b.csv -o comparatif.xlsx
 """
 import argparse
@@ -37,7 +37,8 @@ GRID = GraphicalProperties(ln=LineProperties(solidFill="E5E5E5"))
 
 def color(label):
     """Couleur fixe par configuration, quel que soit l'ordre des CSV."""
-    for key, c in (("DGX", "F47230"), ("Inkling", "8A5A00"), ("Qwen3.8-27B", "A23B72"), ("Qwen3-8B", "00B894")):
+    for key, c in (("DGX", "F47230"), ("Inkling", "8A5A00"), ("Qwen3.8-27B", "A23B72"), ("Qwen3-8B", "00B894"),
+                   ("Primus", "7C3AED")):
         if key in label:
             return c
     return "257DE0"
@@ -201,6 +202,7 @@ def main(csvs, out):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("csv", nargs="*")
-    ap.add_argument("-o", "--out", default="results.xlsx")
+    ap.add_argument("-o", "--out", default="results/results.xlsx")
     a = ap.parse_args()
-    print(main(a.csv or [p for p in ("ws300.csv", "dgx.csv", "results.csv") if Path(p).exists()], a.out))
+    print(main(a.csv or [p for p in ("results/ws300.csv", "results/dgx.csv", "results/results.csv") if Path(p).exists()],
+               a.out))
