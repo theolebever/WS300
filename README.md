@@ -192,6 +192,13 @@ Les modes rapides de Qwen et Primus génèrent 58 000 à 73 000 tokens par run. 
 2,3 fois plus que Flash-Next (169 000) pour 2 points de recall en plus. En réflexion à T=1.0, il en génère
 525 000 pour 1 point de plus : le mode rapide reste le meilleur compromis.
 
+![Recall vs durée d'un run](docs/img/recall-vs-duree.png)
+
+La durée d'un run (154 fichiers, 16 requêtes en parallèle) suit surtout le nombre de tokens. Les modes rapides
+de Qwen prennent 31 s, Inkling rapide à T=1.0 en prend 44 pour 2 points de plus que Flash-Next. Primus, bien qu'il
+génère peu de tokens, met 103 s car c'est un modèle dense de 70B en BF16. En réflexion, Inkling à T=1.0 prend
+128 s, contre 372 s pour Flash-Next et 543 s pour Qwen 27B, avec un recall plus faible pour les deux Qwen.
+
 ![Recall par corpus](docs/img/recall-par-corpus.png)
 
 Juice Shop (TypeScript, gros fichiers) est le corpus le plus dur : 56 à 78 % pour tous les modèles, sauf Inkling

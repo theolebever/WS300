@@ -14,7 +14,7 @@ import zipfile
 from pathlib import Path
 
 from openpyxl import Workbook
-from openpyxl.chart import BarChart, Reference, ScatterChart, Series
+from openpyxl.chart import BarChart, BubbleChart, Reference, ScatterChart, Series
 from openpyxl.chart.label import DataLabelList
 from openpyxl.chart.marker import DataPoint, Marker
 from openpyxl.chart.shapes import GraphicalProperties
@@ -402,6 +402,25 @@ def build(data, out, bench_tok):
     sc.x_axis.numFmt, sc.x_axis.scaling.min = "#,##0", 0
     sc.x_axis.majorGridlines = None
     gra.add_chart(sc, "A82")
+
+    # Durée d'un run (x) vs recall (y), taille de bulle = tokens générés par run.
+    bu = BubbleChart()
+    bu.style, bu.bubbleScale = 13, 40
+    for i, t in enumerate(tags):
+        y = 5 + i
+        s = Series(Reference(syn, min_col=5, min_row=y), Reference(syn, min_col=14, min_row=y),
+                   zvalues=Reference(syn, min_col=13, min_row=y), title=ARMS[t][0])
+        s.graphicalProperties = GraphicalProperties(solidFill=ARMS[t][4])
+        s.graphicalProperties.line.solidFill = "FFFFFF"
+        labels(s, "0%")
+        s.dLbls.showBubbleSize, s.dLbls.position = False, "r"
+        bu.series.append(s)
+    chart(bu, "Recall vs durée d'un run (taille de bulle = tokens générés, en haut à gauche = mieux)",
+          "durée d'un run (s)", "recall", w=32, h=12)
+    bu.y_axis.numFmt, bu.y_axis.scaling.min, bu.y_axis.scaling.max = "0%", 0.7, 0.95
+    bu.x_axis.numFmt, bu.x_axis.scaling.min = "#,##0", 0
+    bu.x_axis.majorGridlines = None
+    gra.add_chart(bu, "A103")
 
     wb.save(out)
     link_label_formats(out)

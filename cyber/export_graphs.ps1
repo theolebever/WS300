@@ -2,7 +2,7 @@
 #   pwsh cyber\export_graphs.ps1 [-Xlsx results\cyber_results.xlsx] [-Out docs\img]
 param([string]$Xlsx = "$PSScriptRoot\..\results\cyber_results.xlsx", [string]$Out = "$PSScriptRoot\..\docs\img")
 # Dans l'ordre de l'onglet ; $null = pas repris dans le README (doublon des tableaux).
-$names = 'recall', $null, 'recall-par-corpus', 'causes-rates', $null, $null, 'recall-vs-tokens'
+$names = 'recall', $null, 'recall-par-corpus', 'causes-rates', $null, $null, 'recall-vs-tokens', 'recall-vs-duree'
 New-Item -ItemType Directory -Force $Out | Out-Null
 $xl = New-Object -ComObject Excel.Application   # instance séparée : n'interfère pas avec un classeur ouvert
 $xl.DisplayAlerts = $false
