@@ -1,0 +1,8 @@
+2026-12-04 01:50:36 bascule sur deepseek-v4-flash (vLLM 0.34.0 pip)
+2026-12-04 01:50:51 vLLM ne démarre pas :
+vllm serve: error: argument --attention-config/-ac: 1 validation error for AttentionConfig
+    For further information visit https://errors.pydantic.dev/2.14/v/unexpected_keyword_argument
+2026-12-04 01:50:52 bascule sur deepseek-v4-flash (vLLM 0.34.0 pip)
+2026-12-04 01:51:07 vLLM ne démarre pas :
+vllm serve: error: argument --attention-config/-ac: 1 validation error for AttentionConfig
+    For further information visit https://errors.pydantic.dev/2.14/v/unexpected_keyword_argument

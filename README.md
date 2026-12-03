@@ -216,8 +216,8 @@ Juice Shop (TypeScript, gros fichiers) est le corpus le plus dur : 54 à 75 % po
 Débits de sortie mesurés par bench.py sur la WS300 (`results/ws300.csv`). Seul, un utilisateur obtient 340 à
 470 tok/s avec les trois modèles qui ont la spéculation (MTP ou DSpark), contre 41 tok/s avec Primus (70B dense,
 BF16, sans spéculation). En débit max, Flash-Next atteint 9 800 tok/s, Inkling 9 000 et Qwen 27B 8 300, contre
-3 300 pour Primus. GLM-5.3-Flash, en GGUF sous llama.cpp, plafonne à 85 tok/s seul et environ 190 tok/s en
-charge (bench du 03/12 encore en cours au moment de la mesure).
+3 300 pour Primus. GLM-5.3-Flash, en GGUF sous llama.cpp, plafonne à 85 tok/s seul et 264 tok/s en
+charge (génération longue, 64 utilisateurs).
 
 ## Limites
 
