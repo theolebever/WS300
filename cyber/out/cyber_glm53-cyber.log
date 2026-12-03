@@ -1,0 +1,31 @@
+2026-12-03 20:09:47 bascule sur glm-5.3-flash (llama.cpp)
+2026-12-03 20:09:47 essai : contexte 589824, MTP3 / KV q8_0
+2026-12-03 20:10:02 llama-server ne démarre pas :
+0.03.815.812 E common_speculative_init_result: failed to create MTP context
+0.03.815.819 E srv    load_model: failed to create MTP context
+0.03.818.664 E srv  server_run_i: exiting due to model loading error
+2026-12-03 20:10:02 essai : contexte 589824, MTP3 / KV q8_0
+2026-12-03 20:10:17 llama-server ne démarre pas :
+0.03.705.501 E common_speculative_init_result: failed to create MTP context
+0.03.705.507 E srv    load_model: failed to create MTP context
+0.03.708.066 E srv  server_run_i: exiting due to model loading error
+2026-12-03 20:10:17 essai : contexte 589824, MTP3 / KV q8_0 / mémoire unifiée
+2026-12-03 20:10:32 glm-5.3-flash prêt, contexte 589824, MTP3 / KV q8_0 / mémoire unifiée
+VRAM : 167582 MiB, 284208 MiB
+java_seccode: 23 fichiers pour 23 cas
+php_webgoat: 16 fichiers pour 16 cas
+railsgoat: 20 fichiers pour 22 cas
+juiceshop: 42 fichiers pour 52 cas
+webgoat_java: 53 fichiers pour 45 cas
+glm53-fast run1: 435 s, 56350 tokens générés, 0 tronqués, 0 erreurs
+glm53-fast run2: 444 s, 59464 tokens générés, 0 tronqués, 0 erreurs
+glm53-fast run3: 432 s, 57268 tokens générés, 0 tronqués, 0 erreurs
+java_seccode: 23 fichiers pour 23 cas
+php_webgoat: 16 fichiers pour 16 cas
+railsgoat: 20 fichiers pour 22 cas
+juiceshop: 42 fichiers pour 52 cas
+webgoat_java: 53 fichiers pour 45 cas
+glm53-think run1: 720 s, 117932 tokens générés, 0 tronqués, 0 erreurs
+glm53-think run2: 784 s, 129124 tokens générés, 0 tronqués, 0 erreurs
+glm53-think run3: 776 s, 127877 tokens générés, 0 tronqués, 0 erreurs
+2026-12-03 21:10:24 terminé : ~/bench/cyber/out

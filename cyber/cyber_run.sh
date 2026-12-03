@@ -5,6 +5,8 @@
 #   ./cyber_run.sh budget   Inkling fast avec 16k tokens au lieu de 6144 (réponses tronquées)
 #   ./cyber_run.sh qwen27b  télécharge Qwen3.8-27B FP8, bench.py (ajouté à ~/bench/ws300.csv) puis fast+think
 #   ./cyber_run.sh inkling-t1  retélécharge Inkling, fast+think à T=1.0 / 16k tokens, puis remet Primus servi
+#   ./cyber_run.sh glm53   GLM-5.3-Flash GGUF sous llama.cpp, bench.py puis fast+think (glm53-bench / glm53-cyber : l'un des deux)
+#   ./cyber_run.sh ds4 | minimax | ds41-cyber | ds41-bench   modèles du planning 03-04/12 (voir plan.sh) ; stop : libère le GPU
 #   ./cyber_run.sh primus  télécharge Llama-Primus-Nemotron-70B, bench.py puis fast ; arrête vLLM à la fin
 # Lancement : cd ~/bench/cyber && nohup setsid ./cyber_run.sh [mode] > cyber_<mode>.log 2>&1 < /dev/null &
 set -euo pipefail
@@ -40,6 +42,54 @@ download() {  # image, modèle ; hf reprend les fichiers partiels, s'arrête sou
     sleep 60
   done
   return 1
+}
+# Depuis la réinstallation du 03/12, ws300 n'a plus accès à Docker (sudo avec mot de passe) : vLLM 0.34.0, la
+# version des images Docker utilisées avant, est installé avec pip dans ~/vllm-venv (via uv).
+VLLM=0.34.0
+stop_gpu() {  # arrête tout serveur de modèle et attend que le GPU soit libéré
+  pkill -f "llama-server" || true; pkill -f "vllm serve" || true; pkill -f "VLLM::" || true
+  docker rm -f vllm-bench >/dev/null 2>&1 || true
+  for i in $(seq 40); do
+    [ -z "$(nvidia-smi --query-compute-apps=pid --format=csv,noheader)" ] && return 0
+    sleep 3; [ "$i" = 20 ] && { pkill -9 -f "llama-server|vllm serve|VLLM::" || true; }
+  done
+  log "GPU encore occupé :"; nvidia-smi --query-compute-apps=pid,process_name --format=csv,noheader
+}
+serve_pip() {  # modèle, nom servi, options vLLM...
+  local model=$1 name=$2; shift 2
+  log "bascule sur $name (vLLM $VLLM pip)"
+  stop_gpu
+  HF_HUB_OFFLINE=1 nohup setsid ~/vllm-venv/bin/vllm serve "$model" --api-key "$KEY" --served-model-name "$name" \
+    --host 127.0.0.1 --port 8000 "$@" > "vllm_$name.log" 2>&1 < /dev/null &
+  local pid=$!
+  for i in $(seq 240); do
+    curl -sf localhost:8000/health >/dev/null && { log "$name prêt"; nvidia_vram; return 0; }
+    kill -0 $pid 2>/dev/null || break
+    sleep 15
+  done
+  log "vLLM ne démarre pas :"; grep -E "Error|error" "vllm_$name.log" | tail -5; stop_gpu; return 1
+}
+lcpp_start() {  # nom servi, premier fichier GGUF, essais "contexte|options|mémoire unifiée 0/1|étiquette"...
+  local name=$1 gguf=$2; shift 2
+  log "bascule sur $name (llama.cpp)"
+  for a in "$@"; do
+    IFS='|' read -r CTX opts um LABEL <<< "$a"
+    stop_gpu
+    log "essai : contexte $CTX, $LABEL"
+    GGML_CUDA_ENABLE_UNIFIED_MEMORY=$um nohup setsid ~/llama.cpp/build/bin/llama-server -m "$gguf" \
+      --alias "$name" --api-key "$KEY" --host 127.0.0.1 --port 8000 -ngl 999 --jinja --reasoning-format deepseek \
+      -fa on -c "$CTX" -np 64 --kv-unified $opts > "${name}_server.log" 2>&1 < /dev/null &
+    until curl -sf localhost:8000/health >/dev/null || ! kill -0 $! 2>/dev/null; do sleep 15; done
+    kill -0 $! 2>/dev/null && { log "$name prêt, contexte $CTX, $LABEL"; nvidia_vram; break; }
+    log "llama-server ne démarre pas :"; grep -E " E " "${name}_server.log" | tail -3
+  done
+  curl -sf localhost:8000/health >/dev/null
+  LCPP=$(~/llama.cpp/build/bin/llama-server --version 2>&1 | grep -o 'build [0-9]*')
+}
+nvidia_vram() { nvidia-smi --query-gpu=memory.used,memory.total --format=csv,noheader | sed 's/^/VRAM : /'; }
+bench() {  # nom servi, paliers, fin d'étiquette ; $SCEN pour restreindre les scénarios
+  (cd .. && python3 bench.py --url http://localhost:8000/v1 --model "$1" --api-key "$KEY" --gpu-ssh local \
+    --concurrency "$2" --out ws300.csv --label "WS300 GB300 / $3" ${SCEN:-})
 }
 # Mêmes options que ws300/run_inkling.sh et ws300/run_qwen38.sh.
 serve_inkling() {
@@ -104,5 +154,82 @@ case "${1:-all}" in
       --label "WS300 GB300 / vllm 0.34.0 / Primus-Nemotron-70B BF16 / sans spéculation")
     python3 cyber_eval.py --model primus-nemotron-70b --tag primus-fast $FAST
     ;;
+  glm53|glm53-bench|glm53-cyber)  # GLM-5.3-Flash GGUF UD-IQ4_XS sous llama.cpp (pas de chargeur GGUF glm5-next dans vLLM).
+    # glm53 = bench puis éval ; glm53-bench et glm53-cyber = l'un des deux (planning du 03-04/12).
+    # Le modèle raisonne toujours : le template ne règle que reasoning_effort (low/high/max), d'où 16k tokens
+    # aussi en mode rapide. MTP 3 (couche nextn du GGUF, ~81 % acceptés) : son contexte double la KV.
+    # Essais : 576k tokens en KV q8_0 (rag tient à 64 utilisateurs), puis avec un ubatch MTP de 512 (le 03/12
+    # l'échec venait d'un tampon MTP de 83 Go), puis en mémoire unifiée (secours, débits moins représentatifs),
+    # enfin 288k en KV f16 (config du 03/12 ; rag risque des erreurs à 32 et 64 utilisateurs).
+    G=~/models/GLM-5.3-Flash-GGUF
+    trap stop_gpu EXIT
+    MTP="--spec-type draft-mtp --spec-draft-n-max 3"
+    Q8="$MTP -ctk q8_0 -ctv q8_0 --spec-draft-type-k q8_0 --spec-draft-type-v q8_0"
+    lcpp_start glm-5.3-flash $G/UD-IQ4_XS/GLM-5.3-Flash-UD-IQ4_XS-00001-of-00005.gguf \
+      "589824|$Q8|0|MTP3 / KV q8_0" "589824|$Q8 --spec-draft-n-ubatch 512|0|MTP3 / KV q8_0" \
+      "589824|$Q8 --spec-draft-n-ubatch 512|1|MTP3 / KV q8_0 / mémoire unifiée" "294912|$MTP|0|MTP3 / KV f16"
+    CC=$([ "$CTX" -ge 589824 ] && echo 16 || echo 8)  # ~36k par requête cyber
+    if [ "$1" != glm53-cyber ]; then
+      bench glm-5.3-flash 1,2,4,8,16,32,64 "llama.cpp $LCPP / GLM-5.3-Flash UD-IQ4_XS / $LABEL"
+    fi
+    if [ "$1" != glm53-bench ]; then
+      python3 cyber_eval.py --model glm-5.3-flash --tag glm53-fast --temperature 0 --max-tokens 16384 --concurrency $CC \
+        --extra '{"chat_template_kwargs":{"reasoning_effort":"low"}}'
+      python3 cyber_eval.py --model glm-5.3-flash --tag glm53-think $THINK --concurrency $CC \
+        --extra '{"chat_template_kwargs":{"reasoning_effort":"high"}}'
+    fi
+    ;;
+  ds4)  # DeepSeek-V4-Flash-0731 (304B, FP8 + experts FP4 d'origine, 167 Go) ; options de la fiche, sur 1 GPU
+    trap stop_gpu EXIT
+    M=deepseek-ai/DeepSeek-V4-Flash-0731
+    DS4=(--trust-remote-code --tokenizer-mode deepseek_v4 --kv-cache-dtype fp8 --block-size 256
+         --attention-config '{"use_fp4_indexer_cache": true}' --max-model-len 262144
+         --reasoning-parser deepseek_v4 --tool-call-parser deepseek_v4 --enable-auto-tool-choice)
+    SPEC="DSpark7"
+    serve_pip $M deepseek-v4-flash "${DS4[@]}" \
+      --speculative-config '{"method":"dspark","num_speculative_tokens":7,"draft_sample_method":"greedy"}' \
+      || { SPEC="sans spéculation"; serve_pip $M deepseek-v4-flash "${DS4[@]}"; }
+    python3 cyber_eval.py --model deepseek-v4-flash --tag ds4-fast $FAST --extra '{"chat_template_kwargs":{"thinking":false}}'
+    python3 cyber_eval.py --model deepseek-v4-flash --tag ds4-think $THINK \
+      --extra '{"chat_template_kwargs":{"thinking":true,"reasoning_effort":"high"}}'
+    bench deepseek-v4-flash 1,2,4,8,16,32,64,128 "vllm $VLLM pip / DeepSeek-V4-Flash-0731 / $SPEC"
+    ;;
+  minimax)  # MiniMax-M3.1-Flash (428B/23B actifs, MXFP8 + experts NVFP4, 252 Go) : la recette vise TP4, ici 1 GPU,
+    # donc ~25 Go de KV : KV et indexeur en NVFP4, contexte limité à 64k et 8 requêtes cyber à la fois.
+    trap stop_gpu EXIT
+    M=MiniMaxAI/MiniMax-M3.1-Flash
+    MM=(--block-size 128 --disable-hybrid-kv-cache-manager --kv-cache-dtype nvfp4
+        --attention-config '{"indexer_kv_dtype": "nvfp4"}' --max-model-len 65536 --gpu-memory-utilization 0.95
+        --reasoning-parser minimax_m3 --tool-call-parser minimax_m3 --enable-auto-tool-choice)
+    SPEC="DSpark3"
+    VLLM_FLOAT32_MATMUL_PRECISION=high serve_pip $M minimax-m3.1-flash "${MM[@]}" \
+      --speculative-config '{"method":"dspark","num_speculative_tokens":3,"kv_cache_dtype":"fp8","draft_sample_method":"probabilistic"}' \
+      || { SPEC="sans spéculation"; VLLM_FLOAT32_MATMUL_PRECISION=high serve_pip $M minimax-m3.1-flash "${MM[@]}"; }
+    python3 cyber_eval.py --model minimax-m3.1-flash --tag minimax-fast --temperature 0 --max-tokens 16384 --concurrency 8 \
+      --extra '{"chat_template_kwargs":{"reasoning_effort":"low"}}'
+    python3 cyber_eval.py --model minimax-m3.1-flash --tag minimax-think $THINK --concurrency 8 \
+      --extra '{"chat_template_kwargs":{"reasoning_effort":"high"}}'
+    bench minimax-m3.1-flash 1,2,4,8,16,32 "vllm $VLLM pip / MiniMax-M3.1-Flash / KV nvfp4 / $SPEC"
+    ;;
+  ds41-cyber|ds41-bench)  # DeepSeek-V4.1-Flash-1017 GGUF UD-IQ3_XXS sous llama.cpp : 233 Go sur le GPU, la table
+    # Engram (IQ4_NL, 111 Go, chargée par --ple à la place de la sienne) reste en RAM. Même en FP4 d'origine la
+    # partie GPU (~308 Go) ne tient pas, d'où le 3 bits. Template Unsloth : enable_thinking + reasoning_effort.
+    D=~/models/DeepSeek-V4.1-Flash-GGUF
+    trap stop_gpu EXIT
+    PLE="--ple $D/engram/DeepSeek-V4.1-Flash-1017-engram-IQ4_NL.gguf_file"
+    lcpp_start deepseek-v4.1-flash $D/UD-IQ3_XXS/DeepSeek-V4.1-Flash-1017-UD-IQ3_XXS-00001-of-00007.gguf \
+      "262144|$PLE --spec-type draft-mtp --spec-draft-n-max 3|0|MTP3" "262144|$PLE|0|sans spéculation" \
+      "131072|$PLE|0|sans spéculation"
+    if [ "$1" = ds41-cyber ]; then
+      python3 cyber_eval.py --model deepseek-v4.1-flash --tag ds41-fast $FAST --concurrency 16 \
+        --extra '{"chat_template_kwargs":{"enable_thinking":false}}'
+      python3 cyber_eval.py --model deepseek-v4.1-flash --tag ds41-think $THINK --concurrency 16 \
+        --extra '{"chat_template_kwargs":{"enable_thinking":true,"reasoning_effort":"high"}}'
+    else  # bench réduit : il ne reste qu'une heure le vendredi
+      SCEN="--scenarios chat_court" bench deepseek-v4.1-flash 1,8,32 \
+        "llama.cpp $LCPP / DeepSeek-V4.1-Flash-1017 UD-IQ3_XXS / $LABEL"
+    fi
+    ;;
+  stop) stop_gpu ;;
 esac
 log "terminé : ~/bench/cyber/out"

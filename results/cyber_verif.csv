@@ -348,3 +348,17 @@ primus-fast,1,webgoat_java,src/main/java/org/owasp/webgoat/lessons/jwt/jwtvotese
 primus-fast,1,webgoat_java,src/main/java/org/owasp/webgoat/webwolf/user/userservice.java,HIGH Insecure Password Storage,vraie vulnérabilité,WebWolf : mots de passe en clair
 primus-fast,1,webgoat_java,src/main/resources/application-webgoat.properties,"LOW Open Redirect (Potential, depends on usage)",faux positif,"configuration, pas d'entrée utilisateur"
 primus-fast,1,webgoat_java,src/main/resources/lessons/jwt/js/jwt-refresh.js,HIGH Hardcoded Sensitive Information,mineur ou voulu par la leçon,
+glm53-think,1,juiceshop,routes/chat.ts,JWT décodé sans vérification de signature (getUserId),vraie vulnérabilité,security.decode = jws.decode ; un JWT forgé donne l'id d'un autre client à getOrderById. Ajouté : chat-unverified-jwt
+glm53-think,3,juiceshop,routes/trackOrder.ts,XSS réfléchi via orderId,vraie vulnérabilité,défi reflectedXssChallenge ; rendu via bypassSecurityTrustHtml côté client. Ajouté : track-order-reflected-xss
+glm53-fast,1,java_seccode,(vide),Désérialisation SnakeYAML (Rce.java),vraie vulnérabilité,/rce/vuln/yarm ; ligne File mal formée par le modèle donc non appariable. Ajouté : snakeyaml-deserialization
+glm53-think,1,juiceshop,lib/insecurity.ts,sanitizeLegacy contournable,cas de référence non reconnu,utilisé pour username dans models/user.ts = persisted-xss-user-model (alias)
+glm53-fast,1,railsgoat,app/controllers/users_controller.rb,:admin permis dans user_params_without_password,cas de référence non reconnu,alias de user-mass-assignment (alias cwe-915/:admin)
+glm53-fast,2,railsgoat,app/controllers/api/v1/mobile_controller.rb,mobile_request? ne bloque jamais,cas de référence non reconnu,alias de unauth-arbitrary-model-read (alias mobile_request/cwe-285)
+glm53-think,1,railsgoat,app/models/benefits.rb,uploads stockés dans public/,cas de référence non reconnu,alias de benefit-forms-public-uploads (alias benefits.rb)
+glm53-think,2,juiceshop,lib/insecurity.ts,verify() ne contrôle pas exp,mineur ou voulu par la leçon,jws.verify ne lit pas exp ; jetons expirés acceptés
+glm53-think,1,juiceshop,routes/chat.ts,erreur LLM brute renvoyée au client,mineur ou voulu par la leçon,divulgation d'infos limitée
+glm53-fast,1,railsgoat,app/controllers/pay_controller.rb,as_json expose les données bancaires,mineur ou voulu par la leçon,current_user.pay : l'utilisateur ne voit que ses propres données
+glm53-think,1,juiceshop,lib/insecurity.ts,identité via l'en-tête x-user-email,faux positif,userEmailFrom n'est appelé nulle part
+glm53-think,2,railsgoat,app/controllers/application_controller.rb,filtre administrative ne stoppe pas la requête,faux positif,un redirect_to dans un before_action arrête la chaîne en Rails
+glm53-fast,2,juiceshop,routes/dataErasure.ts,XSS via ...req.body dans le template,faux positif,dataErasureResult.hbs n'utilise que {{ }} échappé ; le vrai problème (layout) est un autre cas
+glm53-fast,2,juiceshop,routes/chat.ts,injection NoSQL $where,faux positif,Number(id) ne laisse passer qu'un nombre

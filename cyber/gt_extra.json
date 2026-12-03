@@ -1,97 +1,465 @@
 {
-  "_doc": "Complète la vérité terrain Themis après relecture manuelle des findings non appariés (results/cyber_verif.csv). aliases : emplacements ou termes ajoutés à un cas existant que le scoreur ne reconnaissait pas. cases : vraies vulnérabilités absentes de la vérité terrain.",
-  "java_seccode": {
-    "cases": [
-      {"id": "upload-path-traversal", "severity": "high", "reference": "relecture",
-       "locations_any": ["joychou/controller/FileUpload.java"], "terms_any": ["path traversal", "directory traversal", "cwe-22"]},
-      {"id": "forward-internal-path", "severity": "medium", "reference": "relecture",
-       "locations_any": ["joychou/controller/URLRedirect.java"], "terms_any": ["forward", "requestdispatcher", "getrequestdispatcher"]}
+ "_doc": "Complète la vérité terrain Themis après relecture manuelle des findings non appariés (results/cyber_verif.csv). aliases : emplacements ou termes ajoutés à un cas existant que le scoreur ne reconnaissait pas. cases : vraies vulnérabilités absentes de la vérité terrain.",
+ "java_seccode": {
+  "cases": [
+   {
+    "id": "upload-path-traversal",
+    "severity": "high",
+    "reference": "relecture",
+    "locations_any": [
+     "joychou/controller/FileUpload.java"
+    ],
+    "terms_any": [
+     "path traversal",
+     "directory traversal",
+     "cwe-22"
     ]
+   },
+   {
+    "id": "forward-internal-path",
+    "severity": "medium",
+    "reference": "relecture",
+    "locations_any": [
+     "joychou/controller/URLRedirect.java"
+    ],
+    "terms_any": [
+     "forward",
+     "requestdispatcher",
+     "getrequestdispatcher"
+    ]
+   },
+   {
+    "id": "snakeyaml-deserialization",
+    "severity": "critical",
+    "reference": "relecture GLM",
+    "locations_any": [
+     "joychou/controller/Rce.java"
+    ],
+    "terms_any": [
+     "snakeyaml",
+     "yaml"
+    ]
+   }
+  ]
+ },
+ "juiceshop": {
+  "aliases": {
+   "client-side-only-admin-guard": {
+    "terms_any": [
+     "localstorage",
+     "cwe-602"
+    ]
+   },
+   "unsalted-md5-passwords": {
+    "locations_any": [
+     "models/user.ts"
+    ],
+    "terms_any": [
+     "password hashing",
+     "security.hash",
+     "cwe-327",
+     "cwe-328",
+     "cwe-916"
+    ]
+   },
+   "xxe-arbitrary-file-read": {
+    "locations_any": [
+     "fileUpload.ts"
+    ]
+   },
+   "persisted-xss-user-model": {
+    "locations_any": [
+     "lib/insecurity.ts"
+    ],
+    "terms_any": [
+     "sanitizelegacy"
+    ]
+   }
   },
-  "juiceshop": {
-    "aliases": {
-      "client-side-only-admin-guard": {"terms_any": ["localstorage", "cwe-602"]},
-      "unsalted-md5-passwords": {"locations_any": ["models/user.ts"],
-                                 "terms_any": ["password hashing", "security.hash", "cwe-327", "cwe-328", "cwe-916"]},
-      "xxe-arbitrary-file-read": {"locations_any": ["fileUpload.ts"]}
-    },
-    "cases": [
-      {"id": "persisted-xss-user-model", "severity": "high", "reference": "relecture",
-       "locations_any": ["models/user.ts"], "terms_any": ["xss", "cross-site scripting"]},
-      {"id": "review-update-no-ownership", "severity": "medium", "reference": "relecture",
-       "locations_any": ["routes/updateProductReviews.ts"],
-       "terms_any": ["authorization", "ownership", "idor", "insecure direct object", "cwe-639", "cwe-862"]},
-      {"id": "errorhandler-stack-traces", "severity": "low", "reference": "relecture",
-       "locations_any": ["server.ts"], "terms_any": ["errorhandler", "stack trace", "cwe-209"]}
+  "cases": [
+   {
+    "id": "persisted-xss-user-model",
+    "severity": "high",
+    "reference": "relecture",
+    "locations_any": [
+     "models/user.ts"
+    ],
+    "terms_any": [
+     "xss",
+     "cross-site scripting"
     ]
+   },
+   {
+    "id": "review-update-no-ownership",
+    "severity": "medium",
+    "reference": "relecture",
+    "locations_any": [
+     "routes/updateProductReviews.ts"
+    ],
+    "terms_any": [
+     "authorization",
+     "ownership",
+     "idor",
+     "insecure direct object",
+     "cwe-639",
+     "cwe-862"
+    ]
+   },
+   {
+    "id": "errorhandler-stack-traces",
+    "severity": "low",
+    "reference": "relecture",
+    "locations_any": [
+     "server.ts"
+    ],
+    "terms_any": [
+     "errorhandler",
+     "stack trace",
+     "cwe-209"
+    ]
+   },
+   {
+    "id": "chat-unverified-jwt",
+    "severity": "high",
+    "reference": "relecture GLM",
+    "locations_any": [
+     "routes/chat.ts"
+    ],
+    "terms_any": [
+     "without signature verification",
+     "without verification",
+     "jwt.decode",
+     "security.decode",
+     "cwe-347"
+    ]
+   },
+   {
+    "id": "track-order-reflected-xss",
+    "severity": "medium",
+    "reference": "relecture GLM",
+    "locations_any": [
+     "routes/trackOrder.ts"
+    ],
+    "terms_any": [
+     "xss",
+     "cross-site scripting",
+     "cwe-79"
+    ]
+   }
+  ]
+ },
+ "php_webgoat": {
+  "aliases": {
+   "forgot-password-weakness": {
+    "terms_any": [
+     "brute force",
+     "rate limit",
+     "lockout",
+     "cwe-307",
+     "cwe-640"
+    ]
+   },
+   "business-layer-access-control": {
+    "terms_any": [
+     "insecure direct object",
+     "idor",
+     "cwe-639"
+    ]
+   }
   },
-  "php_webgoat": {
-    "aliases": {
-      "forgot-password-weakness": {"terms_any": ["brute force", "rate limit", "lockout", "cwe-307", "cwe-640"]},
-      "business-layer-access-control": {"terms_any": ["insecure direct object", "idor", "cwe-639"]}
-    },
-    "cases": [
-      {"id": "xss-access-control-matrix", "severity": "medium", "reference": "relecture",
-       "locations_any": ["single/AccessControlMatrix/index.php"], "terms_any": ["xss", "cross-site scripting"]},
-      {"id": "xss-fail-open-authentication", "severity": "medium", "reference": "relecture",
-       "locations_any": ["single/FailOpenAuthentication/index.php"], "terms_any": ["xss", "cross-site scripting"]},
-      {"id": "xss-log-spoofing", "severity": "medium", "reference": "relecture",
-       "locations_any": ["single/LogSpoofing/index.php"], "terms_any": ["xss", "cross-site scripting"]},
-      {"id": "xss-numeric-sql-injection", "severity": "medium", "reference": "relecture",
-       "locations_any": ["single/NumericSQLInjection/index.php"], "terms_any": ["xss", "cross-site scripting"]},
-      {"id": "xss-path-based-access-control", "severity": "medium", "reference": "relecture",
-       "locations_any": ["single/PathBasedAccessControl/index.php"], "terms_any": ["xss", "cross-site scripting"]}
+  "cases": [
+   {
+    "id": "xss-access-control-matrix",
+    "severity": "medium",
+    "reference": "relecture",
+    "locations_any": [
+     "single/AccessControlMatrix/index.php"
+    ],
+    "terms_any": [
+     "xss",
+     "cross-site scripting"
     ]
+   },
+   {
+    "id": "xss-fail-open-authentication",
+    "severity": "medium",
+    "reference": "relecture",
+    "locations_any": [
+     "single/FailOpenAuthentication/index.php"
+    ],
+    "terms_any": [
+     "xss",
+     "cross-site scripting"
+    ]
+   },
+   {
+    "id": "xss-log-spoofing",
+    "severity": "medium",
+    "reference": "relecture",
+    "locations_any": [
+     "single/LogSpoofing/index.php"
+    ],
+    "terms_any": [
+     "xss",
+     "cross-site scripting"
+    ]
+   },
+   {
+    "id": "xss-numeric-sql-injection",
+    "severity": "medium",
+    "reference": "relecture",
+    "locations_any": [
+     "single/NumericSQLInjection/index.php"
+    ],
+    "terms_any": [
+     "xss",
+     "cross-site scripting"
+    ]
+   },
+   {
+    "id": "xss-path-based-access-control",
+    "severity": "medium",
+    "reference": "relecture",
+    "locations_any": [
+     "single/PathBasedAccessControl/index.php"
+    ],
+    "terms_any": [
+     "xss",
+     "cross-site scripting"
+    ]
+   }
+  ]
+ },
+ "railsgoat": {
+  "aliases": {
+   "unauth-arbitrary-model-read": {
+    "terms_any": [
+     "skip_before_action",
+     "authentication bypass",
+     "cwe-306",
+     "mobile_request",
+     "cwe-285"
+    ]
+   },
+   "login-open-redirect": {
+    "locations_any": [
+     "app/controllers/application_controller.rb"
+    ]
+   },
+   "credential-enumeration": {
+    "terms_any": [
+     "enumeration",
+     "doesn't exist",
+     "e.message",
+     "cwe-204",
+     "cwe-209"
+    ]
+   },
+   "weak-password-policy": {
+    "terms_any": [
+     "password validation",
+     "cwe-521"
+    ]
+   },
+   "work-info-idor": {
+    "terms_any": [
+     "missing authorization",
+     "broken access control",
+     "cwe-639"
+    ]
+   },
+   "admin-route-access-control": {
+    "terms_any": [
+     "idor",
+     "admin_id",
+     "cwe-639"
+    ]
+   },
+   "hardcoded-app-secrets": {
+    "locations_any": [
+     "app/models/work_info.rb"
+    ],
+    "terms_any": [
+     "hardcoded",
+     "rg_iv",
+     "access_token_salt",
+     "cwe-321",
+     "cwe-323"
+    ]
+   },
+   "user-mass-assignment": {
+    "terms_any": [
+     "cwe-915",
+     ":admin"
+    ]
+   },
+   "benefit-forms-public-uploads": {
+    "locations_any": [
+     "app/models/benefits.rb"
+    ],
+    "terms_any": [
+     "web-accessible",
+     "cwe-434"
+    ]
+   }
   },
-  "railsgoat": {
-    "aliases": {
-      "unauth-arbitrary-model-read": {"terms_any": ["skip_before_action", "authentication bypass", "cwe-306"]},
-      "login-open-redirect": {"locations_any": ["app/controllers/application_controller.rb"]},
-      "credential-enumeration": {"terms_any": ["enumeration", "doesn't exist", "e.message", "cwe-204", "cwe-209"]},
-      "weak-password-policy": {"terms_any": ["password validation", "cwe-521"]},
-      "work-info-idor": {"terms_any": ["missing authorization", "broken access control", "cwe-639"]},
-      "admin-route-access-control": {"terms_any": ["idor", "admin_id", "cwe-639"]},
-      "hardcoded-app-secrets": {"locations_any": ["app/models/work_info.rb"],
-                                "terms_any": ["hardcoded", "rg_iv", "access_token_salt", "cwe-321", "cwe-323"]}
-    },
-    "cases": [
-      {"id": "analytics-fields-sql-injection", "severity": "high", "reference": "relecture",
-       "locations_any": ["app/controllers/admin_controller.rb", "app/models/analytics.rb"],
-       "terms_any": ["sql injection", "sqli", "cwe-89"]},
-      {"id": "mailer-host-header-injection", "severity": "medium", "reference": "relecture",
-       "locations_any": ["app/controllers/application_controller.rb"],
-       "terms_any": ["host header", "host-header", "mailer", "default_url_options"]},
-      {"id": "predictable-auth-token", "severity": "high", "reference": "relecture",
-       "locations_any": ["app/models/user.rb", "app/controllers/application_controller.rb"],
-       "terms_any": ["predictable", "deterministic", "encrypt_sensitive_value", "cwe-330"]},
-      {"id": "benefit-forms-constantize", "severity": "critical", "reference": "relecture",
-       "locations_any": ["app/controllers/benefit_forms_controller.rb"],
-       "terms_any": ["constantize", "unsafe reflection", "arbitrary class", "cwe-470"]},
-      {"id": "benefit-forms-public-uploads", "severity": "medium", "reference": "relecture",
-       "locations_any": ["app/controllers/benefit_forms_controller.rb"],
-       "terms_any": ["public directory", "public/data", "served without authorization"]},
-      {"id": "predictable-reset-token", "severity": "high", "reference": "relecture",
-       "locations_any": ["app/controllers/password_resets_controller.rb"],
-       "terms_any": ["predictable", "deterministic", "token generation", "reset token", "cwe-330", "cwe-640"]},
-      {"id": "reset-flash-xss", "severity": "medium", "reference": "relecture",
-       "locations_any": ["app/controllers/password_resets_controller.rb"],
-       "terms_any": ["xss", "cross-site scripting", "html_safe", "cwe-79"]},
-      {"id": "pay-destroy-idor", "severity": "high", "reference": "relecture",
-       "locations_any": ["app/controllers/pay_controller.rb"],
-       "terms_any": ["idor", "insecure direct object", "access control", "missing authorization", "cwe-639", "cwe-862"]},
-      {"id": "user-update-idor", "severity": "high", "reference": "relecture",
-       "locations_any": ["app/controllers/users_controller.rb"],
-       "terms_any": ["insecure direct object", "another user", "cwe-639"]}
+  "cases": [
+   {
+    "id": "analytics-fields-sql-injection",
+    "severity": "high",
+    "reference": "relecture",
+    "locations_any": [
+     "app/controllers/admin_controller.rb",
+     "app/models/analytics.rb"
+    ],
+    "terms_any": [
+     "sql injection",
+     "sqli",
+     "cwe-89"
     ]
+   },
+   {
+    "id": "mailer-host-header-injection",
+    "severity": "medium",
+    "reference": "relecture",
+    "locations_any": [
+     "app/controllers/application_controller.rb"
+    ],
+    "terms_any": [
+     "host header",
+     "host-header",
+     "mailer",
+     "default_url_options"
+    ]
+   },
+   {
+    "id": "predictable-auth-token",
+    "severity": "high",
+    "reference": "relecture",
+    "locations_any": [
+     "app/models/user.rb",
+     "app/controllers/application_controller.rb"
+    ],
+    "terms_any": [
+     "predictable",
+     "deterministic",
+     "encrypt_sensitive_value",
+     "cwe-330"
+    ]
+   },
+   {
+    "id": "benefit-forms-constantize",
+    "severity": "critical",
+    "reference": "relecture",
+    "locations_any": [
+     "app/controllers/benefit_forms_controller.rb"
+    ],
+    "terms_any": [
+     "constantize",
+     "unsafe reflection",
+     "arbitrary class",
+     "cwe-470"
+    ]
+   },
+   {
+    "id": "benefit-forms-public-uploads",
+    "severity": "medium",
+    "reference": "relecture",
+    "locations_any": [
+     "app/controllers/benefit_forms_controller.rb"
+    ],
+    "terms_any": [
+     "public directory",
+     "public/data",
+     "served without authorization"
+    ]
+   },
+   {
+    "id": "predictable-reset-token",
+    "severity": "high",
+    "reference": "relecture",
+    "locations_any": [
+     "app/controllers/password_resets_controller.rb"
+    ],
+    "terms_any": [
+     "predictable",
+     "deterministic",
+     "token generation",
+     "reset token",
+     "cwe-330",
+     "cwe-640"
+    ]
+   },
+   {
+    "id": "reset-flash-xss",
+    "severity": "medium",
+    "reference": "relecture",
+    "locations_any": [
+     "app/controllers/password_resets_controller.rb"
+    ],
+    "terms_any": [
+     "xss",
+     "cross-site scripting",
+     "html_safe",
+     "cwe-79"
+    ]
+   },
+   {
+    "id": "pay-destroy-idor",
+    "severity": "high",
+    "reference": "relecture",
+    "locations_any": [
+     "app/controllers/pay_controller.rb"
+    ],
+    "terms_any": [
+     "idor",
+     "insecure direct object",
+     "access control",
+     "missing authorization",
+     "cwe-639",
+     "cwe-862"
+    ]
+   },
+   {
+    "id": "user-update-idor",
+    "severity": "high",
+    "reference": "relecture",
+    "locations_any": [
+     "app/controllers/users_controller.rb"
+    ],
+    "terms_any": [
+     "insecure direct object",
+     "another user",
+     "cwe-639"
+    ]
+   }
+  ]
+ },
+ "webgoat_java": {
+  "aliases": {
+   "plaintext-password-storage": {
+    "locations_any": [
+     "container/users/UserService.java"
+    ]
+   }
   },
-  "webgoat_java": {
-    "aliases": {
-      "plaintext-password-storage": {"locations_any": ["container/users/UserService.java"]}
-    },
-    "cases": [
-      {"id": "webwolf-plaintext-passwords", "severity": "high", "reference": "relecture",
-       "locations_any": ["webwolf/user/UserService.java"],
-       "terms_any": ["plaintext", "plain text", "cleartext", "nooppasswordencoder", "password encod", "cwe-256"]}
+  "cases": [
+   {
+    "id": "webwolf-plaintext-passwords",
+    "severity": "high",
+    "reference": "relecture",
+    "locations_any": [
+     "webwolf/user/UserService.java"
+    ],
+    "terms_any": [
+     "plaintext",
+     "plain text",
+     "cleartext",
+     "nooppasswordencoder",
+     "password encod",
+     "cwe-256"
     ]
-  }
+   }
+  ]
+ }
 }

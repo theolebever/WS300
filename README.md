@@ -140,8 +140,10 @@ recall par cas, la `precision_proxy` et le `quality_score`. La précision proxy 
 tombent sur un cas connu. Comme la vérité terrain n'est pas exhaustive, ce n'est pas un taux de faux positifs.
 
 `cyber/gt_extra.json` complète cette vérité terrain après relecture manuelle des findings non appariés
-(`results/cyber_verif.csv`) : 20 vraies vulnérabilités absentes de Themis, ce qui fait 178 cas, et des
-emplacements ou mots-clés ajoutés à 13 cas que le scoreur ne reconnaissait pas. Tous les runs sont notés avec.
+(`results/cyber_verif.csv`) : 23 vraies vulnérabilités absentes de Themis, ce qui fait 181 cas, et des
+emplacements ou mots-clés ajoutés à 16 cas que le scoreur ne reconnaissait pas. Tous les runs sont notés avec. `score_cyber.py` retire aussi
+les plages de lignes multiples (`fichier:42-46, 55-59`) que Themis laisse dans le chemin, ce qui faisait rater des
+findings appariables (surtout chez GLM).
 
 ```powershell
 wsl --cd . bash cyber/cyber_setup.sh   # copie bench.py + scripts + vérités terrain sur la WS300, clone les 5 corpus
@@ -153,7 +155,7 @@ pwsh cyber\export_graphs.ps1           # graphiques du classeur -> docs/img/*.pn
 
 Chaque configuration est lancée 3 fois. En mode rapide, le raisonnement est coupé (`enable_thinking=false` pour
 Qwen, comme Themis en prod ; `reasoning_effort=none` pour Inkling, qui raisonne quand même un peu), avec T=0 et
-6144 tokens. En mode réflexion, le raisonnement est complet, avec T=0.6 et 16384 tokens.
+6144 tokens. GLM-5.3-Flash raisonne toujours : en mode rapide, il tourne avec `reasoning_effort=low` et 16384 tokens. En mode réflexion, le raisonnement est complet, avec T=0.6 et 16384 tokens.
 
 | Mode de `cyber_run.sh` | Ce qu'il fait |
 |---|---|
@@ -161,6 +163,7 @@ Qwen, comme Themis en prod ; `reasoning_effort=none` pour Inkling, qui raisonne 
 | `budget` | Inkling rapide avec 16384 tokens (`inkling-fast16k`) |
 | `qwen27b` | Télécharge `Qwen/Qwen3.8-27B-FP8`, bench.py puis rapide et réflexion ; remet Flash-Next servi |
 | `primus` | Télécharge `trend-cybertron/Llama-Primus-Nemotron-70B-Instruct` (BF16), bench.py puis rapide seul (le modèle ne raisonne pas) ; arrête vLLM |
+| `glm53` | GLM-5.3-Flash GGUF UD-IQ4_XS sous llama.cpp (MTP3, KV q8_0), bench.py puis rapide et réflexion (`glm53-bench` / `glm53-cyber` : l'un des deux) |
 | `inkling-t1` | Inkling rapide et réflexion à T=1.0, sa température recommandée, avec 16384 tokens ; remet Primus servi |
 
 Chaque run a sa propre graine (41 + numéro du run), pour que les 3 tirages à T>0 diffèrent. Flash-Next a été
@@ -174,9 +177,10 @@ par cas.
 
 ![Recall médian](docs/img/recall.png)
 
-Inkling à T=1.0, sa température recommandée, fait le meilleur score : 89 % en réflexion et 88 % en mode rapide,
-devant Flash-Next rapide (86 %). Les autres modes rapides sont entre 78 et 84 %, et la réflexion à T=0.6 fait
-moins bien (76-81 %).
+GLM-5.3-Flash en réflexion fait le meilleur score : 92 % (91-92 % sur les 3 runs), sans aucune réponse tronquée.
+Suivent Inkling à T=1.0, sa température recommandée (88 % en rapide comme en réflexion), puis Flash-Next rapide et
+GLM rapide (85 %). Les autres modes rapides sont entre 76 et 83 %, et la réflexion à T=0.6 fait moins bien
+(75-80 %).
 
 ![Cas ratés par run, selon la cause](docs/img/causes-rates.png)
 
@@ -189,8 +193,9 @@ findings sur le bon fichier sans les mots attendus.
 ![Recall vs tokens générés par run](docs/img/recall-vs-tokens.png)
 
 Les modes rapides de Qwen et Primus génèrent 58 000 à 73 000 tokens par run. Inkling rapide à T=1.0 en génère
-2,3 fois plus que Flash-Next (169 000) pour 2 points de recall en plus. En réflexion à T=1.0, il en génère
-525 000 pour 1 point de plus : le mode rapide reste le meilleur compromis.
+2,3 fois plus que Flash-Next (169 000) pour 3 points de recall en plus. En réflexion à T=1.0, il en génère
+525 000 sans gagner davantage. GLM réflexion fait mieux avec 127 000 tokens, et GLM rapide égale Flash-Next
+avec 57 000.
 
 ![Recall vs durée d'un run](docs/img/recall-vs-duree.png)
 
@@ -198,11 +203,21 @@ La durée d'un run (154 fichiers, 16 requêtes en parallèle) suit surtout le no
 de Qwen prennent 31 s, Inkling rapide à T=1.0 en prend 44 pour 2 points de plus que Flash-Next. Primus, bien qu'il
 génère peu de tokens, met 103 s car c'est un modèle dense de 70B en BF16. En réflexion, Inkling à T=1.0 prend
 128 s, contre 372 s pour Flash-Next et 543 s pour Qwen 27B, avec un recall plus faible pour les deux Qwen.
+GLM est lent malgré peu de tokens : 435 s en rapide et 776 s en réflexion, car llama.cpp ne sert qu'environ
+150 tok/s à 16 requêtes simultanées, contre plusieurs milliers pour les modèles sous vLLM.
 
 ![Recall par corpus](docs/img/recall-par-corpus.png)
 
-Juice Shop (TypeScript, gros fichiers) est le corpus le plus dur : 56 à 78 % pour tous les modèles, sauf Inkling
-à T=1.0 (80-87 %). Primus perd surtout sur RailsGoat (65 %).
+Juice Shop (TypeScript, gros fichiers) est le corpus le plus dur : 54 à 75 % pour la plupart des modèles, contre
+79-84 % pour Inkling à T=1.0, 81 % pour GLM rapide et 89 % pour GLM réflexion. Primus perd surtout sur RailsGoat (65 %).
+
+![Débit à 1 utilisateur par modèle](docs/img/debit-1-utilisateur.png) ![Débit max par modèle](docs/img/debit-max.png)
+
+Débits de sortie mesurés par bench.py sur la WS300 (`results/ws300.csv`). Seul, un utilisateur obtient 340 à
+470 tok/s avec les trois modèles qui ont la spéculation (MTP ou DSpark), contre 41 tok/s avec Primus (70B dense,
+BF16, sans spéculation). En débit max, Flash-Next atteint 9 800 tok/s, Inkling 9 000 et Qwen 27B 8 300, contre
+3 300 pour Primus. GLM-5.3-Flash, en GGUF sous llama.cpp, plafonne à 85 tok/s seul et environ 190 tok/s en
+charge (bench du 03/12 encore en cours au moment de la mesure).
 
 ## Limites
 

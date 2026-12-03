@@ -26,7 +26,22 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 HERE = Path(__file__).resolve().parent
 THEMIS = HERE.parent.parent / "Themis"
 sys.path.insert(0, str(THEMIS))
-from app.code.benchmark import _findings, _matches_case, score_report  # noqa: E402
+from app.code.benchmark import _matches_case, score_report  # noqa: E402
+import app.code.benchmark as _bm  # noqa: E402
+
+_themis_findings = _bm._findings
+
+
+def _findings(text):
+    """Comme Themis, mais retire aussi les plages multiples (« xss.java:42-46, 55-59 ») que Themis laisse dans le
+    chemin, ce qui faisait rater l'appariement (surtout GLM). Branché dans le module pour que score_report en profite."""
+    fs = _themis_findings(text)
+    for f in fs:
+        f["file"] = re.sub(r"[`:\s]*\d[\d,\s-]*$", "", f["file"]).strip("` ")
+    return fs
+
+
+_bm._findings = _findings
 
 GT = {p.name.split("_security")[0]: json.loads(p.read_text(encoding="utf-8"))
       for p in (THEMIS / "bench/ground-truth").glob("*.json")}
@@ -34,17 +49,18 @@ GT = {p.name.split("_security")[0]: json.loads(p.read_text(encoding="utf-8"))
 for fx, ext in json.loads((HERE / "gt_extra.json").read_text(encoding="utf-8")).items():
     if fx.startswith("_"):
         continue
+    GT[fx]["cases"] += ext.get("cases", [])
     by_id = {c["id"]: c for c in GT[fx]["cases"]}
     for cid, add in ext.get("aliases", {}).items():
         for k, v in add.items():
             by_id[cid][k] = by_id[cid][k] + v
-    GT[fx]["cases"] += ext.get("cases", [])
 CORPUS = {"java_seccode": "java-sec-code", "juiceshop": "Juice Shop", "php_webgoat": "WebGoat PHP",
           "railsgoat": "RailsGoat", "webgoat_java": "WebGoat (Java)"}
 # tag -> libellé, modèle (tel qu'écrit dans les labels de ws300.csv), mode, réglages, couleur
 # (palette validée par dataviz/validate_palette.js dans cet ordre ; une couleur reste attachée à sa config).
 FN, Q27, INK = "Qwen3.8-Flash-Next NVFP4", "Qwen3.8-27B FP8", "Inkling-2-Mini NVFP4"
 PRIMUS = "Primus-Nemotron-70B BF16"
+GLM = "GLM-5.3-Flash UD-IQ4_XS"
 ARMS = {
     "qwen-fast": ("Flash-Next · rapide", FN, "rapide",
                   "enable_thinking=false, T=0, 6 144 tokens max (config prod Themis)", "257DE0"),
@@ -65,6 +81,10 @@ ARMS = {
                         "reasoning_effort=none, T=1.0, 16 384 tokens max", "E8853D"),
     "inkling-think-t1": ("Inkling · réflexion T=1", INK, "réflexion",
                          "reasoning_effort=high, T=1.0, 16 384 tokens max", "5C3D00"),
+    # GLM raisonne toujours (le template ne règle que reasoning_effort) : 16k tokens aussi en mode rapide.
+    "glm53-fast": ("GLM-5.3 · rapide", GLM, "rapide", "reasoning_effort=low, T=0, 16 384 tokens max", "6366F1"),
+    "glm53-think": ("GLM-5.3 · réflexion", GLM, "réflexion",
+                    "reasoning_effort=high, T=0.6, 16 384 tokens max", "3730A3"),
 }
 CAUSES = [("tronquee", "Réponse tronquée (budget tokens)", "C2410C"),
           ("rien", "Rien signalé sur le fichier", "7C3AED"),
@@ -80,7 +100,7 @@ def bench(csv_path):
     """Débit de sortie bench.py par modèle : chat_court à 1 utilisateur, et pic toutes charges."""
     rows = list(csv.DictReader(open(csv_path, encoding="utf-8")))
     out = {}
-    for model in (FN, Q27, INK, PRIMUS):
+    for model in {a[1] for a in ARMS.values()}:
         mine = [r for r in rows if model in r["label"]]
         one = [float(r["out_tok_s"]) for r in mine if r["scenario"] == "chat_court" and r["concurrency"] == "1"]
         out[model] = (round(one[-1]) if one else None, round(max(float(r["out_tok_s"]) for r in mine)) if mine else None)
@@ -245,7 +265,7 @@ def build(data, out, bench_tok):
     cas.freeze_panes = "C5"
 
     # --- Synthèse
-    title(syn, "Éval cyber WS300 : Qwen3.8-Flash-Next, Qwen3.8-27B, Inkling 2 Mini et Primus 70B (revue de code)",
+    title(syn, "Éval cyber WS300 : Qwen3.8-Flash-Next, Qwen3.8-27B, Inkling 2 Mini, Primus 70B et GLM-5.3-Flash (revue de code)",
           f"Médiane de 3 runs. {n_cases} vulnérabilités de référence (vérité terrain Themis, complétée après relecture) sur 5 applis "
           "volontairement vulnérables, notées par le scoreur Themis.")
     hdr = ["Configuration", "Modèle", "Mode", "Réglages", "Recall médian", "Recall min", "Recall max",
@@ -291,7 +311,7 @@ def build(data, out, bench_tok):
         "exhaustive : un finding non apparié n'est pas forcément faux, ce n'est pas un taux de faux positifs.",
         "Débit agrégé : tokens générés / durée du run, 16 requêtes simultanées. Débit par requête : vitesse vue par "
         "une requête dans cette charge. Bench WS300 : débits mesurés par bench.py (onglets results.xlsx).",
-        "Mode rapide = sans raisonnement (Inkling ne se désactive pas complètement : reasoning_effort=none). "
+        "Mode rapide = sans raisonnement (Inkling ne se désactive pas complètement : reasoning_effort=none ; GLM raisonne toujours : reasoning_effort=low, 16k tokens). "
         "Mode réflexion = raisonnement activé, 16k tokens max.",
         "À T=0, Inkling tronque 5 à 8 réponses par run en mode rapide, même avec 16k tokens : son raisonnement boucle "
         "sur quelques gros fichiers (Dockerfile, server.ts, package.json...). À T=1.0 (sa température recommandée), "
@@ -421,6 +441,45 @@ def build(data, out, bench_tok):
     bu.x_axis.numFmt, bu.x_axis.scaling.min = "#,##0", 0
     bu.x_axis.majorGridlines = None
     gra.add_chart(bu, "A103")
+
+    # Débit bench.py par modèle (un modèle = une ligne, couleur de sa config « rapide »).
+    # Paramètres total / actifs : fiches Hugging Face des modèles.
+    models = [(FN, "Flash-Next\n125B total, 6B actifs", "qwen-fast"),
+              (Q27, "Qwen 27B\n27B, dense", "qwen27b-fast"),
+              (INK, "Inkling\n26,4B total, 3,4B actifs", "inkling-fast"),
+              (PRIMUS, "Primus 70B\n70B, dense", "primus-fast"),
+              (GLM, "GLM-5.3-Flash\n313B total, 17B actifs", "glm53-fast")]
+    y0 = 126
+    gra.cell(y0 - 1, 1, "Débit bench.py sur la WS300 (ws300.csv)").font = Font(name=FONT, size=11, bold=True,
+                                                                                 color="1F3864")
+    header(gra, y0, ["Modèle", "1 utilisateur (tok/s)", "Débit max (tok/s)"])
+    body(gra, [[lbl, *bench_tok[m]] for m, lbl, _ in models], y0 + 1, [None, "#,##0", "#,##0"])
+    for col, ttl, anchor in ((2, "Débit de sortie, 1 utilisateur (chat_court)", "A133"),
+                             (3, "Débit de sortie max (toutes charges, jusqu'à 128 utilisateurs)", "K133")):
+        ch = BarChart()
+        ch.type, ch.gapWidth = "col", 60
+        ch.add_data(Reference(gra, min_col=col, min_row=y0, max_row=y0 + len(models)), titles_from_data=True)
+        ch.set_categories(Reference(gra, min_col=1, min_row=y0 + 1, max_row=y0 + len(models)))
+        colored_points(ch.series[0], [ARMS[t][4] for _, _, t in models])
+        labels(ch.series[0], "#,##0")
+        ch.legend = None
+        chart(ch, ttl, None, "tokens/s")
+        ch.y_axis.numFmt, ch.y_axis.scaling.min = "#,##0", 0
+        gra.add_chart(ch, anchor)
+
+    # --- Relecture : verdicts manuels sur les findings hors vérité terrain (source de gt_extra.json).
+    rel = wb.create_sheet("Relecture")
+    title(rel, "Relecture manuelle des findings non appariés", "results/cyber_verif.csv ; les vrais manques sont "
+          "ajoutés à la vérité terrain par cyber/gt_extra.json")
+    with open(HERE.parent / "results/cyber_verif.csv", encoding="utf-8") as fh:
+        vr = list(csv.reader(fh))
+    header(rel, 4, vr[0])
+    body(rel, vr[1:], 5, [None] * len(vr[0]))
+    for row in rel.iter_rows(min_row=5):
+        for c in row:
+            c.data_type = "s"  # texte libre : « = ... » ne doit pas devenir une formule
+    widths(rel, {"A": 18, "B": 6, "C": 13, "D": 45, "E": 60, "F": 26, "G": 90})
+    rel.freeze_panes = "A5"
 
     wb.save(out)
     link_label_formats(out)

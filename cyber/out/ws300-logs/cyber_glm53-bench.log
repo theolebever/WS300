@@ -1,0 +1,14 @@
+2026-12-03 21:11:05 bascule sur glm-5.3-flash (llama.cpp)
+2026-12-03 21:11:05 essai : contexte 589824, MTP3 / KV q8_0
+2026-12-03 21:11:20 llama-server ne démarre pas :
+0.03.727.131 E common_speculative_init_result: failed to create MTP context
+0.03.727.139 E srv    load_model: failed to create MTP context
+0.03.730.183 E srv  server_run_i: exiting due to model loading error
+2026-12-03 21:11:20 essai : contexte 589824, MTP3 / KV q8_0
+2026-12-03 21:11:35 llama-server ne démarre pas :
+0.03.725.099 E common_speculative_init_result: failed to create MTP context
+0.03.725.106 E srv    load_model: failed to create MTP context
+0.03.727.808 E srv  server_run_i: exiting due to model loading error
+2026-12-03 21:11:35 essai : contexte 589824, MTP3 / KV q8_0 / mémoire unifiée
+2026-12-03 21:11:50 glm-5.3-flash prêt, contexte 589824, MTP3 / KV q8_0 / mémoire unifiée
+VRAM : 167582 MiB, 284208 MiB
