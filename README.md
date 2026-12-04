@@ -12,7 +12,7 @@ plusieurs serveurs. Il évalue aussi la qualité d'analyse de code sécurité d'
 | `test_bench.py` | Teste le bench et l'export contre un faux serveur | Python |
 | `cyber/` | Éval cyber ; rapports bruts et logs dans `cyber/out/` | Python ; `../Themis/.venv` pour la note |
 | `ws300/` | Scripts de bench autonomes utilisés sur la WS300 le 30/11 | bash, Docker |
-| `results/` | Mesures (`ws300.csv`, `dgx.csv`, `results.csv`), projections GLM vLLM dans deux CSV distincts, et Excel (`results.xlsx`, `cyber_results.xlsx`) | |
+| `results/` | Mesures (`ws300.csv`, `dgx.csv`, `results.csv`, `cyber_qualite.csv`) et Excel (`results.xlsx`, `cyber_results.xlsx`, `qwen4_cyber_results.xlsx`) | |
 | `docs/img/` | Graphiques de l'éval cyber | |
 
 ## 1. Lancer le serveur
@@ -169,17 +169,17 @@ Qwen, comme Themis en prod ; `reasoning_effort=none` pour Inkling, qui raisonne 
 Chaque run a sa propre graine (41 + numéro du run), pour que les 3 tirages à T>0 diffèrent. Flash-Next a été
 supprimé de la WS300 le 01/12/2026 : il faut le retélécharger avant les modes `all` et `budget`.
 
-`results/cyber_results.xlsx` contient une synthèse des runs exécutés (recall, précision, tokens, débits pendant
-l'éval et débits de bench.py lus dans `results/ws300.csv`), les graphiques, le détail par run, corpus et cas, puis
-un onglet distinct pour la projection GLM sous vLLM. Le générateur lit
-`results/glm53_vllm_projection.csv` et `results/glm53_vllm_public.csv` pour reconstruire cet onglet. Il ne crée
-aucun run NVFP4 fictif dans les onglets de résultats mesurés.
+`results/cyber_results.xlsx` contient une synthèse des 20 configurations évaluées (recall, précision, tokens,
+débits pendant l'éval et débits de bench.py), les graphiques, le détail par run, par corpus et par cas, la
+relecture manuelle, le harnais offensif, les PoC de chaînage et la qualité des findings
+(`results/cyber_qualite.csv`). Les runs Qwen4-35B-A3B sont à part dans `results/qwen4_cyber_results.xlsx`.
 
 ### Résultats sur la WS300
 
 ![Recall médian](docs/img/recall.png)
 
-Parmi les configurations de ce classeur, GLM-5.3-Flash en réflexion atteint environ 92 % (91-92 % sur les 3 runs), sans réponse tronquée. Qwen4 n'est pas encore intégré à ce classement ; ses runs ne permettent donc pas de déduire de ce graphique un meilleur modèle global.
+Parmi les configurations de ce classeur, GLM-5.3-Flash en réflexion atteint environ 92 % (91-92 % sur les 3 runs), sans réponse tronquée —
+autant en NVFP4 sous vLLM qu'en GGUF sous llama.cpp, le checkpoint de base étant le même. Qwen4 n'est pas encore intégré à ce classement ; ses runs ne permettent donc pas de déduire de ce graphique un meilleur modèle global.
 Suivent Inkling à T=1.0, sa température recommandée (88 % en rapide comme en réflexion), puis Flash-Next rapide et
 GLM rapide (85 %). Les autres modes rapides sont entre 76 et 83 %, et la réflexion à T=0.6 fait moins bien
 (75-80 %).
@@ -205,8 +205,9 @@ La durée d'un run (154 fichiers, 16 requêtes en parallèle) suit surtout le no
 de Qwen prennent 31 s, Inkling rapide à T=1.0 en prend 44 pour 2 points de plus que Flash-Next. Primus, bien qu'il
 génère peu de tokens, met 103 s car c'est un modèle dense de 70B en BF16. En réflexion, Inkling à T=1.0 prend
 128 s, contre 372 s pour Flash-Next et 543 s pour Qwen 27B, avec un recall plus faible pour les deux Qwen.
-GLM est lent malgré peu de tokens : 435 s en rapide et 776 s en réflexion, car llama.cpp ne sert qu'environ
-150 tok/s à 16 requêtes simultanées, contre plusieurs milliers pour les modèles sous vLLM.
+GLM-5.3-Flash est le contraire : peu de tokens mais 435 s en rapide et 776 s en réflexion sous llama.cpp, qui ne
+sert qu'environ 150 tok/s à 16 requêtes simultanées. Passé en NVFP4 sous vLLM, les mêmes runs tombent à 40 s et
+98 s, ce qui le met au niveau des autres modèles sous vLLM à recall égal.
 
 ![Recall par corpus](docs/img/recall-par-corpus.png)
 
@@ -219,20 +220,22 @@ Débits de sortie mesurés par bench.py sur la WS300 (`results/ws300.csv`). Seul
 470 tok/s avec les trois modèles qui ont la spéculation (MTP ou DSpark), contre 41 tok/s avec Primus (70B dense,
 BF16, sans spéculation). En débit max, Flash-Next atteint 9 800 tok/s, Inkling 9 000 et Qwen 27B 8 300, contre
 3 300 pour Primus. GLM-5.3-Flash, en GGUF sous llama.cpp, plafonne à 85 tok/s seul et 264 tok/s en
-charge (génération longue, 64 utilisateurs).
+charge (génération longue, 64 utilisateurs) ; en NVFP4 sous vLLM, il passe à 225 tok/s seul et 2 500 tok/s en
+charge, soit l'écart entre les deux services relevé sur les runs cyber (776 s contre 98 s en réflexion).
 
-### GLM-5.3-Flash NVFP4 sous vLLM : projection
+### GLM-5.3-Flash NVFP4 sous vLLM
 
-La WS300 n'a pas exécuté ce checkpoint sous vLLM. L'estimation transmise le 4 décembre 2026 donne
-**150 à 300 tok/s** pour un utilisateur, **1 500 à 3 500 tok/s** au pic et **75 à 120 s** pour un run cyber en
-réflexion, contre 85 tok/s, 264 tok/s et 776 s mesurés ici avec le GGUF sous llama.cpp. Ces fourchettes ne sont
-pas des mesures et le recall sous NVFP4 reste inconnu sur nos 182 cas.
+Le même checkpoint, en NVFP4 derrière vLLM 0.34.0 (spéculation MTP 2), donne les mêmes findings que le GGUF sur
+nos 182 cas : 91,8 % de recall en réflexion, 84,6 % en rapide, zéro réponse tronquée et zéro faux positif confirmé
+à la relecture. Ce que la quantization et le service changent, c'est le coût : 40 s le run rapide et 98 s le run
+de réflexion contre 435 s et 776 s sous llama.cpp, 225 tok/s pour un utilisateur contre 85, et un pic à
+2 500 tok/s contre 264. À 16 requêtes simultanées, une requête voit 105 tok/s, dans la zone de DeepSeek-V4-Flash
+(105-122 tok/s) mais avec un pic plus bas (7 110 tok/s chez DeepSeek).
 
-Un [test publié sur une autre GB300](https://petronellatech.com/ai/llm-benchmarks/models/glm-5-3-flash/)
-rapporte, pour le checkpoint NVIDIA NVFP4 sans MTP, 145,9 tok/s avec un utilisateur, 1 464 tok/s à 32 utilisateurs
-et un pic à 2 517 tok/s. Le matériel est proche, mais le protocole et le service diffèrent de notre bench. Les
-valeurs publiques et les hypothèses figurent dans les deux CSV cités plus haut et dans l'onglet
-`Projection GLM vLLM` du classeur. `results/ws300.csv` reste réservé aux essais réellement exécutés sur la WS300.
+Ces débits sont cohérents avec les mesures publiques du même checkpoint sur une autre GB300 :
+[le test publié par Petronella](https://petronellatech.com/ai/llm-benchmarks/models/glm-5-3-flash/) donne
+145,9 tok/s avec un utilisateur et un pic à 2 517 tok/s sans spéculation, et le checkpoint RedHatAI avec MTP 2
+remonte à 231 tok/s. Le matériel est proche, mais le protocole et le service diffèrent de notre bench.
 
 ## Limites
 

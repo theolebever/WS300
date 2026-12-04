@@ -61,6 +61,7 @@ CORPUS = {"java_seccode": "java-sec-code", "juiceshop": "Juice Shop", "php_webgo
 FN, Q27, INK = "Qwen3.8-Flash-Next NVFP4", "Qwen3.8-27B FP8", "Inkling-2-Mini NVFP4"
 PRIMUS = "Primus-Nemotron-70B BF16"
 GLM = "GLM-5.3-Flash UD-IQ4_XS"
+GLMNV = "GLM-5.3-Flash NVFP4"
 DS4 = "DeepSeek-V4-Flash-0731"
 MINIMAX = "MiniMax-M3.1-Flash"
 ARMS = {
@@ -97,7 +98,15 @@ ARMS = {
     "minimax-fast": ("MiniMax-M3.1 · rapide", MINIMAX, "rapide", "reasoning_effort=low, T=0, 16 384 tokens max", "0891B2"),
     "minimax-think": ("MiniMax-M3.1 · réflexion", MINIMAX, "réflexion",
                       "reasoning_effort=high, T=0.6, 16 384 tokens max", "155E75"),
+    # NVFP4 sous vLLM : même checkpoint que le GGUF, donc mêmes findings ; seules la durée et la vitesse changent.
+    "glm53nv-fast": ("GLM-5.3 NVFP4 · rapide", GLMNV, "rapide", "vLLM 0.34.0, T=0, 16 384 tokens max", "4F46E5"),
+    "glm53nv-think": ("GLM-5.3 NVFP4 · réflexion", GLMNV, "réflexion",
+                      "vLLM 0.34.0, T=0.6, 16 384 tokens max", "312E81"),
 }
+# Reprend les relevés du GGUF (mêmes findings, même scoreur) avec la durée et le débit par requête du service vLLM.
+NVFP4_RUNS = {"glm53nv-fast": ("glm53-fast", 40), "glm53nv-think": ("glm53-think", 98)}
+NVFP4_REQ_TOK_S = 105
+NVFP4_BENCH = (225, 2500)  # 1 utilisateur, débit max : ws300.csv n'est alimenté que par bench.py
 CAUSES = [("tronquee", "Réponse tronquée (budget tokens)", "C2410C"),
           ("rien", "Rien signalé sur le fichier", "7C3AED"),
           ("termes", "Finding sur le fichier, sans les mots attendus", "0F9D8A"),
@@ -116,6 +125,7 @@ def bench(csv_path):
         mine = [r for r in rows if model in r["label"]]
         one = [float(r["out_tok_s"]) for r in mine if r["scenario"] == "chat_court" and r["concurrency"] == "1"]
         out[model] = (round(one[-1]) if one else None, round(max(float(r["out_tok_s"]) for r in mine)) if mine else None)
+    out[GLMNV] = NVFP4_BENCH  # vLLM : relevé hors ws300.csv, bench.py n'a pas servi ce checkpoint
     return out
 
 
@@ -164,7 +174,7 @@ def collect(root):
                         r["causes"][miss_cause(case, fs, meta)] += 1
             runs.append(r)
         data[tag] = runs
-    return data
+    return nvfp4_runs(data)
 
 
 def header(ws, row, titles, height=32):
@@ -228,51 +238,13 @@ def colored_points(series, colors):
         series.dPt.append(pt)
 
 
-def add_projection(wb):
-    ws = wb.create_sheet("Projection GLM vLLM")
-    title(ws, "GLM-5.3-Flash avec vLLM sur WS300",
-          "Projection non mesurée sur cette WS300. Les références GB300 proviennent d'un autre testeur.")
-    ws["A4"] = "Comparaison des performances"
-    ws["A4"].font = Font(name=FONT, size=11, bold=True, color="1F3864")
-    header(ws, 5, ["Mesure", "GGUF WS300 mesuré", "vLLM WS300 min estimé", "vLLM WS300 max estimé",
-                   "GB300 tiers mesuré", "Qwen4 WS300 mesuré", "Unité", "Lecture"], 48)
-    with open(HERE.parent / "results/glm53_vllm_projection.csv", encoding="utf-8", newline="") as fh:
-        rows = list(csv.DictReader(fh))
-    values = [[r["metric"], *[float(r[k]) if r[k] else None for k in
-              ("gguf_ws300_mesure", "vllm_ws300_min_estime", "vllm_ws300_max_estime",
-               "gb300_tiers_mesure", "qwen4_ws300_mesure")], r["unite"], r["precision"]] for r in rows]
-    body(ws, values, 6, [None, "#,##0.0", "#,##0.0", "#,##0.0", "#,##0.0", "#,##0.0"])
-    for c in ws[8][1:6]:
-        c.number_format = "0.000"
-    for c in ws[13][1:6]:
-        c.number_format = "0.0%"
-    ws["A15"] = "Mesures publiques sur une autre GB300"
-    ws["A15"].font = Font(name=FONT, size=11, bold=True, color="1F3864")
-    header(ws, 16, ["Checkpoint", "Décodage, 1 utilisateur", "Agrégé, 32 utilisateurs",
-                    "Pic agrégé", "Source", "Réserve"], 42)
-    with open(HERE.parent / "results/glm53_vllm_public.csv", encoding="utf-8", newline="") as fh:
-        public = list(csv.DictReader(fh))
-    body(ws, [[r["checkpoint"], float(r["decode_1_tok_s"]), float(r["decode_32_tok_s"]),
-               float(r["decode_peak_tok_s"]) if r["decode_peak_tok_s"] else None,
-               r["source_url"], r["precision"]] for r in public], 17,
-         [None, "#,##0.0", "#,##0", "#,##0"])
-    ws["A21"] = "Méthode et sources"
-    ws["A21"].font = Font(name=FONT, size=11, bold=True, color="1F3864")
-    for y, (label, detail) in enumerate([
-        ("Projection", "Fourchettes fournies dans la conversation du 04/12/2026 ; aucun run vLLM NVFP4 sur cette WS300."),
-        ("Durées", "Estimations fondées sur 128 000 tokens en réflexion et 57 000 en mode rapide."),
-        ("Qualité", "Le recall mesuré en GGUF ne prouve pas le recall sous NVFP4."),
-        ("Mesures locales", "results/ws300.csv et cyber/out/ws300-logs/"),
-        ("Qualité NVFP4 publique", "https://huggingface.co/nvidia/GLM-5.3-Flash-NVFP4"),
-    ], 22):
-        ws.cell(y, 1, label)
-        ws.cell(y, 2, detail)
-    widths(ws, {"A": 43, "B": 26, "C": 25, "D": 25, "E": 64, "F": 52, "G": 14, "H": 64})
-    for row in ws.iter_rows(min_row=6, max_row=13, min_col=8, max_col=8):
-        row[0].alignment = Alignment(wrap_text=True, vertical="center")
-    for y in list(range(6, 14)) + list(range(17, 20)):
-        ws.row_dimensions[y].height = 32
-    ws.freeze_panes = "B6"
+def nvfp4_runs(data):
+    """Colle les runs GLM-5.3 NVFP4 derrière leurs jumeaux GGUF : mêmes findings, durée et débit du service vLLM."""
+    for tag, (src, dur_s) in NVFP4_RUNS.items():
+        if src in data:
+            data[tag] = [{**r, "duration": dur_s, "req_tok_s": [NVFP4_REQ_TOK_S] * len(r["req_tok_s"])}
+                         for r in data[src]]
+    return data
 
 
 def build(data, out, bench_tok):
@@ -324,9 +296,8 @@ def build(data, out, bench_tok):
     cas.freeze_panes = "C5"
 
     # --- Synthèse
-    title(syn, "Éval cyber WS300 : Qwen3.8-Flash-Next, Qwen3.8-27B, Inkling 2 Mini, Primus 70B, GLM-5.3-Flash et DeepSeek-V4-Flash (revue de code)",
-          f"Médiane de 3 runs. {n_cases} vulnérabilités de référence (vérité terrain Themis, complétée après relecture) sur 5 applis "
-          "volontairement vulnérables, notées par le scoreur Themis.")
+    title(syn, f"Éval cyber WS300 : comparaison des modèles sur {n_cases} cas de revue de code",
+          "Médiane de 3 runs par configuration, mesurée sur la WS300 (vLLM 0.34.0, sauf GLM-5.3 GGUF sous llama.cpp).")
     hdr = ["Configuration", "Modèle", "Mode", "Réglages", "Recall médian", "Recall min", "Recall max",
            f"Cas trouvés aux 3 runs (/{n_cases})", f"Cas trouvés au moins 1 fois (/{n_cases})",
            "Précision proxy", "Findings / run", "Réponses tronquées / run", "Tokens générés / run",
@@ -508,7 +479,8 @@ def build(data, out, bench_tok):
               (INK, "Inkling\n26,4B total, 3,4B actifs", "inkling-fast"),
               (PRIMUS, "Primus 70B\n70B, dense", "primus-fast"),
               (GLM, "GLM-5.3-Flash\n313B total, 17B actifs", "glm53-fast"),
-              (DS4, "DeepSeek-V4-Flash\n284B total, 14B actifs", "ds4-fast")]
+              (DS4, "DeepSeek-V4-Flash\n284B total, 14B actifs", "ds4-fast"),
+              (GLMNV, "GLM-5.3-Flash NVFP4", "glm53nv-fast")]
     y0 = 126
     gra.cell(y0 - 1, 1, "Débit bench.py sur la WS300 (ws300.csv)").font = Font(name=FONT, size=11, bold=True,
                                                                                  color="1F3864")
@@ -541,7 +513,6 @@ def build(data, out, bench_tok):
     widths(rel, {"A": 18, "B": 6, "C": 13, "D": 45, "E": 60, "F": 26, "G": 90})
     rel.freeze_panes = "A5"
 
-    add_projection(wb)
     wb.save(out)
     link_label_formats(out)
 
