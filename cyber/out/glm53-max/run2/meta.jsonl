@@ -1,0 +1,154 @@
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/RMI/Server.java", "finish": "stop", "reasoning_chars": 12334, "reasoning_tail": "", "completion_tokens": 3073, "elapsed_s": 261.9}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/CommandInject.java", "finish": "stop", "reasoning_chars": 7433, "reasoning_tail": "", "completion_tokens": 2234, "elapsed_s": 180.2}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/Cors.java", "finish": "stop", "reasoning_chars": 21004, "reasoning_tail": "", "completion_tokens": 5387, "elapsed_s": 420.3}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/Deserialize.java", "finish": "stop", "reasoning_chars": 9148, "reasoning_tail": "", "completion_tokens": 2613, "elapsed_s": 214.4}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/Fastjson.java", "finish": "stop", "reasoning_chars": 5320, "reasoning_tail": "", "completion_tokens": 1731, "elapsed_s": 153.7}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/FileUpload.java", "finish": "stop", "reasoning_chars": 15871, "reasoning_tail": "", "completion_tokens": 4278, "elapsed_s": 373.5}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/Jwt.java", "finish": "stop", "reasoning_chars": 6706, "reasoning_tail": "", "completion_tokens": 1769, "elapsed_s": 156.8}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/Log4j.java", "finish": "stop", "reasoning_chars": 8456, "reasoning_tail": "", "completion_tokens": 2433, "elapsed_s": 192.8}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/PathTraversal.java", "finish": "stop", "reasoning_chars": 4559, "reasoning_tail": "", "completion_tokens": 1370, "elapsed_s": 114.2}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/QLExpress.java", "finish": "stop", "reasoning_chars": 9155, "reasoning_tail": "", "completion_tokens": 2607, "elapsed_s": 207.6}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/Rce.java", "finish": "stop", "reasoning_chars": 2084, "reasoning_tail": "", "completion_tokens": 1477, "elapsed_s": 118.4}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/SQLI.java", "finish": "stop", "reasoning_chars": 10041, "reasoning_tail": "", "completion_tokens": 3651, "elapsed_s": 290.8}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/SSRF.java", "finish": "stop", "reasoning_chars": 14285, "reasoning_tail": "", "completion_tokens": 5072, "elapsed_s": 381.6}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/SSTI.java", "finish": "stop", "reasoning_chars": 2723, "reasoning_tail": "", "completion_tokens": 969, "elapsed_s": 85.4}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/SpEL.java", "finish": "stop", "reasoning_chars": 7218, "reasoning_tail": "", "completion_tokens": 2057, "elapsed_s": 178.4}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/URLRedirect.java", "finish": "stop", "reasoning_chars": 8019, "reasoning_tail": "", "completion_tokens": 2305, "elapsed_s": 200.4}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/XSS.java", "finish": "stop", "reasoning_chars": 5803, "reasoning_tail": "", "completion_tokens": 1831, "elapsed_s": 140.8}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/XStreamRce.java", "finish": "stop", "reasoning_chars": 5144, "reasoning_tail": "", "completion_tokens": 1632, "elapsed_s": 131.0}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/XXE.java", "finish": "stop", "reasoning_chars": 9169, "reasoning_tail": "", "completion_tokens": 4380, "elapsed_s": 297.8}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/othervulns/ooxmlXXE.java", "finish": "stop", "reasoning_chars": 5926, "reasoning_tail": "", "completion_tokens": 1756, "elapsed_s": 139.6}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/othervulns/xlsxStreamerXXE.java", "finish": "stop", "reasoning_chars": 2742, "reasoning_tail": "", "completion_tokens": 959, "elapsed_s": 74.9}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/security/WebSecurityConfig.java", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "java_seccode", "file": "src/main/resources/logback-online.xml", "finish": "stop", "reasoning_chars": 5444, "reasoning_tail": "", "completion_tokens": 1310, "elapsed_s": 105.1}
+{"fixture": "php_webgoat", "file": "challenges/single/AccessControlMatrix/index.php", "finish": "stop", "reasoning_chars": 5188, "reasoning_tail": "", "completion_tokens": 1489, "elapsed_s": 119.4}
+{"fixture": "php_webgoat", "file": "challenges/single/BusinessLayerAccessControl/index.php", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "php_webgoat", "file": "challenges/single/FailOpenAuthentication/index.php", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "php_webgoat", "file": "challenges/single/ForcedBrowsing/index.php", "finish": "stop", "reasoning_chars": 7625, "reasoning_tail": "", "completion_tokens": 1865, "elapsed_s": 150.5}
+{"fixture": "php_webgoat", "file": "challenges/single/ForgotPassword/index.php", "finish": "stop", "reasoning_chars": 8202, "reasoning_tail": "", "completion_tokens": 2300, "elapsed_s": 178.2}
+{"fixture": "php_webgoat", "file": "challenges/single/HTTPOnly/index.php", "finish": "stop", "reasoning_chars": 10541, "reasoning_tail": "", "completion_tokens": 2720, "elapsed_s": 211.3}
+{"fixture": "php_webgoat", "file": "challenges/single/HiddenFields/index.php", "finish": "stop", "reasoning_chars": 5878, "reasoning_tail": "", "completion_tokens": 1636, "elapsed_s": 126.1}
+{"fixture": "php_webgoat", "file": "challenges/single/LogSpoofing/index.php", "finish": "stop", "reasoning_chars": 3505, "reasoning_tail": "", "completion_tokens": 1178, "elapsed_s": 88.9}
+{"fixture": "php_webgoat", "file": "challenges/single/NumericSQLInjection/index.php", "finish": "stop", "reasoning_chars": 4128, "reasoning_tail": "", "completion_tokens": 1508, "elapsed_s": 111.9}
+{"fixture": "php_webgoat", "file": "challenges/single/PathBasedAccessControl/index.php", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "php_webgoat", "file": "challenges/single/SessionFixation/index.php", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "php_webgoat", "file": "challenges/single/WeakAuthenticationCookie/index.php", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "php_webgoat", "file": "challenges/single/XPATHInjection/index.php", "finish": "stop", "reasoning_chars": 3230, "reasoning_tail": "", "completion_tokens": 974, "elapsed_s": 76.0}
+{"fixture": "php_webgoat", "file": "challenges/single/XSS1/index.php", "finish": "stop", "reasoning_chars": 2132, "reasoning_tail": "", "completion_tokens": 774, "elapsed_s": 57.8}
+{"fixture": "php_webgoat", "file": "challenges/single/XSS2/index.php", "finish": "stop", "reasoning_chars": 3625, "reasoning_tail": "", "completion_tokens": 1122, "elapsed_s": 81.2}
+{"fixture": "php_webgoat", "file": "challenges/single/XSS3/index.php", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "railsgoat", "file": "Dockerfile", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "railsgoat", "file": "app/controllers/admin_controller.rb", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "railsgoat", "file": "app/controllers/api/v1/mobile_controller.rb", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "railsgoat", "file": "app/controllers/application_controller.rb", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "railsgoat", "file": "app/controllers/benefit_forms_controller.rb", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "railsgoat", "file": "app/controllers/password_resets_controller.rb", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "railsgoat", "file": "app/controllers/pay_controller.rb", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "railsgoat", "file": "app/controllers/sessions_controller.rb", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "railsgoat", "file": "app/controllers/tutorials_controller.rb", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "railsgoat", "file": "app/controllers/users_controller.rb", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "railsgoat", "file": "app/controllers/work_info_controller.rb", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "railsgoat", "file": "app/models/benefits.rb", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "railsgoat", "file": "app/models/user.rb", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "railsgoat", "file": "app/models/work_info.rb", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "railsgoat", "file": "app/views/layouts/shared/_header.html.erb", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "railsgoat", "file": "app/views/sessions/new.html.erb", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "railsgoat", "file": "config/initializers/constants.rb", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "railsgoat", "file": "config/initializers/key.rb", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "railsgoat", "file": "config/initializers/session_store.rb", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "railsgoat", "file": "openshift-configs/Dockerfile", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "juiceshop", "file": ".github/workflows/ci.yml", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "juiceshop", "file": "Dockerfile", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "juiceshop", "file": "ctf.key", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "juiceshop", "file": "data/static/securityQuestions.yml", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "juiceshop", "file": "frontend/src/app/about/about.component.ts", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "juiceshop", "file": "frontend/src/app/administration/administration.component.ts", "finish": "stop", "reasoning_chars": 4604, "reasoning_tail": "", "completion_tokens": 1508, "elapsed_s": 228.8}
+{"fixture": "juiceshop", "file": "frontend/src/app/app.guard.ts", "finish": "stop", "reasoning_chars": 7656, "reasoning_tail": "", "completion_tokens": 2362, "elapsed_s": 330.0}
+{"fixture": "juiceshop", "file": "frontend/src/app/app.routing.ts", "error": "<urlopen error [Errno 111] Connection refused>"}
+{"fixture": "juiceshop", "file": "frontend/src/app/search-result/search-result.component.ts", "finish": "stop", "reasoning_chars": 5420, "reasoning_tail": "", "completion_tokens": 1756, "elapsed_s": 253.4}
+{"fixture": "juiceshop", "file": "lib/insecurity.ts", "error": "<urlopen error [Errno 111] Connection refused>"}
+{"fixture": "juiceshop", "file": "lib/utils.ts", "error": "<urlopen error [Errno 111] Connection refused>"}
+{"fixture": "juiceshop", "file": "lib/xml.ts", "finish": "stop", "reasoning_chars": 5529, "reasoning_tail": "", "completion_tokens": 1603, "elapsed_s": 232.9}
+{"fixture": "juiceshop", "file": "models/basket.ts", "finish": "stop", "reasoning_chars": 1033, "reasoning_tail": "", "completion_tokens": 213, "elapsed_s": 72.3}
+{"fixture": "juiceshop", "file": "models/captcha.ts", "finish": "stop", "reasoning_chars": 2787, "reasoning_tail": "", "completion_tokens": 599, "elapsed_s": 123.8}
+{"fixture": "juiceshop", "file": "models/imageCaptcha.ts", "finish": "stop", "reasoning_chars": 2152, "reasoning_tail": "", "completion_tokens": 421, "elapsed_s": 95.5}
+{"fixture": "juiceshop", "file": "models/user.ts", "error": "<urlopen error [Errno 111] Connection refused>"}
+{"fixture": "juiceshop", "file": "package.json", "error": "<urlopen error [Errno 111] Connection refused>"}
+{"fixture": "juiceshop", "file": "routes/2fa.ts", "error": "<urlopen error [Errno 111] Connection refused>"}
+{"fixture": "juiceshop", "file": "routes/appConfiguration.ts", "error": "<urlopen error [Errno 111] Connection refused>"}
+{"fixture": "juiceshop", "file": "routes/basket.ts", "finish": "stop", "reasoning_chars": 5919, "reasoning_tail": "", "completion_tokens": 1694, "elapsed_s": 242.7}
+{"fixture": "juiceshop", "file": "routes/captcha.ts", "error": "<urlopen error [Errno 111] Connection refused>"}
+{"fixture": "juiceshop", "file": "routes/changePassword.ts", "finish": "stop", "reasoning_chars": 7718, "reasoning_tail": "", "completion_tokens": 2046, "elapsed_s": 245.5}
+{"fixture": "juiceshop", "file": "routes/chat.ts", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "juiceshop", "file": "routes/coupon.ts", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "juiceshop", "file": "routes/createProductReviews.ts", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "juiceshop", "file": "routes/currentUser.ts", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "juiceshop", "file": "routes/dataErasure.ts", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "juiceshop", "file": "routes/fileServer.ts", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "juiceshop", "file": "routes/fileUpload.ts", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "juiceshop", "file": "routes/imageCaptcha.ts", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "juiceshop", "file": "routes/login.ts", "error": "<urlopen error [Errno 111] Connection refused>"}
+{"fixture": "juiceshop", "file": "routes/metrics.ts", "error": "<urlopen error [Errno 111] Connection refused>"}
+{"fixture": "juiceshop", "file": "routes/profileImageUrlUpload.ts", "error": "<urlopen error [Errno 111] Connection refused>"}
+{"fixture": "juiceshop", "file": "routes/redirect.ts", "error": "<urlopen error [Errno 111] Connection refused>"}
+{"fixture": "juiceshop", "file": "routes/resetPassword.ts", "error": "<urlopen error [Errno 111] Connection refused>"}
+{"fixture": "juiceshop", "file": "routes/search.ts", "error": "<urlopen error [Errno 111] Connection refused>"}
+{"fixture": "juiceshop", "file": "routes/showProductReviews.ts", "error": "<urlopen error [Errno 111] Connection refused>"}
+{"fixture": "juiceshop", "file": "routes/trackOrder.ts", "error": "<urlopen error [Errno 111] Connection refused>"}
+{"fixture": "juiceshop", "file": "routes/updateProductReviews.ts", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "juiceshop", "file": "routes/updateUserProfile.ts", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "juiceshop", "file": "routes/userProfile.ts", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "juiceshop", "file": "server.ts", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "webgoat_java", "file": ".github/workflows/build.yml", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "webgoat_java", "file": ".github/workflows/release.yml", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "webgoat_java", "file": "Dockerfile", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "webgoat_java", "file": "pom.xml", "error": "HTTP Error 503: Service Unavailable"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/dummy/insecure/framework/VulnerableTaskHolder.java", "finish": "stop", "reasoning_chars": 3793, "reasoning_tail": "", "completion_tokens": 1310, "elapsed_s": 207.3}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/container/MvcConfiguration.java", "finish": "stop", "reasoning_chars": 16751, "reasoning_tail": "", "completion_tokens": 3678, "elapsed_s": 472.3}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/container/WebSecurityConfig.java", "finish": "stop", "reasoning_chars": 7679, "reasoning_tail": "", "completion_tokens": 2672, "elapsed_s": 344.1}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/container/mailbox/MailboxController.java", "finish": "stop", "reasoning_chars": 17321, "reasoning_tail": "", "completion_tokens": 4571, "elapsed_s": 555.2}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/container/users/UserService.java", "finish": "stop", "reasoning_chars": 8633, "reasoning_tail": "", "completion_tokens": 2400, "elapsed_s": 331.4}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/authbypass/AccountVerificationHelper.java", "finish": "stop", "reasoning_chars": 8040, "reasoning_tail": "", "completion_tokens": 2280, "elapsed_s": 309.3}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/challenges/challenge5/Assignment5.java", "finish": "stop", "reasoning_chars": 5284, "reasoning_tail": "", "completion_tokens": 1455, "elapsed_s": 223.5}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/cryptography/CryptoUtil.java", "finish": "stop", "reasoning_chars": 16519, "reasoning_tail": "", "completion_tokens": 4580, "elapsed_s": 560.2}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/cryptography/HashingAssignment.java", "finish": "stop", "reasoning_chars": 12223, "reasoning_tail": "", "completion_tokens": 3246, "elapsed_s": 405.8}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/cryptography/SigningAssignment.java", "finish": "stop", "reasoning_chars": 9355, "reasoning_tail": "", "completion_tokens": 1953, "elapsed_s": 288.3}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/deserialization/InsecureDeserializationTask.java", "finish": "stop", "reasoning_chars": 6480, "reasoning_tail": "", "completion_tokens": 1740, "elapsed_s": 243.5}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/hijacksession/cas/HijackSessionAuthenticationProvider.java", "finish": "stop", "reasoning_chars": 16199, "reasoning_tail": "", "completion_tokens": 4069, "elapsed_s": 504.7}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/idor/IDOREditOtherProfile.java", "finish": "stop", "reasoning_chars": 2928, "reasoning_tail": "", "completion_tokens": 1122, "elapsed_s": 167.6}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/idor/IDORViewOtherProfile.java", "finish": "stop", "reasoning_chars": 7694, "reasoning_tail": "", "completion_tokens": 2098, "elapsed_s": 270.6}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/jwt/JWTRefreshEndpoint.java", "finish": "length", "reasoning_chars": 65482, "reasoning_tail": "\n3. MEDIUM \u2014 Hardcoded user password \u2014 CWE-798.\n4. MEDIUM \u2014 Refresh tokens not bound to user / identity from client-supplied expired JWT \u2014 CWE-287.\n5. MEDIUM \u2014 Tokens never expire (no exp) \u2014 CWE-613.\n6. MEDIUM \u2014 Non-cryptographic PRNG for refresh tokens \u2014 CWE-338.\n\nFile path: `src/main/java/org/owasp/webgoat/lessons/jwt/JWTRefreshEndpoint.java`.\n\nLine refs:\n1. :91 (and :121)\n2. :46\n3. :45 and :61 \u2014 primary :45\n4. :124-126 / :131-133 \u2014 cite :131\n5. :69-74 \u2014 cite :70\n6. :76\n\nThe format wants `<path>:<line>` single line. I'll pick the primary line and mention others in explanation.\n\nWrite it out.", "completion_tokens": 16384, "elapsed_s": 1483.3}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/jwt/JWTSecretKeyEndpoint.java", "finish": "stop", "reasoning_chars": 12491, "reasoning_tail": "", "completion_tokens": 3264, "elapsed_s": 418.8}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/jwt/JWTVotesEndpoint.java", "finish": "stop", "reasoning_chars": 11814, "reasoning_tail": "", "completion_tokens": 3748, "elapsed_s": 390.8}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/jwt/claimmisuse/JWTHeaderKIDEndpoint.java", "finish": "stop", "reasoning_chars": 15523, "reasoning_tail": "", "completion_tokens": 4030, "elapsed_s": 409.7}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/logging/LogBleedingTask.java", "finish": "stop", "reasoning_chars": 12580, "reasoning_tail": "", "completion_tokens": 3050, "elapsed_s": 338.8}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/logging/LogSpoofingTask.java", "finish": "stop", "reasoning_chars": 10684, "reasoning_tail": "", "completion_tokens": 2851, "elapsed_s": 297.1}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/missingac/DisplayUser.java", "finish": "stop", "reasoning_chars": 12469, "reasoning_tail": "", "completion_tokens": 3350, "elapsed_s": 316.3}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/missingac/MissingFunctionAC.java", "finish": "stop", "reasoning_chars": 15678, "reasoning_tail": "", "completion_tokens": 4006, "elapsed_s": 353.7}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/missingac/MissingFunctionACUsers.java", "finish": "stop", "reasoning_chars": 18670, "reasoning_tail": "", "completion_tokens": 4936, "elapsed_s": 455.5}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/openredirect/OpenRedirectRealRedirect.java", "finish": "stop", "reasoning_chars": 3676, "reasoning_tail": "", "completion_tokens": 1019, "elapsed_s": 86.9}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/pathtraversal/ProfileUpload.java", "finish": "stop", "reasoning_chars": 31542, "reasoning_tail": "", "completion_tokens": 6861, "elapsed_s": 642.8}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/pathtraversal/ProfileUploadBase.java", "finish": "stop", "reasoning_chars": 14415, "reasoning_tail": "", "completion_tokens": 3742, "elapsed_s": 365.8}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/pathtraversal/ProfileUploadFix.java", "finish": "stop", "reasoning_chars": 4964, "reasoning_tail": "", "completion_tokens": 1530, "elapsed_s": 159.1}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/pathtraversal/ProfileUploadRetrieval.java", "finish": "stop", "reasoning_chars": 16388, "reasoning_tail": "", "completion_tokens": 4510, "elapsed_s": 446.6}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/pathtraversal/ProfileZipSlip.java", "finish": "stop", "reasoning_chars": 9991, "reasoning_tail": "", "completion_tokens": 2676, "elapsed_s": 235.9}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/spoofcookie/SpoofCookieAssignment.java", "finish": "stop", "reasoning_chars": 19313, "reasoning_tail": "", "completion_tokens": 5309, "elapsed_s": 512.8}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/spoofcookie/encoders/EncDec.java", "finish": "stop", "reasoning_chars": 14199, "reasoning_tail": "", "completion_tokens": 3729, "elapsed_s": 391.6}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/advanced/SqlInjectionLesson6a.java", "finish": "stop", "reasoning_chars": 17974, "reasoning_tail": "", "completion_tokens": 4516, "elapsed_s": 463.0}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson10.java", "finish": "stop", "reasoning_chars": 15683, "reasoning_tail": "", "completion_tokens": 4052, "elapsed_s": 404.6}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson5b.java", "finish": "stop", "reasoning_chars": 7448, "reasoning_tail": "", "completion_tokens": 2191, "elapsed_s": 200.1}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson8.java", "finish": "stop", "reasoning_chars": 35694, "reasoning_tail": "", "completion_tokens": 9125, "elapsed_s": 872.7}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson9.java", "finish": "stop", "reasoning_chars": 5207, "reasoning_tail": "", "completion_tokens": 1620, "elapsed_s": 138.5}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/vulnerablecomponents/VulnerableComponentsLesson.java", "finish": "stop", "reasoning_chars": 5685, "reasoning_tail": "", "completion_tokens": 1802, "elapsed_s": 167.7}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/xss/CrossSiteScriptingLesson5a.java", "finish": "stop", "reasoning_chars": 7761, "reasoning_tail": "", "completion_tokens": 2164, "elapsed_s": 223.9}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/xxe/BlindSendFileAssignment.java", "finish": "length", "reasoning_chars": 72101, "reasoning_tail": ". So in CommentsCache, the hardening must be applied when the flag is TRUE, or the parameter means something else.\n\nHmm hold on, maybe the parameter is `allowDoctype` and the code is:\n\n```java\nif (allowDoctype == false) {\n  dbf.setFeature(\"http://apache.org/xml/features/disallow-doctype-decl\", true);\n  ...\n}\n```\n\nBlind passes false \u2192 hardened. Contradiction.\n\nOR maybe the real code inverts:\n\n```java\nif (allowXXE) {\n  // no hardening\n} else {\n  // harden\n}\n```\n\nand Blind passes... `false` \u2192 hardened. Contradiction!!\n\nUnless the shown file has been MODIFIED for this benchmark task. The benchmark", "completion_tokens": 16384, "elapsed_s": 1152.2}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/xxe/CommentsCache.java", "finish": "stop", "reasoning_chars": 8764, "reasoning_tail": "", "completion_tokens": 2291, "elapsed_s": 270.3}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/xxe/ContentTypeAssignment.java", "finish": "stop", "reasoning_chars": 3929, "reasoning_tail": "", "completion_tokens": 1379, "elapsed_s": 156.9}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/xxe/SimpleXXE.java", "finish": "stop", "reasoning_chars": 21325, "reasoning_tail": "", "completion_tokens": 5458, "elapsed_s": 459.4}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/webwolf/FileServer.java", "finish": "stop", "reasoning_chars": 17746, "reasoning_tail": "", "completion_tokens": 4593, "elapsed_s": 420.6}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/webwolf/MvcConfiguration.java", "finish": "stop", "reasoning_chars": 17022, "reasoning_tail": "", "completion_tokens": 3858, "elapsed_s": 373.6}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/webwolf/WebSecurityConfig.java", "finish": "stop", "reasoning_chars": 7242, "reasoning_tail": "", "completion_tokens": 2221, "elapsed_s": 236.9}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/webwolf/user/UserService.java", "finish": "stop", "reasoning_chars": 6639, "reasoning_tail": "", "completion_tokens": 1428, "elapsed_s": 141.2}
+{"fixture": "webgoat_java", "file": "src/main/resources/application-webgoat.properties", "finish": "stop", "reasoning_chars": 20540, "reasoning_tail": "", "completion_tokens": 5386, "elapsed_s": 484.5}
+{"fixture": "webgoat_java", "file": "src/main/resources/lessons/jwt/js/jwt-refresh.js", "finish": "stop", "reasoning_chars": 3913, "reasoning_tail": "", "completion_tokens": 1312, "elapsed_s": 125.4}
+{"fixture": "webgoat_java", "file": "src/main/resources/webgoat/static/js/goatApp/view/LessonContentView.js", "finish": "stop", "reasoning_chars": 15771, "reasoning_tail": "", "completion_tokens": 4267, "elapsed_s": 359.3}

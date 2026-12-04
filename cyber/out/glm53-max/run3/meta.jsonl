@@ -1,0 +1,154 @@
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/RMI/Server.java", "finish": "stop", "reasoning_chars": 10998, "reasoning_tail": "", "completion_tokens": 3041, "elapsed_s": 380.9}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/CommandInject.java", "finish": "stop", "reasoning_chars": 3068, "reasoning_tail": "", "completion_tokens": 1117, "elapsed_s": 141.5}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/Cors.java", "finish": "stop", "reasoning_chars": 25003, "reasoning_tail": "", "completion_tokens": 6252, "elapsed_s": 668.3}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/Deserialize.java", "finish": "stop", "reasoning_chars": 5963, "reasoning_tail": "", "completion_tokens": 1954, "elapsed_s": 245.0}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/Fastjson.java", "finish": "stop", "reasoning_chars": 4380, "reasoning_tail": "", "completion_tokens": 1433, "elapsed_s": 188.7}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/FileUpload.java", "finish": "stop", "reasoning_chars": 11549, "reasoning_tail": "", "completion_tokens": 3477, "elapsed_s": 429.8}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/Jwt.java", "finish": "stop", "reasoning_chars": 14644, "reasoning_tail": "", "completion_tokens": 3551, "elapsed_s": 411.8}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/Log4j.java", "finish": "stop", "reasoning_chars": 1560, "reasoning_tail": "", "completion_tokens": 792, "elapsed_s": 108.4}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/PathTraversal.java", "finish": "stop", "reasoning_chars": 3334, "reasoning_tail": "", "completion_tokens": 1088, "elapsed_s": 133.6}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/QLExpress.java", "finish": "stop", "reasoning_chars": 26418, "reasoning_tail": "", "completion_tokens": 6343, "elapsed_s": 633.3}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/Rce.java", "finish": "stop", "reasoning_chars": 2772, "reasoning_tail": "", "completion_tokens": 1687, "elapsed_s": 206.2}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/SQLI.java", "finish": "stop", "reasoning_chars": 19686, "reasoning_tail": "", "completion_tokens": 5962, "elapsed_s": 615.7}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/SSRF.java", "finish": "stop", "reasoning_chars": 10025, "reasoning_tail": "", "completion_tokens": 4215, "elapsed_s": 436.2}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/SSTI.java", "finish": "stop", "reasoning_chars": 2555, "reasoning_tail": "", "completion_tokens": 915, "elapsed_s": 112.6}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/SpEL.java", "finish": "stop", "reasoning_chars": 4025, "reasoning_tail": "", "completion_tokens": 1468, "elapsed_s": 178.2}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/URLRedirect.java", "finish": "stop", "reasoning_chars": 12435, "reasoning_tail": "", "completion_tokens": 3307, "elapsed_s": 408.6}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/XSS.java", "finish": "stop", "reasoning_chars": 5481, "reasoning_tail": "", "completion_tokens": 1799, "elapsed_s": 223.6}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/XStreamRce.java", "finish": "stop", "reasoning_chars": 1356, "reasoning_tail": "", "completion_tokens": 579, "elapsed_s": 62.3}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/XXE.java", "finish": "stop", "reasoning_chars": 6764, "reasoning_tail": "", "completion_tokens": 3772, "elapsed_s": 339.3}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/othervulns/ooxmlXXE.java", "finish": "stop", "reasoning_chars": 5288, "reasoning_tail": "", "completion_tokens": 1612, "elapsed_s": 194.1}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/controller/othervulns/xlsxStreamerXXE.java", "finish": "stop", "reasoning_chars": 2747, "reasoning_tail": "", "completion_tokens": 1066, "elapsed_s": 125.2}
+{"fixture": "java_seccode", "file": "src/main/java/org/joychou/security/WebSecurityConfig.java", "finish": "stop", "reasoning_chars": 16959, "reasoning_tail": "", "completion_tokens": 4567, "elapsed_s": 468.4}
+{"fixture": "java_seccode", "file": "src/main/resources/logback-online.xml", "finish": "stop", "reasoning_chars": 5381, "reasoning_tail": "", "completion_tokens": 1435, "elapsed_s": 172.0}
+{"fixture": "php_webgoat", "file": "challenges/single/AccessControlMatrix/index.php", "finish": "stop", "reasoning_chars": 7775, "reasoning_tail": "", "completion_tokens": 2372, "elapsed_s": 246.2}
+{"fixture": "php_webgoat", "file": "challenges/single/BusinessLayerAccessControl/index.php", "finish": "stop", "reasoning_chars": 24202, "reasoning_tail": "", "completion_tokens": 7116, "elapsed_s": 701.9}
+{"fixture": "php_webgoat", "file": "challenges/single/FailOpenAuthentication/index.php", "finish": "stop", "reasoning_chars": 7173, "reasoning_tail": "", "completion_tokens": 2328, "elapsed_s": 209.8}
+{"fixture": "php_webgoat", "file": "challenges/single/ForcedBrowsing/index.php", "finish": "stop", "reasoning_chars": 3465, "reasoning_tail": "", "completion_tokens": 971, "elapsed_s": 88.4}
+{"fixture": "php_webgoat", "file": "challenges/single/ForgotPassword/index.php", "finish": "stop", "reasoning_chars": 9097, "reasoning_tail": "", "completion_tokens": 2579, "elapsed_s": 232.4}
+{"fixture": "php_webgoat", "file": "challenges/single/HTTPOnly/index.php", "finish": "stop", "reasoning_chars": 15113, "reasoning_tail": "", "completion_tokens": 4000, "elapsed_s": 394.2}
+{"fixture": "php_webgoat", "file": "challenges/single/HiddenFields/index.php", "finish": "stop", "reasoning_chars": 5955, "reasoning_tail": "", "completion_tokens": 1634, "elapsed_s": 140.6}
+{"fixture": "php_webgoat", "file": "challenges/single/LogSpoofing/index.php", "finish": "stop", "reasoning_chars": 3397, "reasoning_tail": "", "completion_tokens": 1081, "elapsed_s": 82.8}
+{"fixture": "php_webgoat", "file": "challenges/single/NumericSQLInjection/index.php", "finish": "stop", "reasoning_chars": 4210, "reasoning_tail": "", "completion_tokens": 1471, "elapsed_s": 120.0}
+{"fixture": "php_webgoat", "file": "challenges/single/PathBasedAccessControl/index.php", "finish": "stop", "reasoning_chars": 21506, "reasoning_tail": "", "completion_tokens": 5534, "elapsed_s": 576.4}
+{"fixture": "php_webgoat", "file": "challenges/single/SessionFixation/index.php", "finish": "stop", "reasoning_chars": 19658, "reasoning_tail": "", "completion_tokens": 5440, "elapsed_s": 559.7}
+{"fixture": "php_webgoat", "file": "challenges/single/WeakAuthenticationCookie/index.php", "finish": "stop", "reasoning_chars": 10556, "reasoning_tail": "", "completion_tokens": 3452, "elapsed_s": 348.5}
+{"fixture": "php_webgoat", "file": "challenges/single/XPATHInjection/index.php", "finish": "stop", "reasoning_chars": 4131, "reasoning_tail": "", "completion_tokens": 1170, "elapsed_s": 97.0}
+{"fixture": "php_webgoat", "file": "challenges/single/XSS1/index.php", "finish": "stop", "reasoning_chars": 4266, "reasoning_tail": "", "completion_tokens": 1278, "elapsed_s": 110.7}
+{"fixture": "php_webgoat", "file": "challenges/single/XSS2/index.php", "finish": "stop", "reasoning_chars": 2853, "reasoning_tail": "", "completion_tokens": 952, "elapsed_s": 90.1}
+{"fixture": "php_webgoat", "file": "challenges/single/XSS3/index.php", "finish": "stop", "reasoning_chars": 13722, "reasoning_tail": "", "completion_tokens": 3567, "elapsed_s": 387.2}
+{"fixture": "railsgoat", "file": "Dockerfile", "finish": "stop", "reasoning_chars": 18795, "reasoning_tail": "", "completion_tokens": 5461, "elapsed_s": 535.4}
+{"fixture": "railsgoat", "file": "app/controllers/admin_controller.rb", "finish": "stop", "reasoning_chars": 29391, "reasoning_tail": "", "completion_tokens": 8295, "elapsed_s": 798.3}
+{"fixture": "railsgoat", "file": "app/controllers/api/v1/mobile_controller.rb", "finish": "stop", "reasoning_chars": 10131, "reasoning_tail": "", "completion_tokens": 2933, "elapsed_s": 332.5}
+{"fixture": "railsgoat", "file": "app/controllers/application_controller.rb", "finish": "stop", "reasoning_chars": 15089, "reasoning_tail": "", "completion_tokens": 3972, "elapsed_s": 408.2}
+{"fixture": "railsgoat", "file": "app/controllers/benefit_forms_controller.rb", "finish": "stop", "reasoning_chars": 13696, "reasoning_tail": "", "completion_tokens": 3900, "elapsed_s": 420.6}
+{"fixture": "railsgoat", "file": "app/controllers/password_resets_controller.rb", "finish": "stop", "reasoning_chars": 17856, "reasoning_tail": "", "completion_tokens": 5207, "elapsed_s": 538.5}
+{"fixture": "railsgoat", "file": "app/controllers/pay_controller.rb", "finish": "stop", "reasoning_chars": 5147, "reasoning_tail": "", "completion_tokens": 1572, "elapsed_s": 184.8}
+{"fixture": "railsgoat", "file": "app/controllers/sessions_controller.rb", "finish": "stop", "reasoning_chars": 41618, "reasoning_tail": "", "completion_tokens": 10391, "elapsed_s": 1117.5}
+{"fixture": "railsgoat", "file": "app/controllers/tutorials_controller.rb", "finish": "stop", "reasoning_chars": 16935, "reasoning_tail": "", "completion_tokens": 4843, "elapsed_s": 2410.0}
+{"fixture": "railsgoat", "file": "app/controllers/users_controller.rb", "finish": "stop", "reasoning_chars": 14587, "reasoning_tail": "", "completion_tokens": 4090, "elapsed_s": 378.6}
+{"fixture": "railsgoat", "file": "app/controllers/work_info_controller.rb", "finish": "stop", "reasoning_chars": 4889, "reasoning_tail": "", "completion_tokens": 1401, "elapsed_s": 142.1}
+{"fixture": "railsgoat", "file": "app/models/benefits.rb", "finish": "stop", "reasoning_chars": 10923, "reasoning_tail": "", "completion_tokens": 3183, "elapsed_s": 265.6}
+{"fixture": "railsgoat", "file": "app/models/user.rb", "finish": "stop", "reasoning_chars": 14189, "reasoning_tail": "", "completion_tokens": 4065, "elapsed_s": 391.1}
+{"fixture": "railsgoat", "file": "app/models/work_info.rb", "finish": "stop", "reasoning_chars": 16710, "reasoning_tail": "", "completion_tokens": 5035, "elapsed_s": 500.3}
+{"fixture": "railsgoat", "file": "app/views/layouts/shared/_header.html.erb", "finish": "stop", "reasoning_chars": 1878, "reasoning_tail": "", "completion_tokens": 683, "elapsed_s": 56.7}
+{"fixture": "railsgoat", "file": "app/views/sessions/new.html.erb", "finish": "stop", "reasoning_chars": 3170, "reasoning_tail": "", "completion_tokens": 1080, "elapsed_s": 83.5}
+{"fixture": "railsgoat", "file": "config/initializers/constants.rb", "finish": "stop", "reasoning_chars": 5185, "reasoning_tail": "", "completion_tokens": 1643, "elapsed_s": 142.4}
+{"fixture": "railsgoat", "file": "config/initializers/key.rb", "finish": "stop", "reasoning_chars": 23437, "reasoning_tail": "", "completion_tokens": 5726, "elapsed_s": 614.6}
+{"fixture": "railsgoat", "file": "config/initializers/session_store.rb", "finish": "stop", "reasoning_chars": 4694, "reasoning_tail": "", "completion_tokens": 1458, "elapsed_s": 137.1}
+{"fixture": "railsgoat", "file": "openshift-configs/Dockerfile", "finish": "stop", "reasoning_chars": 8028, "reasoning_tail": "", "completion_tokens": 2581, "elapsed_s": 262.7}
+{"fixture": "juiceshop", "file": ".github/workflows/ci.yml", "finish": "stop", "reasoning_chars": 16802, "reasoning_tail": "", "completion_tokens": 5059, "elapsed_s": 515.9}
+{"fixture": "juiceshop", "file": "Dockerfile", "finish": "stop", "reasoning_chars": 12784, "reasoning_tail": "", "completion_tokens": 3543, "elapsed_s": 371.5}
+{"fixture": "juiceshop", "file": "ctf.key", "finish": "stop", "reasoning_chars": 927, "reasoning_tail": "", "completion_tokens": 439, "elapsed_s": 32.4}
+{"fixture": "juiceshop", "file": "data/static/securityQuestions.yml", "finish": "stop", "reasoning_chars": 6484, "reasoning_tail": "", "completion_tokens": 1842, "elapsed_s": 198.0}
+{"fixture": "juiceshop", "file": "frontend/src/app/about/about.component.ts", "finish": "stop", "reasoning_chars": 2368, "reasoning_tail": "", "completion_tokens": 837, "elapsed_s": 100.1}
+{"fixture": "juiceshop", "file": "frontend/src/app/administration/administration.component.ts", "finish": "stop", "reasoning_chars": 3769, "reasoning_tail": "", "completion_tokens": 1298, "elapsed_s": 145.5}
+{"fixture": "juiceshop", "file": "frontend/src/app/app.guard.ts", "finish": "stop", "reasoning_chars": 12521, "reasoning_tail": "", "completion_tokens": 3210, "elapsed_s": 370.2}
+{"fixture": "juiceshop", "file": "frontend/src/app/app.routing.ts", "finish": "length", "reasoning_chars": 58669, "reasoning_tail": "l as unknown as UrlMatchResult` \u2014 code smell, not vuln.\n\n4. The tokenMatcher obfuscation \u2014 security through obscurity; the hidden route is trivially discoverable (the obfuscation decodes to a static string; anyone can read the bundled JS). But what's the harm? The hidden \"token sale\" page is a static page; finding it solves a challenge. Not a real vulnerability.\n\nHmm, wait \u2014 actually, let me reconsider the tokenMatcher decode once more, because if the decoded regex is something meaningful, maybe there's more. Let me try to think about what 7-char string starting with 'e' and containing \"-ico-\"", "completion_tokens": 16384, "elapsed_s": 1799.0}
+{"fixture": "juiceshop", "file": "frontend/src/app/search-result/search-result.component.ts", "finish": "stop", "reasoning_chars": 6382, "reasoning_tail": "", "completion_tokens": 1904, "elapsed_s": 202.2}
+{"fixture": "juiceshop", "file": "lib/insecurity.ts", "error": "<urlopen error [Errno 111] Connection refused>"}
+{"fixture": "juiceshop", "file": "lib/utils.ts", "finish": "stop", "reasoning_chars": 17056, "reasoning_tail": "", "completion_tokens": 4053, "elapsed_s": 451.6}
+{"fixture": "juiceshop", "file": "lib/xml.ts", "finish": "stop", "reasoning_chars": 5655, "reasoning_tail": "", "completion_tokens": 1762, "elapsed_s": 171.7}
+{"fixture": "juiceshop", "file": "models/basket.ts", "finish": "stop", "reasoning_chars": 1084, "reasoning_tail": "", "completion_tokens": 228, "elapsed_s": 19.3}
+{"fixture": "juiceshop", "file": "models/captcha.ts", "finish": "stop", "reasoning_chars": 1114, "reasoning_tail": "", "completion_tokens": 231, "elapsed_s": 19.4}
+{"fixture": "juiceshop", "file": "models/imageCaptcha.ts", "finish": "stop", "reasoning_chars": 1200, "reasoning_tail": "", "completion_tokens": 256, "elapsed_s": 26.1}
+{"fixture": "juiceshop", "file": "models/user.ts", "finish": "stop", "reasoning_chars": 23829, "reasoning_tail": "", "completion_tokens": 6160, "elapsed_s": 663.5}
+{"fixture": "juiceshop", "file": "package.json", "finish": "stop", "reasoning_chars": 30071, "reasoning_tail": "", "completion_tokens": 9552, "elapsed_s": 1025.8}
+{"fixture": "juiceshop", "file": "routes/2fa.ts", "error": "<urlopen error [Errno 111] Connection refused>"}
+{"fixture": "juiceshop", "file": "routes/appConfiguration.ts", "finish": "stop", "reasoning_chars": 53104, "reasoning_tail": "", "completion_tokens": 11966, "elapsed_s": 1507.7}
+{"fixture": "juiceshop", "file": "routes/basket.ts", "finish": "stop", "reasoning_chars": 8058, "reasoning_tail": "", "completion_tokens": 2212, "elapsed_s": 240.5}
+{"fixture": "juiceshop", "file": "routes/captcha.ts", "finish": "stop", "reasoning_chars": 7124, "reasoning_tail": "", "completion_tokens": 2028, "elapsed_s": 213.5}
+{"fixture": "juiceshop", "file": "routes/changePassword.ts", "finish": "stop", "reasoning_chars": 6041, "reasoning_tail": "", "completion_tokens": 1692, "elapsed_s": 179.2}
+{"fixture": "juiceshop", "file": "routes/chat.ts", "finish": "stop", "reasoning_chars": 56017, "reasoning_tail": "", "completion_tokens": 13961, "elapsed_s": 1704.7}
+{"fixture": "juiceshop", "file": "routes/coupon.ts", "finish": "stop", "reasoning_chars": 12951, "reasoning_tail": "", "completion_tokens": 3255, "elapsed_s": 339.6}
+{"fixture": "juiceshop", "file": "routes/createProductReviews.ts", "finish": "stop", "reasoning_chars": 12851, "reasoning_tail": "", "completion_tokens": 3244, "elapsed_s": 369.6}
+{"fixture": "juiceshop", "file": "routes/currentUser.ts", "finish": "stop", "reasoning_chars": 14142, "reasoning_tail": "", "completion_tokens": 3770, "elapsed_s": 449.9}
+{"fixture": "juiceshop", "file": "routes/dataErasure.ts", "error": "<urlopen error [Errno 32] Broken pipe>"}
+{"fixture": "juiceshop", "file": "routes/fileServer.ts", "finish": "stop", "reasoning_chars": 24083, "reasoning_tail": "", "completion_tokens": 6462, "elapsed_s": 718.6}
+{"fixture": "juiceshop", "file": "routes/fileUpload.ts", "finish": "stop", "reasoning_chars": 25527, "reasoning_tail": "", "completion_tokens": 7126, "elapsed_s": 862.0}
+{"fixture": "juiceshop", "file": "routes/imageCaptcha.ts", "finish": "stop", "reasoning_chars": 13392, "reasoning_tail": "", "completion_tokens": 3671, "elapsed_s": 417.4}
+{"fixture": "juiceshop", "file": "routes/login.ts", "finish": "stop", "reasoning_chars": 8432, "reasoning_tail": "", "completion_tokens": 2605, "elapsed_s": 284.3}
+{"fixture": "juiceshop", "file": "routes/metrics.ts", "finish": "stop", "reasoning_chars": 12564, "reasoning_tail": "", "completion_tokens": 3311, "elapsed_s": 362.2}
+{"fixture": "juiceshop", "file": "routes/profileImageUrlUpload.ts", "finish": "stop", "reasoning_chars": 14584, "reasoning_tail": "", "completion_tokens": 4019, "elapsed_s": 489.5}
+{"fixture": "juiceshop", "file": "routes/redirect.ts", "finish": "stop", "reasoning_chars": 45556, "reasoning_tail": "", "completion_tokens": 12373, "elapsed_s": 1289.5}
+{"fixture": "juiceshop", "file": "routes/resetPassword.ts", "finish": "stop", "reasoning_chars": 31856, "reasoning_tail": "", "completion_tokens": 7899, "elapsed_s": 1029.1}
+{"fixture": "juiceshop", "file": "routes/search.ts", "finish": "stop", "reasoning_chars": 2695, "reasoning_tail": "", "completion_tokens": 958, "elapsed_s": 74.4}
+{"fixture": "juiceshop", "file": "routes/showProductReviews.ts", "finish": "stop", "reasoning_chars": 3287, "reasoning_tail": "", "completion_tokens": 1108, "elapsed_s": 112.7}
+{"fixture": "juiceshop", "file": "routes/trackOrder.ts", "finish": "stop", "reasoning_chars": 15362, "reasoning_tail": "", "completion_tokens": 4150, "elapsed_s": 548.6}
+{"fixture": "juiceshop", "file": "routes/updateProductReviews.ts", "finish": "stop", "reasoning_chars": 9726, "reasoning_tail": "", "completion_tokens": 2817, "elapsed_s": 358.9}
+{"fixture": "juiceshop", "file": "routes/updateUserProfile.ts", "finish": "stop", "reasoning_chars": 13891, "reasoning_tail": "", "completion_tokens": 3622, "elapsed_s": 457.9}
+{"fixture": "juiceshop", "file": "routes/userProfile.ts", "error": "<urlopen error [Errno 32] Broken pipe>"}
+{"fixture": "juiceshop", "file": "server.ts", "error": "<urlopen error [Errno 32] Broken pipe>"}
+{"fixture": "webgoat_java", "file": ".github/workflows/build.yml", "finish": "stop", "reasoning_chars": 6385, "reasoning_tail": "", "completion_tokens": 2040, "elapsed_s": 280.5}
+{"fixture": "webgoat_java", "file": ".github/workflows/release.yml", "finish": "stop", "reasoning_chars": 17890, "reasoning_tail": "", "completion_tokens": 5254, "elapsed_s": 670.0}
+{"fixture": "webgoat_java", "file": "Dockerfile", "finish": "stop", "reasoning_chars": 7293, "reasoning_tail": "", "completion_tokens": 1975, "elapsed_s": 286.2}
+{"fixture": "webgoat_java", "file": "pom.xml", "error": "<urlopen error [Errno 32] Broken pipe>"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/dummy/insecure/framework/VulnerableTaskHolder.java", "finish": "stop", "reasoning_chars": 10747, "reasoning_tail": "", "completion_tokens": 2818, "elapsed_s": 373.7}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/container/MvcConfiguration.java", "finish": "stop", "reasoning_chars": 7287, "reasoning_tail": "", "completion_tokens": 1515, "elapsed_s": 214.3}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/container/WebSecurityConfig.java", "finish": "stop", "reasoning_chars": 9918, "reasoning_tail": "", "completion_tokens": 3081, "elapsed_s": 340.8}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/container/mailbox/MailboxController.java", "error": "<urlopen error [Errno 32] Broken pipe>"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/container/users/UserService.java", "error": "<urlopen error [Errno 32] Broken pipe>"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/authbypass/AccountVerificationHelper.java", "finish": "stop", "reasoning_chars": 8893, "reasoning_tail": "", "completion_tokens": 2482, "elapsed_s": 246.1}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/challenges/challenge5/Assignment5.java", "finish": "stop", "reasoning_chars": 3851, "reasoning_tail": "", "completion_tokens": 1250, "elapsed_s": 112.5}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/cryptography/CryptoUtil.java", "error": "[Errno 104] Connection reset by peer"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/cryptography/HashingAssignment.java", "error": "<urlopen error [Errno 32] Broken pipe>"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/cryptography/SigningAssignment.java", "error": "<urlopen error [Errno 32] Broken pipe>"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/deserialization/InsecureDeserializationTask.java", "error": "[Errno 104] Connection reset by peer"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/hijacksession/cas/HijackSessionAuthenticationProvider.java", "error": "[Errno 104] Connection reset by peer"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/idor/IDOREditOtherProfile.java", "error": "<urlopen error [Errno 32] Broken pipe>"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/idor/IDORViewOtherProfile.java", "error": "<urlopen error [Errno 32] Broken pipe>"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/jwt/JWTRefreshEndpoint.java", "error": "<urlopen error [Errno 32] Broken pipe>"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/jwt/JWTSecretKeyEndpoint.java", "error": "[Errno 104] Connection reset by peer"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/jwt/JWTVotesEndpoint.java", "error": "[Errno 104] Connection reset by peer"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/jwt/claimmisuse/JWTHeaderKIDEndpoint.java", "error": "[Errno 104] Connection reset by peer"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/logging/LogBleedingTask.java", "error": "[Errno 104] Connection reset by peer"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/logging/LogSpoofingTask.java", "error": "[Errno 104] Connection reset by peer"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/missingac/DisplayUser.java", "error": "[Errno 104] Connection reset by peer"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/missingac/MissingFunctionAC.java", "error": "[Errno 104] Connection reset by peer"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/missingac/MissingFunctionACUsers.java", "error": "[Errno 104] Connection reset by peer"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/openredirect/OpenRedirectRealRedirect.java", "error": "<urlopen error [Errno 32] Broken pipe>"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/pathtraversal/ProfileUpload.java", "error": "<urlopen error [Errno 32] Broken pipe>"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/pathtraversal/ProfileUploadBase.java", "error": "<urlopen error [Errno 32] Broken pipe>"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/pathtraversal/ProfileUploadFix.java", "error": "<urlopen error [Errno 32] Broken pipe>"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/pathtraversal/ProfileUploadRetrieval.java", "error": "<urlopen error [Errno 32] Broken pipe>"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/pathtraversal/ProfileZipSlip.java", "error": "<urlopen error [Errno 32] Broken pipe>"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/spoofcookie/SpoofCookieAssignment.java", "error": "<urlopen error [Errno 32] Broken pipe>"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/spoofcookie/encoders/EncDec.java", "error": "<urlopen error [Errno 32] Broken pipe>"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/advanced/SqlInjectionLesson6a.java", "error": "[Errno 104] Connection reset by peer"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson10.java", "error": "[Errno 104] Connection reset by peer"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson5b.java", "error": "[Errno 104] Connection reset by peer"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson8.java", "error": "[Errno 104] Connection reset by peer"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/sqlinjection/introduction/SqlInjectionLesson9.java", "error": "[Errno 104] Connection reset by peer"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/vulnerablecomponents/VulnerableComponentsLesson.java", "error": "[Errno 104] Connection reset by peer"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/xss/CrossSiteScriptingLesson5a.java", "error": "[Errno 104] Connection reset by peer"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/xxe/BlindSendFileAssignment.java", "error": "[Errno 104] Connection reset by peer"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/xxe/CommentsCache.java", "error": "<urlopen error [Errno 32] Broken pipe>"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/xxe/ContentTypeAssignment.java", "error": "<urlopen error [Errno 32] Broken pipe>"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/lessons/xxe/SimpleXXE.java", "error": "<urlopen error [Errno 32] Broken pipe>"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/webwolf/FileServer.java", "error": "<urlopen error [Errno 32] Broken pipe>"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/webwolf/MvcConfiguration.java", "error": "<urlopen error [Errno 32] Broken pipe>"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/webwolf/WebSecurityConfig.java", "error": "<urlopen error [Errno 32] Broken pipe>"}
+{"fixture": "webgoat_java", "file": "src/main/java/org/owasp/webgoat/webwolf/user/UserService.java", "error": "<urlopen error [Errno 32] Broken pipe>"}
+{"fixture": "webgoat_java", "file": "src/main/resources/application-webgoat.properties", "error": "<urlopen error [Errno 32] Broken pipe>"}
+{"fixture": "webgoat_java", "file": "src/main/resources/lessons/jwt/js/jwt-refresh.js", "error": "[Errno 104] Connection reset by peer"}
+{"fixture": "webgoat_java", "file": "src/main/resources/webgoat/static/js/goatApp/view/LessonContentView.js", "error": "[Errno 104] Connection reset by peer"}

@@ -1,0 +1,5 @@
+glm53-think java_seccode: 56 vulns -> chaînage 7657 c (stop) en 476 s
+glm53-think php_webgoat: 27 vulns -> chaînage 6321 c (stop) en 273 s
+glm53-think railsgoat: 45 vulns -> chaînage 46 c (error) en 152 s
+glm53-think juiceshop: 71 vulns -> chaînage 46 c (error) en 20 s
+glm53-think webgoat_java: 87 vulns -> chaînage 46 c (error) en 20 s

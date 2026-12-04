@@ -1,0 +1,19 @@
+2026-12-04 02:06:19 bascule sur deepseek-v4-flash (vLLM 0.34.0 pip)
+2026-12-04 02:20:19 deepseek-v4-flash prêt
+VRAM : 273200 MiB, 284208 MiB
+java_seccode: 23 fichiers pour 23 cas
+php_webgoat: 16 fichiers pour 16 cas
+railsgoat: 20 fichiers pour 22 cas
+juiceshop: 42 fichiers pour 52 cas
+webgoat_java: 53 fichiers pour 45 cas
+ds4-fast run1: 39 s, 69220 tokens générés, 0 tronqués, 0 erreurs
+ds4-fast run2: 41 s, 78282 tokens générés, 1 tronqués, 0 erreurs
+ds4-fast run3: 40 s, 76722 tokens générés, 1 tronqués, 0 erreurs
+java_seccode: 23 fichiers pour 23 cas
+php_webgoat: 16 fichiers pour 16 cas
+railsgoat: 20 fichiers pour 22 cas
+juiceshop: 42 fichiers pour 52 cas
+webgoat_java: 53 fichiers pour 45 cas
+ds4-think run1: 550 s, 895819 tokens générés, 14 tronqués, 0 erreurs
+ds4-think run2: 558 s, 911975 tokens générés, 16 tronqués, 0 erreurs
+ds4-think run3: 549 s, 889837 tokens générés, 10 tronqués, 0 erreurs

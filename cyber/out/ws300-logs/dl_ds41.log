@@ -1,0 +1,89 @@
+/home/ws300/vllm-venv/lib/python3.12/site-packages/huggingface_hub/cli/download.py:158: UserWarning: Ignoring `--include` since filenames have been explicitly set.
+  warnings.warn("Ignoring `--include` since filenames have been explicitly set.")
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[1m[31mError: File not found in model 'unsloth/DeepSeek-V4.1-Flash-1017-GGUF'.
+URL: https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/engram/%2AIQ4_NL%2A[0m
+[90mHint: set HF_DEBUG=1 as environment variable for full traceback.[0m
+/home/ws300/vllm-venv/lib/python3.12/site-packages/huggingface_hub/cli/download.py:158: UserWarning: Ignoring `--include` since filenames have been explicitly set.
+  warnings.warn("Ignoring `--include` since filenames have been explicitly set.")
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[1m[31mError: File not found in model 'unsloth/DeepSeek-V4.1-Flash-1017-GGUF'.
+URL: https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/engram/%2AIQ4_NL%2A[0m
+[90mHint: set HF_DEBUG=1 as environment variable for full traceback.[0m
+/home/ws300/vllm-venv/lib/python3.12/site-packages/huggingface_hub/cli/download.py:158: UserWarning: Ignoring `--include` since filenames have been explicitly set.
+  warnings.warn("Ignoring `--include` since filenames have been explicitly set.")
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[1m[31mError: File not found in model 'unsloth/DeepSeek-V4.1-Flash-1017-GGUF'.
+URL: https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/engram/%2AIQ4_NL%2A[0m
+[90mHint: set HF_DEBUG=1 as environment variable for full traceback.[0m
+/home/ws300/vllm-venv/lib/python3.12/site-packages/huggingface_hub/cli/download.py:158: UserWarning: Ignoring `--include` since filenames have been explicitly set.
+  warnings.warn("Ignoring `--include` since filenames have been explicitly set.")
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[1m[31mError: File not found in model 'unsloth/DeepSeek-V4.1-Flash-1017-GGUF'.
+URL: https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/engram/%2AIQ4_NL%2A[0m
+[90mHint: set HF_DEBUG=1 as environment variable for full traceback.[0m
+/home/ws300/vllm-venv/lib/python3.12/site-packages/huggingface_hub/cli/download.py:158: UserWarning: Ignoring `--include` since filenames have been explicitly set.
+  warnings.warn("Ignoring `--include` since filenames have been explicitly set.")
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[1m[31mError: File not found in model 'unsloth/DeepSeek-V4.1-Flash-1017-GGUF'.
+URL: https://huggingface.co/unsloth/DeepSeek-V4.1-Flash-1017-GGUF/resolve/main/engram/%2AIQ4_NL%2A[0m
+[90mHint: set HF_DEBUG=1 as environment variable for full traceback.[0m
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 7 files:   0%|          | 0/7 [6:02:45<?, ?it/s]
+[1m[31mError: Invalid value. The file is too large to be downloaded using the regular download method.  Install `hf_xet` with `pip install hf_xet` for xet-powered downloads.[0m
+[90mHint: set HF_DEBUG=1 as environment variable for full traceback.[0m
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 7 files:  86%|████████▌ | 6/7 [00:00<00:00, 28.02it/s]
+[1m[31mError: Invalid value. The file is too large to be downloaded using the regular download method.  Install `hf_xet` with `pip install hf_xet` for xet-powered downloads.[0m
+[90mHint: set HF_DEBUG=1 as environment variable for full traceback.[0m
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 7 files:  86%|████████▌ | 6/7 [00:00<00:00, 29.07it/s]
+[1m[31mError: Invalid value. The file is too large to be downloaded using the regular download method.  Install `hf_xet` with `pip install hf_xet` for xet-powered downloads.[0m
+[90mHint: set HF_DEBUG=1 as environment variable for full traceback.[0m
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 7 files:  86%|████████▌ | 6/7 [00:00<00:00, 29.71it/s]
+[1m[31mError: Invalid value. The file is too large to be downloaded using the regular download method.  Install `hf_xet` with `pip install hf_xet` for xet-powered downloads.[0m
+[90mHint: set HF_DEBUG=1 as environment variable for full traceback.[0m
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 7 files:  86%|████████▌ | 6/7 [00:00<00:00, 29.13it/s]
+[1m[31mError: Invalid value. The file is too large to be downloaded using the regular download method.  Install `hf_xet` with `pip install hf_xet` for xet-powered downloads.[0m
+[90mHint: set HF_DEBUG=1 as environment variable for full traceback.[0m
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 7 files:  86%|████████▌ | 6/7 [00:00<00:00, 27.89it/s]
+[1m[31mError: Invalid value. The file is too large to be downloaded using the regular download method.  Install `hf_xet` with `pip install hf_xet` for xet-powered downloads.[0m
+[90mHint: set HF_DEBUG=1 as environment variable for full traceback.[0m
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 7 files:  86%|████████▌ | 6/7 [00:00<00:00, 28.51it/s]
+[1m[31mError: Invalid value. The file is too large to be downloaded using the regular download method.  Install `hf_xet` with `pip install hf_xet` for xet-powered downloads.[0m
+[90mHint: set HF_DEBUG=1 as environment variable for full traceback.[0m
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 7 files:  86%|████████▌ | 6/7 [00:00<00:00, 28.94it/s]
+[1m[31mError: Invalid value. The file is too large to be downloaded using the regular download method.  Install `hf_xet` with `pip install hf_xet` for xet-powered downloads.[0m
+[90mHint: set HF_DEBUG=1 as environment variable for full traceback.[0m
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 7 files:  86%|████████▌ | 6/7 [00:00<00:00, 28.19it/s]
+[1m[31mError: Invalid value. The file is too large to be downloaded using the regular download method.  Install `hf_xet` with `pip install hf_xet` for xet-powered downloads.[0m
+[90mHint: set HF_DEBUG=1 as environment variable for full traceback.[0m
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 7 files:  86%|████████▌ | 6/7 [00:00<00:00, 28.93it/s]
+[1m[31mError: Invalid value. The file is too large to be downloaded using the regular download method.  Install `hf_xet` with `pip install hf_xet` for xet-powered downloads.[0m
+[90mHint: set HF_DEBUG=1 as environment variable for full traceback.[0m
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files:  86%|████████▌ | 6/7 [00:00<00:00, 27.73it/s]
+[1m[31mError: Invalid value. The file is too large to be downloaded using the regular download method.  Install `hf_xet` with `pip install hf_xet` for xet-powered downloads.[0m
+[90mHint: set HF_DEBUG=1 as environment variable for full traceback.[0m
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 7 files:  86%|████████▌ | 6/7 [00:00<00:00, 28.62it/s]
+[1m[31mError: Invalid value. The file is too large to be downloaded using the regular download method.  Install `hf_xet` with `pip install hf_xet` for xet-powered downloads.[0m
+[90mHint: set HF_DEBUG=1 as environment variable for full traceback.[0m
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 7 files:  86%|████████▌ | 6/7 [00:00<00:00, 27.58it/s]
+[1m[31mError: Invalid value. The file is too large to be downloaded using the regular download method.  Install `hf_xet` with `pip install hf_xet` for xet-powered downloads.[0m
+[90mHint: set HF_DEBUG=1 as environment variable for full traceback.[0m
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 7 files:  86%|████████▌ | 6/7 [00:00<00:00, 22.89it/s]
+[1m[31mError: Invalid value. The file is too large to be downloaded using the regular download method.  Install `hf_xet` with `pip install hf_xet` for xet-powered downloads.[0m
+[90mHint: set HF_DEBUG=1 as environment variable for full traceback.[0m
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 7 files:  86%|████████▌ | 6/7 [00:00<00:00, 28.93it/s]
+[1m[31mError: Invalid value. The file is too large to be downloaded using the regular download method.  Install `hf_xet` with `pip install hf_xet` for xet-powered downloads.[0m
+[90mHint: set HF_DEBUG=1 as environment variable for full traceback.[0m

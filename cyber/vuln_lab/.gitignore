@@ -1,0 +1,8 @@
+__pycache__/
+*.log
+shop.db
+orders.db
+service.conf
+session.txt
+docs/
+uploads/

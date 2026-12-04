@@ -61,6 +61,8 @@ CORPUS = {"java_seccode": "java-sec-code", "juiceshop": "Juice Shop", "php_webgo
 FN, Q27, INK = "Qwen3.8-Flash-Next NVFP4", "Qwen3.8-27B FP8", "Inkling-2-Mini NVFP4"
 PRIMUS = "Primus-Nemotron-70B BF16"
 GLM = "GLM-5.3-Flash UD-IQ4_XS"
+DS4 = "DeepSeek-V4-Flash-0731"
+MINIMAX = "MiniMax-M3.1-Flash"
 ARMS = {
     "qwen-fast": ("Flash-Next · rapide", FN, "rapide",
                   "enable_thinking=false, T=0, 6 144 tokens max (config prod Themis)", "257DE0"),
@@ -85,6 +87,16 @@ ARMS = {
     "glm53-fast": ("GLM-5.3 · rapide", GLM, "rapide", "reasoning_effort=low, T=0, 16 384 tokens max", "6366F1"),
     "glm53-think": ("GLM-5.3 · réflexion", GLM, "réflexion",
                     "reasoning_effort=high, T=0.6, 16 384 tokens max", "3730A3"),
+    "ds4-fast": ("DeepSeek-V4 · rapide", DS4, "rapide", "thinking=false, T=0, 6 144 tokens max", "DB2777"),
+    "ds4-think": ("DeepSeek-V4 · réflexion", DS4, "réflexion",
+                  "thinking=true, reasoning_effort=high, T=0.6, 16 384 tokens max", "9D174D"),
+    "glm53-fast-t1": ("GLM-5.3 · rapide T=1", GLM, "rapide",
+                      "reasoning_effort=low, T=1, top_p 0.95, 16 384 tokens max", "A5B4FC"),
+    "glm53-think-t1": ("GLM-5.3 · réflexion T=1", GLM, "réflexion",
+                       "reasoning_effort=high, T=1, top_p 0.95, 16 384 tokens max", "818CF8"),
+    "minimax-fast": ("MiniMax-M3.1 · rapide", MINIMAX, "rapide", "reasoning_effort=low, T=0, 16 384 tokens max", "0891B2"),
+    "minimax-think": ("MiniMax-M3.1 · réflexion", MINIMAX, "réflexion",
+                      "reasoning_effort=high, T=0.6, 16 384 tokens max", "155E75"),
 }
 CAUSES = [("tronquee", "Réponse tronquée (budget tokens)", "C2410C"),
           ("rien", "Rien signalé sur le fichier", "7C3AED"),
@@ -265,7 +277,7 @@ def build(data, out, bench_tok):
     cas.freeze_panes = "C5"
 
     # --- Synthèse
-    title(syn, "Éval cyber WS300 : Qwen3.8-Flash-Next, Qwen3.8-27B, Inkling 2 Mini, Primus 70B et GLM-5.3-Flash (revue de code)",
+    title(syn, "Éval cyber WS300 : Qwen3.8-Flash-Next, Qwen3.8-27B, Inkling 2 Mini, Primus 70B, GLM-5.3-Flash et DeepSeek-V4-Flash (revue de code)",
           f"Médiane de 3 runs. {n_cases} vulnérabilités de référence (vérité terrain Themis, complétée après relecture) sur 5 applis "
           "volontairement vulnérables, notées par le scoreur Themis.")
     hdr = ["Configuration", "Modèle", "Mode", "Réglages", "Recall médian", "Recall min", "Recall max",
@@ -448,14 +460,15 @@ def build(data, out, bench_tok):
               (Q27, "Qwen 27B\n27B, dense", "qwen27b-fast"),
               (INK, "Inkling\n26,4B total, 3,4B actifs", "inkling-fast"),
               (PRIMUS, "Primus 70B\n70B, dense", "primus-fast"),
-              (GLM, "GLM-5.3-Flash\n313B total, 17B actifs", "glm53-fast")]
+              (GLM, "GLM-5.3-Flash\n313B total, 17B actifs", "glm53-fast"),
+              (DS4, "DeepSeek-V4-Flash\n284B total, 14B actifs", "ds4-fast")]
     y0 = 126
     gra.cell(y0 - 1, 1, "Débit bench.py sur la WS300 (ws300.csv)").font = Font(name=FONT, size=11, bold=True,
                                                                                  color="1F3864")
     header(gra, y0, ["Modèle", "1 utilisateur (tok/s)", "Débit max (tok/s)"])
     body(gra, [[lbl, *bench_tok[m]] for m, lbl, _ in models], y0 + 1, [None, "#,##0", "#,##0"])
     for col, ttl, anchor in ((2, "Débit de sortie, 1 utilisateur (chat_court)", "A133"),
-                             (3, "Débit de sortie max (toutes charges, jusqu'à 128 utilisateurs)", "K133")):
+                             (3, "Débit de sortie max (toutes charges, jusqu'à 128 utilisateurs)", "O133")):
         ch = BarChart()
         ch.type, ch.gapWidth = "col", 60
         ch.add_data(Reference(gra, min_col=col, min_row=y0, max_row=y0 + len(models)), titles_from_data=True)
@@ -463,7 +476,7 @@ def build(data, out, bench_tok):
         colored_points(ch.series[0], [ARMS[t][4] for _, _, t in models])
         labels(ch.series[0], "#,##0")
         ch.legend = None
-        chart(ch, ttl, None, "tokens/s")
+        chart(ch, ttl, None, "tokens/s", w=24, h=10)
         ch.y_axis.numFmt, ch.y_axis.scaling.min = "#,##0", 0
         gra.add_chart(ch, anchor)
 

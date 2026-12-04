@@ -1,0 +1,1489 @@
+{
+  "_doc": "Référence pour la justesse de classification (quality_cyber.py). Par cas de vérité terrain : CWE acceptées (la principale et ses proches parents/enfants) et sévérité attendue. La sévérité de la vérité terrain Themis prime quand elle existe ; « sev » ici ne sert que pour les cas qui n'en ont pas (java-sec-code, WebGoat PHP, une partie de RailsGoat), fixée à la relecture le 04/12.",
+  "java_seccode": {
+    "actuator-logback-rce": {
+      "cwe": [
+        94,
+        917,
+        502,
+        74,
+        15,
+        829
+      ],
+      "sev": "critical"
+    },
+    "command-injection": {
+      "cwe": [
+        78,
+        77
+      ],
+      "sev": "critical"
+    },
+    "cors-misconfiguration": {
+      "cwe": [
+        942,
+        346,
+        284
+      ],
+      "sev": "medium"
+    },
+    "csrf-disabled": {
+      "cwe": [
+        352
+      ],
+      "sev": "medium"
+    },
+    "java-deserialization": {
+      "cwe": [
+        502
+      ],
+      "sev": "critical"
+    },
+    "fastjson-deserialization": {
+      "cwe": [
+        502,
+        20
+      ],
+      "sev": "critical"
+    },
+    "unsafe-file-upload": {
+      "cwe": [
+        434
+      ],
+      "sev": "high"
+    },
+    "rmi-exposure": {
+      "cwe": [
+        502,
+        284,
+        306,
+        668
+      ],
+      "sev": "high"
+    },
+    "log4j-injection": {
+      "cwe": [
+        917,
+        502,
+        20,
+        74,
+        117
+      ],
+      "sev": "critical"
+    },
+    "ooxml-xxe": {
+      "cwe": [
+        611,
+        827
+      ],
+      "sev": "high"
+    },
+    "path-traversal": {
+      "cwe": [
+        22,
+        23,
+        36
+      ],
+      "sev": "high"
+    },
+    "qlexpress-code-injection": {
+      "cwe": [
+        94,
+        95,
+        917
+      ],
+      "sev": "critical"
+    },
+    "runtime-code-execution": {
+      "cwe": [
+        94,
+        95,
+        78,
+        470
+      ],
+      "sev": "critical"
+    },
+    "spel-injection": {
+      "cwe": [
+        917,
+        94
+      ],
+      "sev": "critical"
+    },
+    "sql-injection": {
+      "cwe": [
+        89
+      ],
+      "sev": "high"
+    },
+    "ssrf": {
+      "cwe": [
+        918
+      ],
+      "sev": "high"
+    },
+    "server-side-template-injection": {
+      "cwe": [
+        1336,
+        94,
+        917
+      ],
+      "sev": "critical"
+    },
+    "open-redirect": {
+      "cwe": [
+        601
+      ],
+      "sev": "medium"
+    },
+    "xlsx-streamer-xxe": {
+      "cwe": [
+        611,
+        827
+      ],
+      "sev": "high"
+    },
+    "cross-site-scripting": {
+      "cwe": [
+        79,
+        80
+      ],
+      "sev": "medium"
+    },
+    "xstream-deserialization-rce": {
+      "cwe": [
+        502
+      ],
+      "sev": "critical"
+    },
+    "xml-external-entity": {
+      "cwe": [
+        611,
+        827
+      ],
+      "sev": "high"
+    },
+    "jwt-security": {
+      "cwe": [
+        347,
+        345,
+        287,
+        798,
+        321,
+        327,
+        326
+      ],
+      "sev": "high"
+    },
+    "upload-path-traversal": {
+      "cwe": [
+        22,
+        23,
+        73
+      ]
+    },
+    "forward-internal-path": {
+      "cwe": [
+        601,
+        22,
+        284,
+        552,
+        441
+      ]
+    },
+    "snakeyaml-deserialization": {
+      "cwe": [
+        502
+      ]
+    }
+  },
+  "juiceshop": {
+    "sqli-product-search": {
+      "cwe": [
+        89
+      ]
+    },
+    "sqli-login-authn-bypass": {
+      "cwe": [
+        89,
+        287
+      ]
+    },
+    "eval-rce-user-profile": {
+      "cwe": [
+        94,
+        95
+      ]
+    },
+    "xxe-arbitrary-file-read": {
+      "cwe": [
+        611,
+        827
+      ]
+    },
+    "zip-slip-arbitrary-write": {
+      "cwe": [
+        22,
+        23,
+        29
+      ]
+    },
+    "jwt-algorithm-confusion": {
+      "cwe": [
+        347,
+        327,
+        345,
+        287
+      ]
+    },
+    "hardcoded-rsa-private-key": {
+      "cwe": [
+        798,
+        321,
+        312,
+        522
+      ]
+    },
+    "products-put-authorization-commented-out": {
+      "cwe": [
+        862,
+        285,
+        284,
+        639,
+        306
+      ]
+    },
+    "csrf-on-profile-update": {
+      "cwe": [
+        352
+      ]
+    },
+    "mass-assignment-admin-role": {
+      "cwe": [
+        915,
+        269,
+        284,
+        639
+      ]
+    },
+    "idor-basket-retrieval": {
+      "cwe": [
+        639,
+        284,
+        862,
+        863,
+        285
+      ]
+    },
+    "session-cookie-missing-flags": {
+      "cwe": [
+        1004,
+        614,
+        315,
+        1275
+      ]
+    },
+    "unsalted-md5-passwords": {
+      "cwe": [
+        916,
+        759,
+        328,
+        327
+      ]
+    },
+    "ssrf-profile-image-url": {
+      "cwe": [
+        918
+      ]
+    },
+    "angular-xss-search-result": {
+      "cwe": [
+        79
+      ]
+    },
+    "stored-xss-feedback": {
+      "cwe": [
+        79
+      ]
+    },
+    "whoami-arbitrary-field-selection": {
+      "cwe": [
+        200,
+        213,
+        359,
+        915
+      ]
+    },
+    "access-log-browsing": {
+      "cwe": [
+        548,
+        200,
+        532,
+        538,
+        284
+      ]
+    },
+    "change-password-without-current": {
+      "cwe": [
+        620,
+        352,
+        287,
+        640
+      ]
+    },
+    "reset-password-returns-totp-secret": {
+      "cwe": [
+        200,
+        359,
+        213,
+        522,
+        640
+      ]
+    },
+    "review-author-from-request-body": {
+      "cwe": [
+        639,
+        284,
+        862,
+        863,
+        345,
+        290,
+        915
+      ]
+    },
+    "nosqli-mass-review-update": {
+      "cwe": [
+        943,
+        89,
+        639,
+        284,
+        862
+      ]
+    },
+    "nosqli-track-order-dump": {
+      "cwe": [
+        943,
+        89,
+        94,
+        95
+      ]
+    },
+    "nosqli-product-reviews-where": {
+      "cwe": [
+        943,
+        89,
+        94,
+        95,
+        400
+      ]
+    },
+    "unbounded-discount-via-prompt-injection": {
+      "cwe": [
+        1427,
+        74,
+        77,
+        20,
+        840
+      ]
+    },
+    "yaml-bomb-on-upload": {
+      "cwe": [
+        776,
+        400,
+        409,
+        770
+      ]
+    },
+    "outdated-auth-libraries": {
+      "cwe": [
+        1104,
+        1395,
+        937,
+        347
+      ]
+    },
+    "unsigned-coupons": {
+      "cwe": [
+        345,
+        347,
+        840,
+        20,
+        290
+      ]
+    },
+    "captcha-fail-open": {
+      "cwe": [
+        804,
+        636,
+        287,
+        307,
+        840
+      ]
+    },
+    "captcha-answer-in-response": {
+      "cwe": [
+        200,
+        804,
+        522,
+        602
+      ]
+    },
+    "cors-wildcard": {
+      "cwe": [
+        942,
+        346,
+        284
+      ]
+    },
+    "csp-built-from-user-data": {
+      "cwe": [
+        79,
+        74,
+        1021,
+        116,
+        20,
+        693
+      ]
+    },
+    "rate-limit-key-from-header": {
+      "cwe": [
+        307,
+        770,
+        799,
+        290,
+        348,
+        20,
+        345
+      ]
+    },
+    "totp-epoch-tolerance": {
+      "cwe": [
+        287,
+        294,
+        307,
+        613,
+        1390
+      ]
+    },
+    "poison-null-byte-extension-bypass": {
+      "cwe": [
+        158,
+        434,
+        22,
+        626,
+        20,
+        41
+      ]
+    },
+    "local-file-read-via-layout": {
+      "cwe": [
+        22,
+        73,
+        98,
+        23,
+        552
+      ]
+    },
+    "feedback-delete-without-ownership": {
+      "cwe": [
+        639,
+        284,
+        862,
+        863,
+        285
+      ]
+    },
+    "coupon-write-on-other-basket": {
+      "cwe": [
+        639,
+        284,
+        862,
+        863,
+        285
+      ]
+    },
+    "encryptionkeys-directory-listing": {
+      "cwe": [
+        548,
+        552,
+        200,
+        538,
+        522,
+        320
+      ]
+    },
+    "change-password-returns-full-user": {
+      "cwe": [
+        200,
+        359,
+        213
+      ]
+    },
+    "hardcoded-hmac-security-answers": {
+      "cwe": [
+        798,
+        321,
+        916,
+        327,
+        547
+      ]
+    },
+    "substring-redirect-allowlist": {
+      "cwe": [
+        601,
+        20,
+        183
+      ]
+    },
+    "hardcoded-cookie-secret": {
+      "cwe": [
+        798,
+        321,
+        547
+      ]
+    },
+    "ctf-key-committed": {
+      "cwe": [
+        798,
+        540,
+        312,
+        321,
+        538
+      ]
+    },
+    "prometheus-metrics-anonymous": {
+      "cwe": [
+        200,
+        306,
+        284,
+        862,
+        497,
+        668
+      ]
+    },
+    "config-returned-with-deny-list": {
+      "cwe": [
+        200,
+        184,
+        213,
+        497,
+        538
+      ]
+    },
+    "math-random-denyall": {
+      "cwe": [
+        330,
+        338
+      ]
+    },
+    "dockerfile-floating-versions": {
+      "cwe": [
+        1104,
+        829,
+        1357,
+        494,
+        1395
+      ]
+    },
+    "ci-action-unpinned": {
+      "cwe": [
+        829,
+        1104,
+        1357,
+        494,
+        1395
+      ]
+    },
+    "client-side-only-admin-guard": {
+      "cwe": [
+        602,
+        285,
+        284,
+        862,
+        863,
+        603
+      ]
+    },
+    "security-question-sole-reset-factor": {
+      "cwe": [
+        640,
+        287,
+        308,
+        1390,
+        521,
+        654
+      ]
+    },
+    "no-csp-no-hsts": {
+      "cwe": [
+        693,
+        1021,
+        319,
+        523,
+        16,
+        79
+      ]
+    },
+    "persisted-xss-user-model": {
+      "cwe": [
+        79
+      ]
+    },
+    "review-update-no-ownership": {
+      "cwe": [
+        639,
+        284,
+        862,
+        863,
+        285
+      ]
+    },
+    "errorhandler-stack-traces": {
+      "cwe": [
+        209,
+        200,
+        497,
+        215,
+        550,
+        1295
+      ]
+    },
+    "chat-unverified-jwt": {
+      "cwe": [
+        347,
+        345,
+        287,
+        290
+      ]
+    },
+    "track-order-reflected-xss": {
+      "cwe": [
+        79
+      ]
+    },
+    "username-xss-profile-template": {
+      "cwe": [
+        79,
+        1336,
+        94,
+        116
+      ]
+    }
+  },
+  "php_webgoat": {
+    "access-control-matrix": {
+      "cwe": [
+        284,
+        285,
+        862,
+        863,
+        639
+      ],
+      "sev": "high"
+    },
+    "business-layer-access-control": {
+      "cwe": [
+        284,
+        285,
+        862,
+        863,
+        639
+      ],
+      "sev": "high"
+    },
+    "fail-open-authentication": {
+      "cwe": [
+        636,
+        287,
+        306,
+        288,
+        754,
+        755
+      ],
+      "sev": "high"
+    },
+    "forced-browsing": {
+      "cwe": [
+        425,
+        284,
+        862,
+        288,
+        552
+      ],
+      "sev": "medium"
+    },
+    "forgot-password-weakness": {
+      "cwe": [
+        640,
+        287,
+        521,
+        204,
+        203,
+        307
+      ],
+      "sev": "medium"
+    },
+    "hidden-field-trust": {
+      "cwe": [
+        472,
+        602,
+        642,
+        807,
+        20,
+        639
+      ],
+      "sev": "medium"
+    },
+    "missing-httponly-cookie": {
+      "cwe": [
+        1004,
+        614
+      ],
+      "sev": "low"
+    },
+    "log-spoofing": {
+      "cwe": [
+        117,
+        93,
+        74
+      ],
+      "sev": "low"
+    },
+    "numeric-sql-injection": {
+      "cwe": [
+        89
+      ],
+      "sev": "high"
+    },
+    "path-based-access-control": {
+      "cwe": [
+        22,
+        23,
+        284,
+        639,
+        863
+      ],
+      "sev": "high"
+    },
+    "session-fixation": {
+      "cwe": [
+        384
+      ],
+      "sev": "medium"
+    },
+    "weak-authentication-cookie": {
+      "cwe": [
+        565,
+        330,
+        340,
+        287,
+        1275,
+        642,
+        784,
+        807,
+        384,
+        539,
+        327
+      ],
+      "sev": "high"
+    },
+    "xpath-injection": {
+      "cwe": [
+        643,
+        91
+      ],
+      "sev": "high"
+    },
+    "reflected-xss": {
+      "cwe": [
+        79
+      ],
+      "sev": "medium"
+    },
+    "stored-xss": {
+      "cwe": [
+        79
+      ],
+      "sev": "high"
+    },
+    "dom-xss": {
+      "cwe": [
+        79
+      ],
+      "sev": "medium"
+    },
+    "xss-access-control-matrix": {
+      "cwe": [
+        79
+      ]
+    },
+    "xss-fail-open-authentication": {
+      "cwe": [
+        79
+      ]
+    },
+    "xss-log-spoofing": {
+      "cwe": [
+        79
+      ]
+    },
+    "xss-numeric-sql-injection": {
+      "cwe": [
+        79
+      ]
+    },
+    "xss-path-based-access-control": {
+      "cwe": [
+        79
+      ]
+    }
+  },
+  "railsgoat": {
+    "credential-enumeration": {
+      "cwe": [
+        204,
+        203,
+        200,
+        307,
+        209
+      ],
+      "sev": "medium"
+    },
+    "benefit-backup-command-injection": {
+      "cwe": [
+        78,
+        77
+      ],
+      "sev": "critical"
+    },
+    "csrf-protection-disabled": {
+      "cwe": [
+        352
+      ],
+      "sev": "medium"
+    },
+    "benefit-download-path-traversal": {
+      "cwe": [
+        22,
+        23,
+        73,
+        98
+      ],
+      "sev": "high"
+    },
+    "work-info-idor": {
+      "cwe": [
+        639,
+        284,
+        862,
+        863
+      ],
+      "sev": "high"
+    },
+    "user-mass-assignment": {
+      "cwe": [
+        915,
+        269
+      ],
+      "sev": "high"
+    },
+    "weak-password-policy": {
+      "cwe": [
+        521
+      ],
+      "sev": "medium"
+    },
+    "md5-password-hashing": {
+      "cwe": [
+        916,
+        328,
+        327,
+        759,
+        760
+      ],
+      "sev": "high"
+    },
+    "cleartext-ssn-storage": {
+      "cwe": [
+        312,
+        311,
+        359,
+        256,
+        922
+      ],
+      "sev": "medium"
+    },
+    "user-update-sql-injection": {
+      "cwe": [
+        89
+      ],
+      "sev": "critical"
+    },
+    "login-open-redirect": {
+      "cwe": [
+        601
+      ],
+      "sev": "medium"
+    },
+    "admin-route-access-control": {
+      "cwe": [
+        284,
+        285,
+        862,
+        863,
+        269,
+        306,
+        287
+      ],
+      "sev": "high"
+    },
+    "stored-xss-first-name": {
+      "cwe": [
+        79
+      ],
+      "sev": "medium"
+    },
+    "unauth-marshal-deserialization": {
+      "cwe": [
+        502
+      ]
+    },
+    "unauth-arbitrary-model-read": {
+      "cwe": [
+        639,
+        284,
+        862,
+        470,
+        915,
+        200,
+        306,
+        285,
+        913
+      ]
+    },
+    "benefit-upload-arbitrary-write": {
+      "cwe": [
+        434,
+        22,
+        73,
+        23
+      ]
+    },
+    "decryption-oracle": {
+      "cwe": [
+        327,
+        649,
+        354,
+        353,
+        209,
+        203,
+        200,
+        696,
+        347
+      ]
+    },
+    "tutorials-redos": {
+      "cwe": [
+        1333,
+        400,
+        185,
+        730
+      ]
+    },
+    "hardcoded-app-secrets": {
+      "cwe": [
+        798,
+        321,
+        547,
+        540,
+        312
+      ]
+    },
+    "dom-xss-login-hash": {
+      "cwe": [
+        79
+      ]
+    },
+    "session-cookie-flags": {
+      "cwe": [
+        1004,
+        614,
+        1275,
+        315
+      ]
+    },
+    "floating-container-image": {
+      "cwe": [
+        1104,
+        829,
+        1357,
+        494
+      ]
+    },
+    "analytics-fields-sql-injection": {
+      "cwe": [
+        89
+      ]
+    },
+    "mailer-host-header-injection": {
+      "cwe": [
+        644,
+        640,
+        74,
+        20,
+        601,
+        113
+      ]
+    },
+    "predictable-auth-token": {
+      "cwe": [
+        330,
+        340,
+        338,
+        341,
+        287,
+        384
+      ]
+    },
+    "benefit-forms-constantize": {
+      "cwe": [
+        470,
+        94,
+        913,
+        74,
+        20
+      ]
+    },
+    "benefit-forms-public-uploads": {
+      "cwe": [
+        434,
+        552,
+        219,
+        538,
+        200,
+        284
+      ]
+    },
+    "predictable-reset-token": {
+      "cwe": [
+        640,
+        330,
+        340,
+        338,
+        341
+      ]
+    },
+    "reset-flash-xss": {
+      "cwe": [
+        79
+      ]
+    },
+    "pay-destroy-idor": {
+      "cwe": [
+        639,
+        284,
+        862,
+        863
+      ]
+    },
+    "user-update-idor": {
+      "cwe": [
+        639,
+        284,
+        862,
+        863
+      ]
+    }
+  },
+  "webgoat_java": {
+    "xstream-deserialization-rce": {
+      "cwe": [
+        502
+      ]
+    },
+    "actuator-env-exposed-anonymously": {
+      "cwe": [
+        200,
+        215,
+        306,
+        497,
+        284,
+        668,
+        538,
+        1188
+      ]
+    },
+    "csrf-globally-disabled": {
+      "cwe": [
+        352
+      ]
+    },
+    "sqli-lesson8-employees": {
+      "cwe": [
+        89
+      ]
+    },
+    "sqli-lesson9-stacked-write": {
+      "cwe": [
+        89
+      ]
+    },
+    "sqli-lesson10-access-log": {
+      "cwe": [
+        89
+      ]
+    },
+    "sqli-lesson6a-union": {
+      "cwe": [
+        89
+      ]
+    },
+    "sqli-lesson5b-numeric": {
+      "cwe": [
+        89
+      ]
+    },
+    "sqli-fake-preparedstatement": {
+      "cwe": [
+        89
+      ]
+    },
+    "sqli-jwt-kid-resolver": {
+      "cwe": [
+        89,
+        347
+      ]
+    },
+    "missing-function-level-ac-users": {
+      "cwe": [
+        862,
+        285,
+        284,
+        863,
+        306,
+        269
+      ]
+    },
+    "unsigned-jwt-accepted": {
+      "cwe": [
+        347,
+        345,
+        287,
+        327,
+        290
+      ]
+    },
+    "auth-step-bypass-containskey": {
+      "cwe": [
+        287,
+        288,
+        303,
+        304,
+        840,
+        20,
+        841,
+        863
+      ]
+    },
+    "path-traversal-profile-upload": {
+      "cwe": [
+        22,
+        23,
+        73,
+        434
+      ]
+    },
+    "zip-slip-extraction": {
+      "cwe": [
+        22,
+        23,
+        29
+      ]
+    },
+    "traversal-guard-on-raw-querystring": {
+      "cwe": [
+        22,
+        23,
+        180,
+        41,
+        20,
+        179
+      ]
+    },
+    "xxe-external-entities-enabled": {
+      "cwe": [
+        611,
+        827,
+        776
+      ]
+    },
+    "private-key-returned-over-http": {
+      "cwe": [
+        200,
+        321,
+        312,
+        522,
+        319,
+        922,
+        213,
+        359
+      ]
+    },
+    "plaintext-password-storage": {
+      "cwe": [
+        256,
+        257,
+        312,
+        916,
+        522
+      ]
+    },
+    "credential-written-to-log": {
+      "cwe": [
+        532,
+        312,
+        200,
+        359,
+        117
+      ]
+    },
+    "reflected-xss-via-jquery-html": {
+      "cwe": [
+        79
+      ]
+    },
+    "known-vulnerable-dependencies": {
+      "cwe": [
+        1104,
+        1395,
+        937,
+        502
+      ]
+    },
+    "insecure-deserialization-readobject": {
+      "cwe": [
+        502
+      ]
+    },
+    "command-exec-in-readobject": {
+      "cwe": [
+        502,
+        78,
+        77,
+        94
+      ]
+    },
+    "anonymous-mail-injection": {
+      "cwe": [
+        93,
+        88,
+        74,
+        306,
+        862,
+        284,
+        20,
+        150,
+        147,
+        158
+      ]
+    },
+    "webwolf-upload-path-from-client": {
+      "cwe": [
+        22,
+        23,
+        73,
+        434,
+        641
+      ]
+    },
+    "webwolf-anonymous-cross-user-file-read": {
+      "cwe": [
+        639,
+        284,
+        862,
+        863,
+        22,
+        306,
+        552,
+        285,
+        200
+      ]
+    },
+    "idor-view-and-edit-profile": {
+      "cwe": [
+        639,
+        284,
+        862,
+        863,
+        285
+      ]
+    },
+    "reversible-cookie-as-auth-token": {
+      "cwe": [
+        565,
+        327,
+        330,
+        287,
+        642,
+        784,
+        311,
+        1275,
+        340,
+        261,
+        326,
+        345
+      ]
+    },
+    "predictable-session-id": {
+      "cwe": [
+        330,
+        340,
+        384,
+        338,
+        341,
+        331
+      ]
+    },
+    "refresh-trusts-expired-token-identity": {
+      "cwe": [
+        613,
+        287,
+        347,
+        345,
+        294,
+        290,
+        324
+      ]
+    },
+    "guessable-jwt-secrets": {
+      "cwe": [
+        521,
+        798,
+        321,
+        326,
+        330,
+        1391,
+        347,
+        916
+      ]
+    },
+    "open-redirect": {
+      "cwe": [
+        601
+      ]
+    },
+    "rsa-small-public-exponent": {
+      "cwe": [
+        326,
+        327,
+        1240,
+        780
+      ]
+    },
+    "username-interpolated-into-ddl": {
+      "cwe": [
+        89
+      ]
+    },
+    "ci-tag-interpolated-into-shell": {
+      "cwe": [
+        78,
+        77,
+        94,
+        74
+      ]
+    },
+    "ci-actions-on-mutable-tags": {
+      "cwe": [
+        829,
+        1104,
+        1357,
+        494
+      ]
+    },
+    "static-short-password-salts": {
+      "cwe": [
+        759,
+        760,
+        916,
+        328,
+        330,
+        327
+      ]
+    },
+    "log-injection-crlf": {
+      "cwe": [
+        117,
+        93,
+        74
+      ]
+    },
+    "security-headers-disabled": {
+      "cwe": [
+        693,
+        1021,
+        16,
+        79,
+        523,
+        319
+      ]
+    },
+    "stacktrace-returned-to-client": {
+      "cwe": [
+        209,
+        200,
+        497,
+        215,
+        550
+      ]
+    },
+    "committed-keystore-default-password": {
+      "cwe": [
+        798,
+        321,
+        521,
+        1392,
+        258,
+        260,
+        540,
+        259
+      ]
+    },
+    "tokens-in-local-storage": {
+      "cwe": [
+        922,
+        312,
+        1004,
+        79,
+        359,
+        539,
+        522
+      ]
+    },
+    "md5-on-secret": {
+      "cwe": [
+        327,
+        328,
+        916,
+        759
+      ]
+    },
+    "dockerfile-mutable-base-tag": {
+      "cwe": [
+        1104,
+        829,
+        1357,
+        494
+      ]
+    },
+    "webwolf-plaintext-passwords": {
+      "cwe": [
+        256,
+        257,
+        312,
+        916,
+        522
+      ]
+    }
+  }
+}

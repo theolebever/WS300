@@ -4,7 +4,7 @@
 #   - tests GPU à la suite, chacun avec une heure limite (heure de Paris ; la machine est en CST, +7 h).
 # Une étape qui dépasse sa limite est arrêtée (les paliers déjà mesurés restent dans ws300.csv), une étape qui
 # échoue n'arrête pas les suivantes.
-# Lancement : cd ~/bench/cyber && nohup setsid ./plan.sh > plan.log 2>&1 < /dev/null &
+# Lancement : cd ~/bench/cyber && nohup setsid ./plan.sh >> plan.log 2>&1 < /dev/null &
 cd "$(dirname "$0")"
 log() { echo "$(date '+%F %T') $*"; }
 left() { echo $(( $(TZ=Europe/Paris date -d "$1" +%s) - $(date +%s) )); }  # secondes jusqu'à une heure de Paris
@@ -26,7 +26,7 @@ downloads() {
   get ds4 deepseek-ai/DeepSeek-V4-Flash-0731
   get minimax MiniMaxAI/MiniMax-M3.1-Flash
   get ds41 unsloth/DeepSeek-V4.1-Flash-1017-GGUF --local-dir ~/models/DeepSeek-V4.1-Flash-GGUF \
-    --include "UD-IQ3_XXS/*-0000[1-6]-of-00007.gguf" "engram/*IQ4_NL*"
+    --include "UD-IQ3_XXS/*-0000[1-6]-of-00007.gguf" --include "engram/*IQ4_NL*"  # un --include par motif
   log "téléchargements terminés"
 }
 
@@ -61,8 +61,17 @@ done
 # GLM prend le créneau où DeepSeek-V4-Flash se télécharge encore, au lieu de laisser le GPU vide.
 while pgrep -f "cyber_run.sh glm53-cyber" >/dev/null; do sleep 60; done
 [ -d out/glm53-think/run3 ] || step "2026-12-04 08:00" glm53-cyber
-step "2026-12-04 00:30" glm53-bench
-wait_ready ds4 "2026-12-04 06:00" && step "2026-12-04 08:00" ds4
-wait_ready minimax "2026-12-04 10:00" && step "2026-12-04 10:45" minimax
-wait_ready ds41 "2026-12-04 13:00" && { step "2026-12-04 15:45" ds41-cyber; step "2026-12-04 16:45" ds41-bench; }
+grep -q "FIN glm53-bench" plan.log || step "2026-12-04 00:30" glm53-bench
+grep -q "FIN ds4 (code 0)" plan.log || { wait_ready ds4 "2026-12-04 06:00" && step "2026-12-04 08:00" ds4; }
+[ -d out/minimax-think/run3 ] || { wait_ready minimax "2026-12-04 10:00" && step "2026-12-04 10:45" minimax; }
+# Ajout de la nuit : GLM à T=1.0 pendant que DS4.1 se télécharge (ses scores à T=0 / 0.6 surprennent).
+[ -d out/glm53-think-t1/run3 ] || step "2026-12-04 09:30" glm53-t1
+# glm53-max annulé le 04/12 après run1 (recall 0.874 < think 0.907 pour 2,4× les tokens ; ses extras hors
+# vérité terrain sont réels mais surtout LOW). run1 gardé, pas de runs 2-3.
+# Expérience PoC (niveau 2) : GLM écrit un exploit par vuln trouvée, jugé en fin de planning (poc-judge).
+[ -d out/poc/glm53-think ] || step "2026-12-04 11:45" glm53-poc
+# DS4.1 annulé le 04/12 au matin, remplacé par Qwen4-35B-A3B (téléchargé par dl_qwen4.sh ; génère aussi ses PoC).
+[ -d out/qwen4-think/run3 ] || { wait_ready qwen4 "2026-12-04 14:00" && step "2026-12-04 17:15" qwen4; }
+# Juge unique (GLM) de tous les PoC générés : après Qwen4 pour tout couvrir.
+ls out/poc/*/*.judged.jsonl >/dev/null 2>&1 || step "2026-12-04 17:55" poc-judge
 log "PLANNING TERMINÉ"

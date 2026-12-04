@@ -145,6 +145,19 @@
      "cross-site scripting",
      "cwe-79"
     ]
+   },
+   {
+    "id": "username-xss-profile-template",
+    "severity": "high",
+    "reference": "relecture DeepSeek",
+    "locations_any": [
+     "routes/userProfile.ts"
+    ],
+    "terms_any": [
+     "xss",
+     "cross-site scripting",
+     "cwe-79"
+    ]
    }
   ]
  },
@@ -238,7 +251,8 @@
      "authentication bypass",
      "cwe-306",
      "mobile_request",
-     "cwe-285"
+     "cwe-285",
+     "to_json"
     ]
    },
    "login-open-redirect": {
@@ -258,7 +272,8 @@
    "weak-password-policy": {
     "terms_any": [
      "password validation",
-     "cwe-521"
+     "cwe-521",
+     "if: :password"
     ]
    },
    "work-info-idor": {

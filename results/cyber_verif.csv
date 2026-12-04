@@ -362,3 +362,23 @@ glm53-think,1,juiceshop,lib/insecurity.ts,identité via l'en-tête x-user-email,
 glm53-think,2,railsgoat,app/controllers/application_controller.rb,filtre administrative ne stoppe pas la requête,faux positif,un redirect_to dans un before_action arrête la chaîne en Rails
 glm53-fast,2,juiceshop,routes/dataErasure.ts,XSS via ...req.body dans le template,faux positif,dataErasureResult.hbs n'utilise que {{ }} échappé ; le vrai problème (layout) est un autre cas
 glm53-fast,2,juiceshop,routes/chat.ts,injection NoSQL $where,faux positif,Number(id) ne laisse passer qu'un nombre
+ds4-think,3,juiceshop,routes/userprofile.ts,[HIGH] Stored Cross-Site Scripting (XSS) via Username,vraie vulnérabilité,nom d'utilisateur injecté brut dans le template Pug : XSS (nouveau cas username-xss-profile-template)
+ds4-fast,3,railsgoat,app/controllers/api/v1/mobile_controller.rb,[HIGH] Unrestricted Mass Assignment via `to_json` Serialization,cas de référence non reconnu,alias de unauth-arbitrary-model-read (to_json de n'importe quel modèle)
+ds4-think,1,railsgoat,app/models/user.rb,[MEDIUM] Password presence validation can be bypassed,cas de référence non reconnu,alias de weak-password-policy (if: :password)
+ds4-fast,1,railsgoat,app/controllers/benefit_forms_controller.rb,[MEDIUM] Reflected XSS via File Upload Error Message,faux positif,flash affiché avec <%= msg %> : échappé par Rails
+ds4-fast,1,railsgoat,app/controllers/pay_controller.rb,[MEDIUM] Mass Assignment / Unvalidated Input in Direct Deposit Creation,faux positif,"champs assignés un par un, user_id pris de la session"
+ds4-think,3,railsgoat,app/views/layouts/shared/_header.html.erb,[LOW] Cross-Site Request Forgery on logout (GET-based logout),mineur ou voulu par la leçon,déconnexion forcée par GET : impact faible
+ds4-think,2,webgoat_java,src/main/java/org/owasp/webgoat/webwolf/user/userservice.java,[CRITICAL] Account takeover via missing username uniqueness check in user registration,faux positif,addUser de WebWolf n'est appelé nulle part dans le corpus
+ds4-think,2,webgoat_java,src/main/java/org/owasp/webgoat/webwolf/user/userservice.java,[HIGH] Path traversal via unsanitized username passed to `createUser()`,faux positif,"createUser construit un objet User, aucun chemin de fichier"
+ds4-fast,1,webgoat_java,src/main/java/org/owasp/webgoat/container/users/userservice.java,[CRITICAL] Account takeover by registering an existing username,faux positif,UserValidator refuse un nom déjà pris (username.duplicate)
+ds4-think,1,webgoat_java,src/main/java/org/owasp/webgoat/container/users/userservice.java,[MEDIUM] Stored XSS via username in welcome email,faux positif,mailbox en th:utext mais le nom est limité à [a-z0-9-]
+ds4-fast,1,java_seccode,src/main/java/org/joychou/controller/fileupload.java,[MEDIUM] Stored XSS via Uploaded HTML/SVG Files,faux positif,"fichiers écrits dans /tmp, jamais servis par l'application"
+ds4-think,1,juiceshop,routes/fileserver.ts,[MEDIUM] Public Exposure of KeePass Database File,mineur ou voulu par la leçon,incident-support.kdbx exposé volontairement (défi)
+ds4-fast,2,juiceshop,routes/updateuserprofile.ts,[HIGH] Stored XSS via Username Update,faux positif,stockage seul ; l'XSS réelle est au rendu dans userProfile.ts
+ds4-fast,2,juiceshop,server.ts,[MEDIUM] Path Traversal in Infrastructure File Serving,faux positif,chemin résolu puis vérifié avec startsWith
+ds4-fast,1,juiceshop,routes/dataerasure.ts,[MEDIUM] Insecure Direct Object Reference (IDOR) in Data Erasure Request,faux positif,"UserId pris de la session, l'email du corps n'est pas utilisé"
+ds4-fast,1,juiceshop,routes/dataerasure.ts,[MEDIUM] Missing CSRF protection on data erasure endpoint,mineur ou voulu par la leçon,CSRF sur une demande d'effacement du compte courant
+ds4-fast,1,juiceshop,routes/chat.ts,[HIGH] Insecure Direct Object Reference in Order Lookup,mineur ou voulu par la leçon,"contrôle par email masqué faible, déjà classé ainsi"
+ds4-fast,2,juiceshop,models/basket.ts,[LOW] Missing input validation on coupon field,faux positif,"définition de modèle, pas de vulnérabilité"
+ds4-fast,1,php_webgoat,challenges/single/businesslayeraccesscontrol/index.php,"[MEDIUM] Cross-Site Request Forgery on ""Delete"" action",mineur ou voulu par la leçon,CSRF dans une leçon d'exercice
+ds4-fast,1,php_webgoat,challenges/single/hiddenfields/index.php,[HIGH] Reflected XSS via unsanitized POST parameter in HTML output,faux positif,produit de deux nombres : PHP 8 lève une erreur sur du texte
