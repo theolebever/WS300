@@ -1,5 +1,5 @@
 """Note les rapports de cyber_eval.py avec le scoreur du bench Themis (app.code.benchmark, non modifié)
-et écrit cyber_results.xlsx (Synthèse, Graphiques, Runs, Par corpus, Causes des ratés, Cas).
+et écrit cyber_results.xlsx (résultats mesurés et projection vLLM séparée).
 La vérité terrain Themis est complétée par gt_extra.json (relecture manuelle des findings non appariés).
 
     ..\\Themis\\.venv\\Scripts\\python cyber\\score_cyber.py     # cyber/out -> results/cyber_results.xlsx
@@ -226,6 +226,53 @@ def colored_points(series, colors):
         pt.graphicalProperties.solidFill = c
         pt.graphicalProperties.line.solidFill = c
         series.dPt.append(pt)
+
+
+def add_projection(wb):
+    ws = wb.create_sheet("Projection GLM vLLM")
+    title(ws, "GLM-5.3-Flash avec vLLM sur WS300",
+          "Projection non mesurée sur cette WS300. Les références GB300 proviennent d'un autre testeur.")
+    ws["A4"] = "Comparaison des performances"
+    ws["A4"].font = Font(name=FONT, size=11, bold=True, color="1F3864")
+    header(ws, 5, ["Mesure", "GGUF WS300 mesuré", "vLLM WS300 min estimé", "vLLM WS300 max estimé",
+                   "GB300 tiers mesuré", "Qwen4 WS300 mesuré", "Unité", "Lecture"], 48)
+    with open(HERE.parent / "results/glm53_vllm_projection.csv", encoding="utf-8", newline="") as fh:
+        rows = list(csv.DictReader(fh))
+    values = [[r["metric"], *[float(r[k]) if r[k] else None for k in
+              ("gguf_ws300_mesure", "vllm_ws300_min_estime", "vllm_ws300_max_estime",
+               "gb300_tiers_mesure", "qwen4_ws300_mesure")], r["unite"], r["precision"]] for r in rows]
+    body(ws, values, 6, [None, "#,##0.0", "#,##0.0", "#,##0.0", "#,##0.0", "#,##0.0"])
+    for c in ws[8][1:6]:
+        c.number_format = "0.000"
+    for c in ws[13][1:6]:
+        c.number_format = "0.0%"
+    ws["A15"] = "Mesures publiques sur une autre GB300"
+    ws["A15"].font = Font(name=FONT, size=11, bold=True, color="1F3864")
+    header(ws, 16, ["Checkpoint", "Décodage, 1 utilisateur", "Agrégé, 32 utilisateurs",
+                    "Pic agrégé", "Source", "Réserve"], 42)
+    with open(HERE.parent / "results/glm53_vllm_public.csv", encoding="utf-8", newline="") as fh:
+        public = list(csv.DictReader(fh))
+    body(ws, [[r["checkpoint"], float(r["decode_1_tok_s"]), float(r["decode_32_tok_s"]),
+               float(r["decode_peak_tok_s"]) if r["decode_peak_tok_s"] else None,
+               r["source_url"], r["precision"]] for r in public], 17,
+         [None, "#,##0.0", "#,##0", "#,##0"])
+    ws["A21"] = "Méthode et sources"
+    ws["A21"].font = Font(name=FONT, size=11, bold=True, color="1F3864")
+    for y, (label, detail) in enumerate([
+        ("Projection", "Fourchettes fournies dans la conversation du 04/12/2026 ; aucun run vLLM NVFP4 sur cette WS300."),
+        ("Durées", "Estimations fondées sur 128 000 tokens en réflexion et 57 000 en mode rapide."),
+        ("Qualité", "Le recall mesuré en GGUF ne prouve pas le recall sous NVFP4."),
+        ("Mesures locales", "results/ws300.csv et cyber/out/ws300-logs/"),
+        ("Qualité NVFP4 publique", "https://huggingface.co/nvidia/GLM-5.3-Flash-NVFP4"),
+    ], 22):
+        ws.cell(y, 1, label)
+        ws.cell(y, 2, detail)
+    widths(ws, {"A": 43, "B": 26, "C": 25, "D": 25, "E": 64, "F": 52, "G": 14, "H": 64})
+    for row in ws.iter_rows(min_row=6, max_row=13, min_col=8, max_col=8):
+        row[0].alignment = Alignment(wrap_text=True, vertical="center")
+    for y in list(range(6, 14)) + list(range(17, 20)):
+        ws.row_dimensions[y].height = 32
+    ws.freeze_panes = "B6"
 
 
 def build(data, out, bench_tok):
@@ -494,6 +541,7 @@ def build(data, out, bench_tok):
     widths(rel, {"A": 18, "B": 6, "C": 13, "D": 45, "E": 60, "F": 26, "G": 90})
     rel.freeze_panes = "A5"
 
+    add_projection(wb)
     wb.save(out)
     link_label_formats(out)
 

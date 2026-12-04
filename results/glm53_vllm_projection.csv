@@ -1,0 +1,9 @@
+metric,gguf_ws300_mesure,vllm_ws300_min_estime,vllm_ws300_max_estime,gb300_tiers_mesure,qwen4_ws300_mesure,unite,precision
+Décodage 1 utilisateur,85,150,300,145.9,495,tok/s,Checkpoint NVIDIA sans MTP pour la mesure tierce
+Débit agrégé maximal,264,1500,3500,2517,6004,tok/s,Le pic dépend de la concurrence et du cache KV
+Premier token prompt 8000 tokens,6.1,0.15,0.25,,0.068,s,TTFT vLLM projeté sans mesure tierce comparable
+Décodage par requête à 16 parallèles,11,80,130,,234,tok/s,Charge et réglages à vérifier sur WS300
+Durée run cyber réflexion,776,75,120,,95,s,Projection fondée sur 128000 tokens générés par run GLM
+Durée run cyber rapide,435,30,50,,23,s,Projection fondée sur 57000 tokens générés par run GLM
+Mémoire GPU occupée ou estimée,167,195,205,,,Go,Occupation GGUF et poids NVFP4 estimés non homogènes
+Recall cyber médian,0.918,,,,0.929,,Le recall NVFP4 sur les 182 cas reste à mesurer

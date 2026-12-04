@@ -12,7 +12,7 @@ plusieurs serveurs. Il évalue aussi la qualité d'analyse de code sécurité d'
 | `test_bench.py` | Teste le bench et l'export contre un faux serveur | Python |
 | `cyber/` | Éval cyber ; rapports bruts et logs dans `cyber/out/` | Python ; `../Themis/.venv` pour la note |
 | `ws300/` | Scripts de bench autonomes utilisés sur la WS300 le 30/11 | bash, Docker |
-| `results/` | Mesures (`ws300.csv`, `dgx.csv`, `results.csv`) et Excel (`results.xlsx`, `cyber_results.xlsx`) | |
+| `results/` | Mesures (`ws300.csv`, `dgx.csv`, `results.csv`), projections GLM vLLM dans deux CSV distincts, et Excel (`results.xlsx`, `cyber_results.xlsx`) | |
 | `docs/img/` | Graphiques de l'éval cyber | |
 
 ## 1. Lancer le serveur
@@ -140,7 +140,7 @@ recall par cas, la `precision_proxy` et le `quality_score`. La précision proxy 
 tombent sur un cas connu. Comme la vérité terrain n'est pas exhaustive, ce n'est pas un taux de faux positifs.
 
 `cyber/gt_extra.json` complète cette vérité terrain après relecture manuelle des findings non appariés
-(`results/cyber_verif.csv`) : 23 vraies vulnérabilités absentes de Themis, ce qui fait 181 cas, et des
+(`results/cyber_verif.csv`) : 24 vraies vulnérabilités absentes de Themis, ce qui fait 182 cas, et des
 emplacements ou mots-clés ajoutés à 16 cas que le scoreur ne reconnaissait pas. Tous les runs sont notés avec. `score_cyber.py` retire aussi
 les plages de lignes multiples (`fichier:42-46, 55-59`) que Themis laisse dans le chemin, ce qui faisait rater des
 findings appariables (surtout chez GLM).
@@ -169,15 +169,17 @@ Qwen, comme Themis en prod ; `reasoning_effort=none` pour Inkling, qui raisonne 
 Chaque run a sa propre graine (41 + numéro du run), pour que les 3 tirages à T>0 diffèrent. Flash-Next a été
 supprimé de la WS300 le 01/12/2026 : il faut le retélécharger avant les modes `all` et `budget`.
 
-`results/cyber_results.xlsx` contient une synthèse (recall, précision, tokens, débits pendant l'éval et débits de
-bench.py lus dans `results/ws300.csv`), les graphiques, puis le détail par run, par corpus, par cause de raté et
-par cas.
+`results/cyber_results.xlsx` contient une synthèse des runs exécutés (recall, précision, tokens, débits pendant
+l'éval et débits de bench.py lus dans `results/ws300.csv`), les graphiques, le détail par run, corpus et cas, puis
+un onglet distinct pour la projection GLM sous vLLM. Le générateur lit
+`results/glm53_vllm_projection.csv` et `results/glm53_vllm_public.csv` pour reconstruire cet onglet. Il ne crée
+aucun run NVFP4 fictif dans les onglets de résultats mesurés.
 
 ### Résultats sur la WS300
 
 ![Recall médian](docs/img/recall.png)
 
-GLM-5.3-Flash en réflexion fait le meilleur score : 92 % (91-92 % sur les 3 runs), sans aucune réponse tronquée.
+Parmi les configurations de ce classeur, GLM-5.3-Flash en réflexion atteint environ 92 % (91-92 % sur les 3 runs), sans réponse tronquée. Qwen4 n'est pas encore intégré à ce classement ; ses runs ne permettent donc pas de déduire de ce graphique un meilleur modèle global.
 Suivent Inkling à T=1.0, sa température recommandée (88 % en rapide comme en réflexion), puis Flash-Next rapide et
 GLM rapide (85 %). Les autres modes rapides sont entre 76 et 83 %, et la réflexion à T=0.6 fait moins bien
 (75-80 %).
@@ -218,6 +220,19 @@ Débits de sortie mesurés par bench.py sur la WS300 (`results/ws300.csv`). Seul
 BF16, sans spéculation). En débit max, Flash-Next atteint 9 800 tok/s, Inkling 9 000 et Qwen 27B 8 300, contre
 3 300 pour Primus. GLM-5.3-Flash, en GGUF sous llama.cpp, plafonne à 85 tok/s seul et 264 tok/s en
 charge (génération longue, 64 utilisateurs).
+
+### GLM-5.3-Flash NVFP4 sous vLLM : projection
+
+La WS300 n'a pas exécuté ce checkpoint sous vLLM. L'estimation transmise le 4 décembre 2026 donne
+**150 à 300 tok/s** pour un utilisateur, **1 500 à 3 500 tok/s** au pic et **75 à 120 s** pour un run cyber en
+réflexion, contre 85 tok/s, 264 tok/s et 776 s mesurés ici avec le GGUF sous llama.cpp. Ces fourchettes ne sont
+pas des mesures et le recall sous NVFP4 reste inconnu sur nos 182 cas.
+
+Un [test publié sur une autre GB300](https://petronellatech.com/ai/llm-benchmarks/models/glm-5-3-flash/)
+rapporte, pour le checkpoint NVIDIA NVFP4 sans MTP, 145,9 tok/s avec un utilisateur, 1 464 tok/s à 32 utilisateurs
+et un pic à 2 517 tok/s. Le matériel est proche, mais le protocole et le service diffèrent de notre bench. Les
+valeurs publiques et les hypothèses figurent dans les deux CSV cités plus haut et dans l'onglet
+`Projection GLM vLLM` du classeur. `results/ws300.csv` reste réservé aux essais réellement exécutés sur la WS300.
 
 ## Limites
 

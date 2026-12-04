@@ -1,0 +1,4 @@
+checkpoint,decode_1_tok_s,decode_32_tok_s,decode_peak_tok_s,source_url,precision
+NVIDIA KV FP8 sans MTP,145.9,1464,2517,https://petronellatech.com/ai/llm-benchmarks/models/glm-5-3-flash/,Mesure du 25 septembre 2026 sur une autre GB300
+RedHatAI KV BF16 sans MTP,144,1633,2579,https://petronellatech.com/ai/llm-benchmarks/models/glm-5-3-flash/,Autre quantification et cache KV
+RedHatAI MTP k=2,231,1760,,https://petronellatech.com/ai/llm-benchmarks/models/glm-5-3-flash/,Perte de qualité CMMC signalée par le testeur
