@@ -103,9 +103,9 @@ def gen(a, key):
 def judge(a, key):
     extra = json.loads(a.extra)
     for jl in sorted(Path("out/poc").glob("*/*.jsonl")):
-        if jl.name.endswith(".judged.jsonl"):
+        if ".judged" in jl.name:
             continue
-        out = jl.with_suffix(".judged.jsonl")
+        out = jl.with_suffix(f".{a.suffix}.jsonl")  # judged (juge GGUF), judged-nv (juge NVFP4)...
         if out.exists() and out.stat().st_mtime >= jl.stat().st_mtime:
             continue  # déjà jugé
         rows = [json.loads(l) for l in jl.read_text(encoding="utf-8").splitlines()]
@@ -131,6 +131,7 @@ def main():
     ap.add_argument("--tag", help="gen : sous-dossier out/poc/<tag>")
     ap.add_argument("--source", help="gen : run source, ex. out/glm53-think/run1")
     ap.add_argument("--judge", default="glm", help="judge : étiquette du modèle juge")
+    ap.add_argument("--suffix", default="judged", help="judge : fichiers <corpus>.<suffix>.jsonl (un par juge)")
     ap.add_argument("--extra", default="{}")
     ap.add_argument("--temperature", type=float, default=0.2)
     ap.add_argument("--max-tokens", type=int, default=1200)

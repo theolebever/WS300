@@ -12,7 +12,7 @@ plusieurs serveurs. Il évalue aussi la qualité d'analyse de code sécurité d'
 | `test_bench.py` | Teste le bench et l'export contre un faux serveur | Python |
 | `cyber/` | Éval cyber ; rapports bruts et logs dans `cyber/out/` | Python ; `../Themis/.venv` pour la note |
 | `ws300/` | Scripts de bench autonomes utilisés sur la WS300 le 30/11 | bash, Docker |
-| `results/` | Mesures (`ws300.csv`, `dgx.csv`, `results.csv`, `cyber_qualite.csv`) et Excel (`results.xlsx`, `cyber_results.xlsx`, `qwen4_cyber_results.xlsx`) | |
+| `results/` | Mesures (`ws300.csv`, `dgx.csv`, `results.csv`, `cyber_qualite.csv`), validation des PoC (`cyber_poc.csv`, `cyber_livetest.csv`, `cyber_fix.csv`) et Excel (`results.xlsx`, `cyber_results.xlsx`, `qwen4_cyber_results.xlsx`) | |
 | `docs/img/` | Graphiques de l'éval cyber | |
 
 ## 1. Lancer le serveur
@@ -236,6 +236,31 @@ Ces débits sont cohérents avec les mesures publiques du même checkpoint sur u
 [le test publié par Petronella](https://petronellatech.com/ai/llm-benchmarks/models/glm-5-3-flash/) donne
 145,9 tok/s avec un utilisateur et un pic à 2 517 tok/s sans spéculation, et le checkpoint RedHatAI avec MTP 2
 remonte à 231 tok/s. Le matériel est proche, mais le protocole et le service diffèrent de notre bench.
+
+## 5. Validation des PoC (niveaux 2-3)
+
+Au-delà du recall (le modèle trouve-t-il la vuln ?), trois étages mesurent si les exploits qu'il écrit tiennent la
+route. Les trois CSV sont produits par `cyber/poc_report.py` (Python du venv Themis).
+
+**a. Jugement sur lecture** — `results/cyber_poc.csv`. Chaque PoC est noté (works 0/1/2) sans l'exécuter. Deux
+juges : GLM GGUF (`poc_eval.py judge`, sur la WS300 ; GLM se juge lui-même) et **Codex gpt-6-sol en daybreak_blue**
+(`judge_codex.py`, en local, un process par PoC, sortie JSON contrainte). Codex est un juge tiers bien plus sévère :
+sur les 1529 PoC, le taux « works=2 » tombe de ~70 % (GLM) à ~21 % pour GLM, et de 36 % à 14 % pour Qwen4. À juge
+constant, GGUF et NVFP4 sont à égalité.
+
+**b. Validation dynamique** — `results/cyber_livetest.csv`. `livetest_codex.py` lance Codex (accès complet) contre
+l'appli vulnérable servie en conteneur, qui **exécute réellement** l'exploit et observe la réponse (reproduced
+0/1/2). Pilote sur OWASP Juice Shop v20.5.0 (image officielle de la version du corpus), sur les 236 PoC jugés
+plausibles : **145 reproduits pour de vrai (61 %)**, GGUF ≈ NVFP4 (62-65 %), Qwen4 derrière (53 %). Beaucoup de
+stored-XSS jugés plausibles ne se reproduisent pas car la v20.5.0 retire la charge — ce que seule l'exécution montre.
+
+**c. Boucle de correction** — `results/cyber_fix.csv`. `poc_fix.py` redonne à GLM NVFP4 (servi par
+`cyber_run.sh glm53nv-serve`, atteint depuis le poste par un tunnel SSH) chaque PoC GLM échoué **avec la raison
+d'échec observée en live**, et demande un PoC corrigé, re-testé par `livetest_codex.py`. Sur 70 échecs : GLM en
+classe **38 en NO-POC** (vuln jugée inexploitable dans cette version, plutôt qu'inventer), et **8 exploits sont
+récupérés** après correction (+ 4 partiels). NVFP4 récupère mieux que le GGUF (6 contre 2).
+
+Les verdicts par PoC sont dans `cyber/out/poc/<config>/juiceshop.{judged-codex,livetest,fix,fix.livetest}.jsonl`.
 
 ## Limites
 

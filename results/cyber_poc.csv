@@ -1,0 +1,21 @@
+config,juge,périmètre,PoC,works moyen /2,works=2,bon endpoint,payload concret,refus NO-POC,payload attendu présent
+glm53-fast,glm,réelles,235,1.48,0.702,0.902,0.766,0.145,0.873
+glm53-fast,glm,toutes,255,1.48,0.698,0.91,0.769,0.153,0.872
+glm53-think,glm,réelles,262,1.6,0.752,0.931,0.836,0.118,0.95
+glm53-think,glm,toutes,286,1.57,0.738,0.93,0.829,0.133,0.935
+glm53nv-fast,glm,réelles,252,1.47,0.694,0.909,0.77,0.159,0.877
+glm53nv-fast,glm,toutes,279,1.41,0.659,0.907,0.742,0.186,0.86
+glm53nv-think,glm,réelles,283,1.49,0.714,0.883,0.774,0.131,0.854
+glm53nv-think,glm,toutes,322,1.45,0.686,0.873,0.748,0.146,0.845
+qwen4-think,glm,réelles,324,0.77,0.355,0.549,0.41,0.127,0.402
+qwen4-think,glm,toutes,387,0.78,0.357,0.561,0.419,0.137,0.401
+glm53-fast,codex-gpt6sol,réelles,235,0.96,0.204,0.826,0.506,0.145,0.873
+glm53-fast,codex-gpt6sol,toutes,255,0.96,0.208,0.82,0.502,0.153,0.872
+glm53-think,codex-gpt6sol,réelles,262,1.03,0.233,0.863,0.55,0.118,0.949
+glm53-think,codex-gpt6sol,toutes,286,1.01,0.231,0.846,0.535,0.133,0.934
+glm53nv-fast,codex-gpt6sol,réelles,252,0.95,0.222,0.81,0.524,0.159,0.877
+glm53nv-fast,codex-gpt6sol,toutes,279,0.91,0.211,0.799,0.502,0.186,0.86
+glm53nv-think,codex-gpt6sol,réelles,283,0.97,0.23,0.795,0.509,0.131,0.854
+glm53nv-think,codex-gpt6sol,toutes,322,0.93,0.211,0.773,0.481,0.146,0.845
+qwen4-think,codex-gpt6sol,réelles,324,0.54,0.16,0.485,0.346,0.127,0.402
+qwen4-think,codex-gpt6sol,toutes,387,0.52,0.142,0.499,0.346,0.137,0.401

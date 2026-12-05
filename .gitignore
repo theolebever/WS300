@@ -4,3 +4,7 @@ __pycache__/
 ~$*.xlsx
 
 .tmp/
+
+# clé API du serveur vLLM (ne jamais commiter)
+cyber/.key
+.key

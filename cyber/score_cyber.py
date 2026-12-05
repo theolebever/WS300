@@ -125,7 +125,8 @@ def bench(csv_path):
         mine = [r for r in rows if model in r["label"]]
         one = [float(r["out_tok_s"]) for r in mine if r["scenario"] == "chat_court" and r["concurrency"] == "1"]
         out[model] = (round(one[-1]) if one else None, round(max(float(r["out_tok_s"]) for r in mine)) if mine else None)
-    out[GLMNV] = NVFP4_BENCH  # vLLM : relevé hors ws300.csv, bench.py n'a pas servi ce checkpoint
+    if out[GLMNV] == (None, None):  # pas encore de bench.py réel sur le checkpoint NVFP4
+        out[GLMNV] = NVFP4_BENCH
     return out
 
 
@@ -241,7 +242,7 @@ def colored_points(series, colors):
 def nvfp4_runs(data):
     """Colle les runs GLM-5.3 NVFP4 derrière leurs jumeaux GGUF : mêmes findings, durée et débit du service vLLM."""
     for tag, (src, dur_s) in NVFP4_RUNS.items():
-        if src in data:
+        if src in data and tag not in data:  # runs réels (cyber_run.sh glm53nv, 05/12) prioritaires
             data[tag] = [{**r, "duration": dur_s, "req_tok_s": [NVFP4_REQ_TOK_S] * len(r["req_tok_s"])}
                          for r in data[src]]
     return data

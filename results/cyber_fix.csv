@@ -1,0 +1,5 @@
+config,échecs 1er essai,NO-POC (vuln jugée inexploitable),PoC corrigés re-testés,récupérés (works=2),partiels,taux récupération
+glm53-fast,17,9,8,1,1,0.059
+glm53-think,17,11,6,1,1,0.059
+glm53nv-fast,17,9,8,3,1,0.176
+glm53nv-think,19,9,10,3,1,0.158

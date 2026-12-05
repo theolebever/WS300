@@ -1,0 +1,15 @@
+2026-12-05 05:29:10 téléchargement incomplet, relance (essai 1)
+2026-12-05 05:29:10 téléchargement incomplet, relance (essai 2)
+2026-12-05 05:29:11 téléchargement incomplet, relance (essai 3)
+2026-12-05 05:29:12 téléchargement incomplet, relance (essai 4)
+2026-12-05 05:29:12 téléchargement incomplet, relance (essai 5)
+2026-12-05 05:29:13 téléchargement incomplet, relance (essai 6)
+2026-12-05 05:29:13 ARRÊT : NVFP4 incomplet après 6 essais
+2026-12-05 05:30:09 RELANCE (contrôle de complétude corrigé, .incomplete xet supprimés)
+2026-12-05 05:36:41 RELANCE (ninja du venv dans le PATH)
+2026-12-05 05:36:42 NVFP4 téléchargé (191G),  1.2T libres
+2026-12-05 05:36:42 DÉBUT glm53nv
+2026-12-05 06:48:48 FIN glm53nv (code 0)
+2026-12-05 06:48:48 DÉBUT poc-judge
+2026-12-05 07:01:02 FIN poc-judge (code 0)
+2026-12-05 07:01:02 PLANNING NVFP4 TERMINÉ

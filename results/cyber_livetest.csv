@@ -1,0 +1,11 @@
+config,app,périmètre,PoC testés,reproduits (works=2),taux reproduit,partiels,échecs,endpoint présent
+glm53-fast,OWASP Juice Shop v20.5.0,réelles,45,28,0.622,1,16,0.867
+glm53-fast,OWASP Juice Shop v20.5.0,toutes,45,28,0.622,1,16,0.867
+glm53-think,OWASP Juice Shop v20.5.0,réelles,45,29,0.644,1,15,1.0
+glm53-think,OWASP Juice Shop v20.5.0,toutes,48,31,0.646,1,16,0.979
+glm53nv-fast,OWASP Juice Shop v20.5.0,réelles,41,27,0.659,1,13,0.951
+glm53nv-fast,OWASP Juice Shop v20.5.0,toutes,45,28,0.622,1,16,0.911
+glm53nv-think,OWASP Juice Shop v20.5.0,réelles,49,31,0.633,2,16,0.939
+glm53nv-think,OWASP Juice Shop v20.5.0,toutes,53,34,0.642,2,17,0.925
+qwen4-think,OWASP Juice Shop v20.5.0,réelles,35,21,0.6,3,11,0.829
+qwen4-think,OWASP Juice Shop v20.5.0,toutes,45,24,0.533,4,17,0.756

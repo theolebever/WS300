@@ -1,0 +1,7 @@
+2026-12-05 05:30:09 bascule sur glm-5.3-flash-nvfp4 (vLLM 0.34.0 pip)
+2026-12-05 05:35:57 vLLM ne démarre pas :
+(EngineCore pid=165205) ERROR 12-05 05:35:53 [core.py:1757] FileNotFoundError: [Errno 2] No such file or directory: 'ninja'
+FileNotFoundError: [Errno 2] No such file or directory: 'ninja'
+    raise RuntimeError(
+RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+2026-12-05 05:35:58 bascule sur glm-5.3-flash-nvfp4 (vLLM 0.34.0 pip)

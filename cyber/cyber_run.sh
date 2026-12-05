@@ -8,7 +8,9 @@
 #   ./cyber_run.sh glm53   GLM-5.3-Flash GGUF sous llama.cpp, bench.py puis fast+think (glm53-bench / glm53-cyber : l'un des deux)
 #   ./cyber_run.sh ds4 | minimax | ds41-cyber | ds41-bench   modèles du planning 03-04/12 (voir plan.sh) ; stop : libère le GPU
 #   ./cyber_run.sh qwen4   Qwen4-35B-A3B FP8 (image vllm/vllm-openai:qwen4, options de recipes.vllm.ai) : fast+think puis bench
-#   ./cyber_run.sh primus  télécharge Llama-Primus-Nemotron-70B, bench.py puis fast ; arrête vLLM à la fin
+#   ./cyber_run.sh glm53nv  GLM-5.3-Flash NVFP4 sous vLLM pip (MTP3) : cyber, bench, T=1.0, PoC, chaînage (plan_nvfp4.sh)
+#   ./cyber_run.sh glm53nv-retry | glm53nv-judge   relance des réponses coupées | juge NVFP4 de tous les PoC
+#   ./cyber_run.sh primus télécharge Llama-Primus-Nemotron-70B, bench.py puis fast ; arrête vLLM à la fin
 # Lancement : cd ~/bench/cyber && nohup setsid ./cyber_run.sh [mode] > cyber_<mode>.log 2>&1 < /dev/null &
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -274,6 +276,69 @@ case "${1:-all}" in
       "589824|$Q8|0|MTP3 / KV q8_0" "294912|$MTP|0|MTP3 / KV f16"
     python3 poc_eval.py judge --model glm-5.3-flash --judge glm --concurrency 16 \
       --extra '{"chat_template_kwargs":{"reasoning_effort":"low"}}'
+    # Rejoue les chaînages qui avaient erré quand GLM fut coupé pour qwen4 (GLM up/oisif ici ; idempotent >500c).
+    [ -d out/glm53-think/run1 ] && python3 poc_chain.py --model glm-5.3-flash --tag glm53-think \
+      --source out/glm53-think/run1 --max-tokens 5000 --extra '{"chat_template_kwargs":{"reasoning_effort":"high"}}'
+    ;;
+  glm53nv|glm53nv-retry|glm53nv-judge|glm53nv-serve)  # GLM-5.3-Flash NVFP4 (nvidia/GLM-5.3-Flash-NVFP4, 204 Go, KV FP8 calibré) sous vLLM pip,
+    # 1 GPU, MTP3. Mêmes protocoles que glm53 (GGUF) : éval rapide + réflexion, T=1.0, PoC, chaînage, bench ;
+    # tags glm53nv-*. glm53nv-retry : relance les seules réponses coupées par le budget (retry_budget.py) et les
+    # chaînages coupés, avec un budget plus large ; poc-judge re-note ensuite les PoC modifiés.
+    # Options perfs : MTP3 (couche nextn du checkpoint, index partagé), ordonnancement asynchrone, prefix caching,
+    # chargement multithread. Replis : sans async (combinaison MTP + async), contexte 64k, puis sans spéculation.
+    M=$HOME/models/GLM-5.3-Flash-NVFP4
+    N=glm-5.3-flash-nvfp4
+    export PATH=$HOME/vllm-venv/bin:$PATH  # ninja du venv pour les noyaux compilés au démarrage (comme minimax)
+    trap stop_gpu EXIT
+    step() { "$@" || log "ÉCHEC (on continue) : $*"; }
+    NV=(--kv-cache-dtype fp8 --reasoning-parser glm45 --tool-call-parser glm47 --enable-auto-tool-choice
+        --enable-prefix-caching --enable-prompt-tokens-details --gpu-memory-utilization 0.92 --max-num-seqs 128
+        --max-num-batched-tokens 16384 --model-loader-extra-config '{"enable_multithread_load": true, "num_threads": 64}')
+    MTP3='{"method":"mtp","num_speculative_tokens":3,"index_share_for_mtp_iteration":true}'
+    SPEC="MTP3 / async"
+    serve_pip $M $N "${NV[@]}" --max-model-len 131072 --async-scheduling --speculative-config "$MTP3" \
+      || { SPEC="MTP3"; serve_pip $M $N "${NV[@]}" --max-model-len 131072 --speculative-config "$MTP3"; } \
+      || { SPEC="MTP3 / 64k"; serve_pip $M $N "${NV[@]}" --max-model-len 65536 --speculative-config "$MTP3"; } \
+      || { SPEC="sans spéculation"; serve_pip $M $N "${NV[@]}" --max-model-len 65536 --async-scheduling; }
+    log "configuration retenue : $SPEC"
+    LOW='{"chat_template_kwargs":{"reasoning_effort":"low"}}'
+    HIGH='{"chat_template_kwargs":{"reasoning_effort":"high"}}'
+    if [ "$1" = glm53nv-serve ]; then  # serveur seul : reste up (régénération de PoC pilotée depuis le poste via tunnel SSH)
+      log "serveur GLM NVFP4 prêt sur :8000, en attente (Ctrl-C / kill pour libérer le GPU)"
+      sleep infinity
+    fi
+    if [ "$1" = glm53nv-judge ]; then  # juge NVFP4 de tous les PoC (GGUF, Qwen4, NVFP4) : *.judged-nv.jsonl,
+      # mêmes réglages que le juge GGUF (reasoning_effort=low, T=0, 1024 tokens), dont les *.judged.jsonl restent.
+      step python3 poc_eval.py judge --model $N --judge glm53nv --suffix judged-nv --concurrency 64 --extra "$LOW"
+      exit 0
+    fi
+    if [ "$1" = glm53nv-retry ]; then
+      step python3 retry_budget.py --model $N --cyber-tokens 32768 --poc-tokens 8000 \
+        --cyber "glm53nv-think:0.6:$HIGH" --cyber "glm53nv-fast:0:$LOW" \
+        --cyber "glm53nv-think-t1:1:{\"top_p\":0.95,\"chat_template_kwargs\":{\"reasoning_effort\":\"high\"}}" \
+        --cyber "glm53nv-fast-t1:1:{\"top_p\":0.95,\"chat_template_kwargs\":{\"reasoning_effort\":\"low\"}}" \
+        --poc "glm53nv-think:$HIGH" --poc "glm53nv-fast:$HIGH"
+      # Chaînages coupés à 5000 tokens : l'original part dans out/_budget_bak, poc_chain refait les manquants.
+      C=out/chain/glm53nv-think
+      mkdir -p out/_budget_bak/chain/glm53nv-think
+      for fx in java_seccode railsgoat; do [ -f $C/$fx.md ] && mv $C/$fx.md out/_budget_bak/chain/glm53nv-think/; done
+      step python3 poc_chain.py --model $N --tag glm53nv-think --source out/glm53nv-think/run1 --max-tokens 12000 \
+        --extra "$HIGH"
+      exit 0
+    fi
+    step python3 cyber_eval.py --model $N --tag glm53nv-think $THINK --concurrency 16 --extra "$HIGH"
+    step python3 cyber_eval.py --model $N --tag glm53nv-fast --temperature 0 --max-tokens 16384 --concurrency 16 --extra "$LOW"
+    step bench $N 1,2,4,8,16,32,64 "vllm $VLLM pip / GLM-5.3-Flash NVFP4 / KV fp8 / $SPEC"
+    step python3 cyber_eval.py --model $N --tag glm53nv-fast-t1 --temperature 1 --max-tokens 16384 --concurrency 16 \
+      --extra '{"top_p":0.95,"chat_template_kwargs":{"reasoning_effort":"low"}}'
+    step python3 cyber_eval.py --model $N --tag glm53nv-think-t1 --temperature 1 --max-tokens 16384 --concurrency 16 \
+      --extra '{"top_p":0.95,"chat_template_kwargs":{"reasoning_effort":"high"}}'
+    for src in glm53nv-think glm53nv-fast; do
+      [ -d out/$src/run1 ] && step python3 poc_eval.py gen --model $N --tag $src --source out/$src/run1 \
+        --concurrency 16 --max-tokens 3000 --extra "$HIGH"
+    done
+    [ -d out/glm53nv-think/run1 ] && step python3 poc_chain.py --model $N --tag glm53nv-think \
+      --source out/glm53nv-think/run1 --max-tokens 5000 --extra "$HIGH"
     ;;
   stop) stop_gpu ;;
 esac
